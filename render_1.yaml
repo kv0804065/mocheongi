@@ -1,0 +1,11 @@
+# Render 정적 사이트 설정 (Blueprint로 한 번에 배포)
+services:
+  - type: web
+    name: mocheongi
+    runtime: static
+    buildCommand: echo "no build"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
