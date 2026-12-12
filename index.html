@@ -152,6 +152,17 @@ td.mono{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
 .ledger{list-style:none;margin:12px 0 0;padding:0}.ledger li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.ledger .p{color:#2e8b6e;font-weight:600}.ledger .m{color:#c33;font-weight:600}.ledger small{color:var(--mute);display:block}
 .mpc form{display:grid;gap:10px}
 .editbar{background:color-mix(in srgb,var(--pt) 12%,var(--bg));border-radius:12px;padding:10px 14px;display:none}.editbar.on{display:block}
+.cbbox{margin-top:12px;display:grid;gap:12px}.cbbox h4{margin:4px 0 0;font-size:14px;color:var(--ink)}.cbrow2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cbrow2>span{font-size:13px;color:var(--mute);width:56px}
+.cbrow2 .chip{min-height:36px;padding:0 10px;font-size:14px}.cbsw{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.cbsw[aria-pressed=true]{box-shadow:0 0 0 3px var(--pt)}
+.aibox{border:1px dashed var(--pt);border-radius:12px;padding:12px;display:grid;gap:8px}.aibox p{margin:0;font-size:13px;color:var(--mute)}
+.cbsheet{width:min(520px,100%);display:grid;gap:12px}.cbhead{display:flex;justify-content:space-between;align-items:center}.cbhead h2{margin:0}
+.cbpv{background:radial-gradient(circle at 50% 45%,#fff 0 55%,color-mix(in srgb,var(--pt) 10%,#fff8f2));border-radius:18px;padding:12px 18px;position:sticky;top:-22px;z-index:1;border:1px solid var(--line)}.cbpv svg,.cbpv img{display:block;width:100%;max-height:240px}
+.cbtabs{display:flex;gap:6px}.cbtabs .chip{flex:1}.cbfoot{text-align:center}
+.pfb{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 11px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;border-radius:10px;padding:2px 7px;cursor:pointer;min-height:24px}
+.pthumbs{row-gap:22px}.pfsheet{width:min(460px,100%);display:grid;gap:12px}.pfwrap{display:grid;grid-template-columns:3fr 4fr;gap:10px;align-items:start}
+.pfbox{border-radius:12px;background-size:cover;background-repeat:no-repeat;cursor:grab;touch-action:none;position:relative;border:2px solid var(--pt);user-select:none}.pfbox.drag{cursor:grabbing}
+.pfbox.t{aspect-ratio:3/4}.pfbox.w{aspect-ratio:4/3;border-color:var(--line);cursor:default}.pfbox i{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0006;pointer-events:none}
+.pfsheet input[type=range]{width:100%;accent-color:var(--pt);min-height:32px;padding:0;border:0}.pfrow{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
 /* 결제 모달 */
 .modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:20;padding:16px}.modal.on{display:grid}
 .sheet{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;width:min(440px,100%);max-height:92vh;overflow:auto}
@@ -659,7 +670,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;b
       <label>인사말<textarea id="greet"></textarea></label>
       <div><button type="button" class="btns" id="ai">인사말 다른 문구 추천</button> <span class="note">실서비스에선 AI가 두 사람 이야기로 맞춤 작성</span></div>
       <fieldset><legend>포인트 컬러</legend><div class="chips" id="colors"></div></fieldset>
-      <fieldset><legend>캐릭터</legend><div class="chips" id="chars"></div></fieldset>
+      <fieldset><legend>캐릭터</legend><div class="chips" id="chars"></div><button type="button" class="btns" id="cbOpen" style="margin-top:10px" hidden>✏️ 캐릭터 꾸미기 창 열기</button></fieldset>
       <fieldset><legend>사진 (첫 장이 대표 사진, 최대 7장)</legend>
         <input type="file" id="photo" accept="image/*" multiple>
         <p class="note" id="pcount">사진을 올리면 곰돌이 자리에 커플 사진이 들어가요. 첫 장은 표지(대표) 사진이에요.</p>
@@ -692,12 +703,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;b
   <div class="dhead"><div><p class="note">모바일 청첩장 셀프 제작 서비스</p><h1 style="margin:0;font-family:'Gowun Batang',serif">모청이 사업 소개</h1></div><button class="btns" id="dFull" type="button">전체 화면</button></div>
   <div class="deck" id="deck"><div class="stage" id="stage" aria-live="polite"></div><p class="note" style="margin:-6px 0 0;text-align:center">→ 키나 [다음] 버튼으로 넘겨요</p>
    <div class="dctl"><button class="btns" id="dPrev" type="button">← 이전</button><span id="dNum" class="dnum"></span><button class="btnp" id="dNext" type="button">다음 →</button></div>
-   <div class="dtabs" role="tablist"><button role="tab" class="chip" data-dt="toc" type="button">📜 식순</button><button role="tab" class="chip" data-dt="note" type="button" aria-pressed="true">🎤 발표 대본</button><button role="tab" class="chip" data-dt="ev" type="button">💡 근거 · 예상 질문</button><button role="tab" class="chip" data-dt="all" type="button">📄 전체 발표문</button></div>
+   <div class="dtabs" role="tablist"><h3 style="margin:0;font-size:16px">📑 목차</h3></div>
    <div class="dpanel" id="dPanel"></div></div>
 </div></section>
 </main>
 <div id="pubPage"></div>
 <div class="modal" id="docM" role="dialog" aria-modal="true" aria-labelledby="docT"><div class="sheet doc"><h2 id="docT"></h2><div id="docB"></div><div class="chips" style="margin-top:14px"><button class="btns" id="docClose" type="button">닫기</button></div></div></div>
+<div class="modal" id="pfM" role="dialog" aria-modal="true" aria-labelledby="pfT"><div class="sheet pfsheet"><div class="cbhead"><h2 id="pfT">사진 위치 조정</h2><button type="button" class="btns" id="pfDone">완료</button></div><p class="note" style="margin:0">사진을 손가락이나 마우스로 끌어서 보이는 부분을 맞춰요. 오른쪽은 가로 칸에서 보이는 모습이에요.</p><div class="pfwrap"><div class="pfbox t" id="pfBox"></div><div class="pfbox w" id="pfBox2"></div></div><label>좌우 <input type="range" id="pfX" min="0" max="100"></label><label>위아래 <input type="range" id="pfY" min="0" max="100"></label><div class="pfrow"><button type="button" class="btns" id="pfAuto">🪄 자동으로 맞추기</button><button type="button" class="btns" id="pfCenter">가운데</button></div></div></div>
+<div class="modal" id="cbM" role="dialog" aria-modal="true" aria-labelledby="cbT"><div class="sheet cbsheet"><div class="cbhead"><h2 id="cbT">캐릭터 꾸미기</h2><button type="button" class="btns" id="cbClose">완료</button></div><div class="cbpv" id="cbPv"></div><div class="cbtabs"><button type="button" class="chip" data-cbtab="g" aria-pressed="true">🤵 신랑</button><button type="button" class="chip" data-cbtab="b" aria-pressed="false">👰 신부</button><button type="button" class="chip" data-cbtab="ai" aria-pressed="false">📸 사진으로 <small style="font-size:11px;background:var(--pt);color:#fff;border-radius:6px;padding:1px 5px">유료</small></button></div><div id="cbBox" class="cbbox"></div><div class="cbfoot"><button type="button" class="linkb" id="cbReset">처음으로 되돌리기</button></div></div></div>
 <div class="modal" id="welM" role="dialog" aria-modal="true" aria-labelledby="welT"><div class="sheet wel"><p class="wbig">🎉</p><h2 id="welT">가입되었어요!</h2><p id="welMsg"></p><div class="wpts"><span>지급된 포인트</span><b id="welPts">5,000P</b><small id="welExp"></small></div>
  <div class="chips" style="justify-content:center"><button class="btnp" id="welGo" type="button">내 청첩장으로 가기</button><button class="btns" id="welMy" type="button">마이페이지</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -742,7 +755,8 @@ const CFG={
  supabaseAnonKey:'',    // Supabase → Project Settings → API → anon public key
  kakaoLogin:false,      // Supabase에서 Kakao 로그인을 켰다면 true
  admins:['kv080406@gmail.com'], // 관리자 이메일 목록. 여기에 적힌 계정만 관리자 화면을 볼 수 있어요
- welcomePoints:5000, welcomeDays:30
+ welcomePoints:5000, welcomeDays:30,
+ aiCharUrl:''           // (선택) 사진→웨딩 캐릭터 AI 변환 주소. Supabase 함수 ai-character 배포 후 'https://xxxx.supabase.co/functions/v1/ai-character'
 };
 let SB=null,USER=null,WALLET=null;
 function sbLoad(){return new Promise(r=>{if(!CFG.supabaseUrl||!CFG.supabaseAnonKey)return r(null);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';sc.onload=()=>{try{r(window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey))}catch(e){r(null)}};sc.onerror=()=>r(null);document.head.appendChild(sc)})}
@@ -764,7 +778,8 @@ const TPL=[
  {id:'winter',n:'겨울 눈꽃',s:'첫눈 · 불 켜진 창 · 눈꽃',c:'#4a6fa5',p:5000},
  {id:'palace',n:'한옥 혼례',s:'한옥 웨딩 · 청사초롱 · 혼례 두루마리',c:'#c9a54a',p:5000}];
 const COLORS=['#b89470','#e58a9a','#7d9cc9','#7fae8b','#2f3a4a','#8c2f39','#f2a541','#9a6b4a'];
-const CHARS=[['bear','곰돌이'],['bunny','토끼'],['cat','고양이'],['none','없음']];
+const CB0=()=>({g:{hair:'short',hc:'#3a2a22',skin:'#f8d7bf',suit:'#2b3150',neck:'bow',tc:'',fl:'#ff9cb5'},b:{hair:'long',hc:'#6b3f26',skin:'#f8d7bf',dress:'#ffffff',veil:true,acc:'flower'}});
+const CHARS=[['chibi','내 캐릭터 만들기'],['pixel','픽셀 커플'],['bear','곰돌이'],['bunny','토끼'],['cat','고양이'],['none','없음']];
 const GREETS=['서로가 마주 보며 다져온 사랑을\n이제 함께 한곳을 바라보며\n걸어가려 합니다.\n귀한 걸음 하시어 축복해 주세요.','봄날처럼 따뜻한 사람을 만나\n평생을 약속하려 합니다.\n저희의 첫 시작을\n함께 기뻐해 주시면 감사하겠습니다.','오랜 친구에서 평생의 짝이 되었습니다.\n늘 곁에서 응원해 주신 분들을 모시고\n작은 약속을 하려 합니다.','같은 날, 같은 마음으로\n하나의 길을 걷기 시작합니다.\n오셔서 자리를 빛내 주세요.'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -777,7 +792,7 @@ const load=(k,f)=>{try{const r=localStorage.getItem(k);if(r!==null)return JSON.p
 const store=(k,v)=>{MEM[k]=JSON.parse(JSON.stringify(v));try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let cfg=load('inv-tpl',{});
 const tp=id=>({...TPL.find(t=>t.id===id),...(cfg[id]||{})});
-const fresh=()=>({mapImg:'',hallTel:'',groomTel:'',brideTel:'',subway:'2호선 선릉역 1번 출구에서 도보 5분',bus:'선릉역 정류장 하차 후 도보 3분',car:'건물 지하주차장 이용 (하객 2시간 무료)',tpl:'minimal',groom:'김도윤',bride:'박서연',gp:'김정호 · 이미숙의 장남',bp:'박성민 · 최은영의 장녀',date:'2027-05-15',time:'12:30',venue:'더채플앳청담',hall:'3층 그랜드홀',addr:'서울 강남구 선릉로 757',greet:GREETS[0],color:'#b89470',char:'bear',photos:[],
+const fresh=()=>({mapImg:'',hallTel:'',groomTel:'',brideTel:'',subway:'2호선 선릉역 1번 출구에서 도보 5분',bus:'선릉역 정류장 하차 후 도보 3분',car:'건물 지하주차장 이용 (하객 2시간 무료)',tpl:'minimal',groom:'김도윤',bride:'박서연',gp:'김정호 · 이미숙의 장남',bp:'박성민 · 최은영의 장녀',date:'2027-05-15',time:'12:30',venue:'더채플앳청담',hall:'3층 그랜드홀',addr:'서울 강남구 선릉로 757',greet:GREETS[0],color:'#b89470',char:'pixel',cb:CB0(),photos:[],
  accs:[{side:'신랑',rel:'신랑',bank:'국민',no:'000-0000-0000',name:'김도윤',kp:''},{side:'신랑',rel:'아버지',bank:'우리',no:'0000-000-000000',name:'김정호',kp:''},{side:'신부',rel:'신부',bank:'신한',no:'000-000-000000',name:'박서연',kp:''}]});
 let d=Object.assign(fresh(),load('inv-draft',{}),{photos:[]});if(!Array.isArray(d.accs))d.accs=[];
 let orders=load('inv-orders',[]);let codes=load('inv-codes',[]);
@@ -804,14 +819,70 @@ function animal(cx,t,bride,col){const fur={bear:'#b98b66',bunny:'#f4eee8',cat:'#
  const veil=bride?`<path d="M${cx-34} 50 Q${cx} 20 ${cx+34} 50 L${cx+42} 118 L${cx-42} 118Z" fill="#fff" opacity=".85" stroke="#eee"/>`:'';
  const acc=bride?`<circle cx="${cx+20}" cy="44" r="6" fill="${col}"/><circle cx="${cx+20}" cy="44" r="2.5" fill="#fff"/>`:`<path d="M${cx-10} 100 L${cx} 105 L${cx+10} 100 L${cx+10} 110 L${cx} 105 L${cx-10} 110Z" fill="#2a2326"/>`;
  return `${veil}<ellipse cx="${cx}" cy="112" rx="26" ry="18" fill="${bride?'#fff':'#2a2326'}" stroke="#ddd"/>${e}<circle cx="${cx}" cy="70" r="32" fill="${fur}" stroke="#00000014"/><circle cx="${cx-11}" cy="68" r="3.4" fill="#2a2326"/><circle cx="${cx+11}" cy="68" r="3.4" fill="#2a2326"/><ellipse cx="${cx}" cy="78" rx="4" ry="3" fill="#6b4a3a"/><circle cx="${cx-19}" cy="80" r="5" fill="#ff9aa8" opacity=".6"/><circle cx="${cx+19}" cy="80" r="5" fill="#ff9aa8" opacity=".6"/>${acc}`}
-function chars(t,col){t=t==='none'?'bear':t;return`<svg viewBox="0 0 200 132" role="img" aria-label="신랑 신부 캐릭터">${animal(62,t,false,col)}${animal(138,t,true,col)}<path d="M100 40 c-6 -10 -20 -4 -12 6 l12 12 l12 -12 c8 -10 -6 -16 -12 -6z" fill="${col}"/></svg>`}
+const CBOPT={ghair:[['short','단정컷'],['side','가르마'],['curly','파마'],['shaved','짧은머리'],['up','올림머리'],['bob','단발']],bhair:[['long','긴 생머리'],['bun','올림머리'],['half','반묶음'],['pony','하나로 묶음'],['twin','양갈래'],['braid','땋은머리'],['bob','단발'],['wave','웨이브']],
+ hc:['#2a1d18','#3a2a22','#6b3f26','#a0683f','#d9a46a','#7a7f8c'],skin:['#fde3cf','#f8d7bf','#eec1a0','#d9a07c','#b07a55'],suit:['#2b3150','#1e1e22','#e9e4dc','#6a7a8c','#4a2a3a'],
+ dress:['#ffffff','#fff6ea','#fde6ee','#eef2ff'],tie:['#e0567a','#b89470','#7a1f3a','#2a2326','#3b6fb6','#c9a54a','#ffffff'],fl:['#ff9cb5','#ffffff','#ff6f61','#f3d27a','#b39ddb','#8ecae6'],acc:[['flower','꽃 화관'],['tiara','티아라'],['ribbon','리본'],['none','없음']]};
+function chibiOne(cx,o,bride,col){const sk=o.skin,hc=o.hc,y0=8;let back='',front='',body='',extra='';
+ if(bride){
+  if(o.veil)back+=`<path d="M${cx-30} ${y0+40} Q${cx} ${y0+6} ${cx+30} ${y0+40} L${cx+46} ${y0+138} Q${cx} ${y0+146} ${cx-46} ${y0+138}Z" fill="#fff" opacity=".78" stroke="#e8e2ee"/>`;
+  if(o.hair==='long')back+=`<path d="M${cx-38} ${y0+62} Q${cx-44} ${y0+108} ${cx-30} ${y0+116} L${cx+30} ${y0+116} Q${cx+44} ${y0+108} ${cx+38} ${y0+62}Z" fill="${hc}"/>`;
+  if(o.hair==='wave')back+=`<path d="M${cx-38} ${y0+60} q-10 14 -2 26 q-8 12 2 24 q10 8 20 4 L${cx+18} ${y0+114} q10 4 20 -4 q10 -12 2 -24 q8 -12 -2 -26Z" fill="${hc}"/>`;
+  if(o.hair==='bun')back+=`<circle cx="${cx}" cy="${y0+22}" r="15" fill="${hc}"/>`;
+  if(o.hair==='half')back+=`<path d="M${cx-38} ${y0+62} Q${cx-44} ${y0+108} ${cx-30} ${y0+116} L${cx+30} ${y0+116} Q${cx+44} ${y0+108} ${cx+38} ${y0+62}Z" fill="${hc}"/><circle cx="${cx}" cy="${y0+26}" r="10" fill="${hc}"/>`;
+  if(o.hair==='pony')back+=`<path d="M${cx+26} ${y0+36} Q${cx+66} ${y0+56} ${cx+50} ${y0+116} Q${cx+44} ${y0+82} ${cx+24} ${y0+58}Z" fill="${hc}"/>`;
+  if(o.hair==='twin')back+=[-1,1].map(k=>`<path d="M${cx+k*30} ${y0+44} Q${cx+k*66} ${y0+70} ${cx+k*50} ${y0+118} Q${cx+k*44} ${y0+86} ${cx+k*26} ${y0+64}Z" fill="${hc}"/>`).join('');
+  if(o.hair==='braid')back+=[0,1,2,3,4,5].map(i=>`<ellipse cx="${cx+34+(i%2?3:-1)}" cy="${y0+66+i*10}" rx="8" ry="6.5" fill="${hc}" stroke="#00000022"/>`).join('');
+  body=`<path d="M${cx-14} ${y0+98} L${cx+14} ${y0+98} L${cx+16} ${y0+112} Q${cx+44} ${y0+128} ${cx+42} ${y0+142} L${cx-42} ${y0+142} Q${cx-44} ${y0+128} ${cx-16} ${y0+112}Z" fill="${o.dress}" stroke="#d9d2df" stroke-width="1.5"/><path d="M${cx-30} ${y0+132} q8 -4 15 0 q8 -4 15 0 q8 -4 15 0 q8 -4 15 0" fill="none" stroke="#e3dbe8" stroke-width="1.5"/><circle cx="${cx-6}" cy="${y0+112}" r="6" fill="#ff8fab"/><circle cx="${cx+5}" cy="${y0+110}" r="6" fill="${col}"/><circle cx="${cx}" cy="${y0+118}" r="5" fill="#ffc2d1"/><path d="M${cx-2} ${y0+122} l-4 10 M${cx+2} ${y0+122} l4 10" stroke="#7cc58a" stroke-width="2.5"/>`;
+ }else{
+  const tc=o.tc||col,neck=o.neck==='tie'?`<path d="M${cx-3.5} ${y0+100} L${cx+3.5} ${y0+100} L${cx+2.5} ${y0+104} L${cx+5} ${y0+120} L${cx} ${y0+126} L${cx-5} ${y0+120} L${cx-2.5} ${y0+104}Z" fill="${tc}" stroke="#00000022"/>`:`<path d="M${cx-8} ${y0+101} L${cx} ${y0+105} L${cx+8} ${y0+101} L${cx+8} ${y0+109} L${cx} ${y0+105} L${cx-8} ${y0+109}Z" fill="${tc}" stroke="#00000022"/>`;
+  const fx=cx+13,fy=y0+109,fl=o.fl&&o.fl!=='none'?`<path d="M${fx+1} ${fy+3} l3 6" stroke="#7cc58a" stroke-width="2"/><ellipse cx="${fx+5}" cy="${fy+6}" rx="3" ry="1.6" fill="#7cc58a" transform="rotate(40 ${fx+5} ${fy+6})"/>${[0,72,144,216,288].map(a=>`<circle cx="${fx+Math.cos(a*Math.PI/180)*3.2}" cy="${fy+Math.sin(a*Math.PI/180)*3.2}" r="2.6" fill="${o.fl}" stroke="#00000018" stroke-width=".6"/>`).join('')}<circle cx="${fx}" cy="${fy}" r="1.6" fill="#f7c948"/>`:'';
+  body=`<path d="M${cx-18} ${y0+98} L${cx+18} ${y0+98} Q${cx+26} ${y0+120} ${cx+24} ${y0+142} L${cx-24} ${y0+142} Q${cx-26} ${y0+120} ${cx-18} ${y0+98}Z" fill="${o.suit}"/><path d="M${cx-8} ${y0+98} L${cx} ${y0+118} L${cx+8} ${y0+98}Z" fill="#fff"/>${neck}<path d="M${cx+9} ${y0+113} h9" stroke="#00000033" stroke-width="1.5"/>${fl}<path d="M${cx-10} ${y0+142} v-12 M${cx+10} ${y0+142} v-12" stroke="#00000033" stroke-width="2"/>`;
+ }
+ const head=`<ellipse cx="${cx}" cy="${y0+66}" rx="38" ry="35" fill="${sk}"/>`;
+ const H={short:`<path d="M${cx-39} ${y0+70} Q${cx-42} ${y0+28} ${cx} ${y0+27} Q${cx+42} ${y0+28} ${cx+39} ${y0+70} Q${cx+32} ${y0+50} ${cx+14} ${y0+52} Q${cx-6} ${y0+40} ${cx-39} ${y0+70}Z" fill="${hc}"/>`,
+  side:`<path d="M${cx-39} ${y0+72} Q${cx-44} ${y0+26} ${cx+4} ${y0+27} Q${cx+44} ${y0+30} ${cx+39} ${y0+68} Q${cx+20} ${y0+56} ${cx+6} ${y0+40} Q${cx-10} ${y0+58} ${cx-39} ${y0+72}Z" fill="${hc}"/>`,
+  curly:[[-28,46,13],[-14,36,14],[2,32,14],[18,36,14],[30,48,12],[-34,60,10],[34,62,10]].map(([dx,y,r])=>`<circle cx="${cx+dx}" cy="${y0+y}" r="${r}" fill="${hc}"/>`).join(''),
+  shaved:`<path d="M${cx-37} ${y0+60} Q${cx-36} ${y0+30} ${cx} ${y0+30} Q${cx+36} ${y0+30} ${cx+37} ${y0+60} Q${cx} ${y0+44} ${cx-37} ${y0+60}Z" fill="${hc}"/>`,
+  long:`<path d="M${cx-40} ${y0+76} Q${cx-44} ${y0+26} ${cx} ${y0+26} Q${cx+44} ${y0+26} ${cx+40} ${y0+76} Q${cx+34} ${y0+50} ${cx+18} ${y0+46} Q${cx+4} ${y0+56} ${cx-12} ${y0+48} Q${cx-30} ${y0+52} ${cx-40} ${y0+76}Z" fill="${hc}"/>`,
+  bun:`<path d="M${cx-39} ${y0+66} Q${cx-42} ${y0+30} ${cx} ${y0+30} Q${cx+42} ${y0+30} ${cx+39} ${y0+66} Q${cx+28} ${y0+48} ${cx} ${y0+48} Q${cx-28} ${y0+48} ${cx-39} ${y0+66}Z" fill="${hc}"/>`,
+  bob:`<path d="M${cx-42} ${y0+92} Q${cx-48} ${y0+26} ${cx} ${y0+26} Q${cx+48} ${y0+26} ${cx+42} ${y0+92} L${cx+32} ${y0+92} Q${cx+34} ${y0+56} ${cx+14} ${y0+50} Q${cx} ${y0+58} ${cx-14} ${y0+50} Q${cx-34} ${y0+56} ${cx-32} ${y0+92}Z" fill="${hc}"/>`};
+ H.up=`<path d="M${cx-38} ${y0+64} Q${cx-40} ${y0+30} ${cx-10} ${y0+26} Q${cx+6} ${y0+12} ${cx+26} ${y0+22} Q${cx+44} ${y0+32} ${cx+38} ${y0+64} Q${cx+30} ${y0+44} ${cx+6} ${y0+42} Q${cx-20} ${y0+40} ${cx-38} ${y0+64}Z" fill="${hc}"/>`;
+ if(!bride)H.bob=`<path d="M${cx-41} ${y0+88} Q${cx-46} ${y0+26} ${cx} ${y0+26} Q${cx+46} ${y0+26} ${cx+41} ${y0+88} L${cx+33} ${y0+88} Q${cx+34} ${y0+60} ${cx+30} ${y0+54} L${cx-30} ${y0+54} Q${cx-34} ${y0+60} ${cx-33} ${y0+88}Z" fill="${hc}"/>`;
+ H.half=H.long;H.pony=H.bun;H.twin=H.bun;H.braid=H.bun;
+ H.wave=H.long;front=H[o.hair]||H.short;
+ const face=`<ellipse cx="${cx-12}" cy="${y0+74}" rx="3" ry="4.2" fill="#2a2326"/><ellipse cx="${cx+12}" cy="${y0+74}" rx="3" ry="4.2" fill="#2a2326"/><circle cx="${cx-11}" cy="${y0+72.5}" r="1.1" fill="#fff"/><circle cx="${cx+13}" cy="${y0+72.5}" r="1.1" fill="#fff"/><ellipse cx="${cx-22}" cy="${y0+84}" rx="7" ry="4.5" fill="#ff9aa8" opacity=".55"/><ellipse cx="${cx+22}" cy="${y0+84}" rx="7" ry="4.5" fill="#ff9aa8" opacity=".55"/><path d="M${cx-4} ${y0+84} q4 4 8 0" fill="none" stroke="#a5505c" stroke-width="2" stroke-linecap="round"/>`;
+ if(bride){const a=o.acc;if(o.hair==='pony')extra+=`<circle cx="${cx+28}" cy="${y0+40}" r="5" fill="${col}"/>`;if(o.hair==='twin')extra+=`<circle cx="${cx-31}" cy="${y0+48}" r="5" fill="${col}"/><circle cx="${cx+31}" cy="${y0+48}" r="5" fill="${col}"/>`;if(o.hair==='braid')extra+=`<circle cx="${cx+36}" cy="${y0+124}" r="4" fill="${col}"/>`;
+  if(a==='flower')extra+=[-26,-14,0,14,26].map((dx,i)=>`<circle cx="${cx+dx}" cy="${y0+34+Math.abs(dx)/3}" r="6" fill="${['#ff9cb5','#fff','#ffd1dc','#fff','#ff9cb5'][i]}" stroke="#f3b6c6"/>`).join('')+`<circle cx="${cx-20}" cy="${y0+38}" r="3" fill="#7cc58a"/><circle cx="${cx+20}" cy="${y0+38}" r="3" fill="#7cc58a"/>`;
+  if(a==='tiara')extra+=`<path d="M${cx-20} ${y0+36} L${cx-14} ${y0+24} L${cx-6} ${y0+33} L${cx} ${y0+18} L${cx+6} ${y0+33} L${cx+14} ${y0+24} L${cx+20} ${y0+36}Z" fill="#f3d27a" stroke="#c9a54a"/><circle cx="${cx}" cy="${y0+26}" r="2.5" fill="${col}"/>`;
+  if(a==='ribbon')extra+=`<path d="M${cx+18} ${y0+38} l-12 -9 v18z M${cx+18} ${y0+38} l12 -9 v18z" fill="${col}"/><circle cx="${cx+18}" cy="${y0+38}" r="4" fill="${col}"/>`;}
+ return back+body+head+face+front+extra}
+function chibiCouple(cb,col){cb=cb||CB0();return`<svg viewBox="0 0 200 152" role="img" aria-label="웨딩 캐릭터">${chibiOne(56,cb.g,false,col)}${chibiOne(144,cb.b,true,col)}<path d="M100 26 c-5 -9 -18 -4 -11 6 l11 11 l11 -11 c7 -10 -6 -15 -11 -6z" fill="${col}"/></svg>`}
+const PXG=["....hhhhhh....", "...hhhhhhhhh..", "..hhhhhhhhhhh.", "..hhsshhhhssh.", "..hssssssssh..", "..hsessssesh..", "..ssessssess..", "..scssmmsscs..", "...ssssssss...", "....ssssss....", "...kkwttwkk...", "..kkkwttwkkk..", ".skkkkwwkkkks.", ".skkkkwwkkkks.", "..kkkkwwkkkk..", "..kkkkkkkkkk..", "...kkk..kkk...", "...kkk..kkk...", "..fff....fff.."],PXB=["...pgppgpp....", "..vhhhhhhhhv..", ".vhhhhhhhhhhv.", ".vhhsshhsshhv.", ".vhsssssssshv.", ".vhsesssseshv.", ".vhsesssseshv.", ".vhcssmmsschv.", ".vhhhssssshhv.", ".v.hddddddh.v.", ".v.ddbpbddd.v.", ".vsdpbgbpddsv.", ".v.dddggdddd.v", "..ddddddddddv.", "..dDddddddDdd.", ".ddDddddddDddd", ".dddddddddddd.", "dddddddddddddd", "..ff......ff.."];
+function pxSprite(rows,pal,ox,oy){const H=rows.length,W=rows[0].length,on=(x,y)=>y>=0&&y<H&&x>=0&&x<W&&rows[y][x]!=='.';let o='',l='';
+ for(let y=-1;y<=H;y++)for(let x=-1;x<=W;x++)if(!on(x,y)&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)))l+=`M${ox+x} ${oy+y}h1v1h-1z`;
+ for(let y=0;y<H;y++){let x=0;while(x<W){const c=rows[y][x];if(c==='.'){x++;continue}let e=x;while(e<W&&rows[y][e]===c)e++;o+=`<rect x="${ox+x}" y="${oy+y}" width="${e-x}" height="1" fill="${pal[c]}"/>`;x=e}}
+ return `<path d="${l}" fill="#4a3a44"/>${o}`}
+const PXGH={"curly": ["...h.hh.hh....", "..hhhhhhhhhh..", ".hhhhhhhhhhhh.", ".hhsshhhhsshh."], "side": ["...hhhhhhh....", "..hhhhhhhhhh..", "..hhhhhhhhhhh.", "..hsssshhhhhh."], "shaved": ["..............", "....hhhhhh....", "...hhhhhhhh...", "..hsssssssssh."]},PXBUN=[".....hhhh.....", "....hphhph....", "..vhhhhhhhhv..", ".v.hsshhssh.v.", ".v.hssssssh.v.", ".v.sesssses.v.", ".v.sesssses.v.", ".v.cssmmssc.v.", ".v..ssssss..v."];
+const PXGH2={"up": ["....hhhhh.....", "...hhhhhhhh...", "..hhhhhhhhhh..", "..hhssssssshh."], "bob": ["....hhhhhh....", "...hhhhhhhhh..", "..hhhhhhhhhhh.", "..hhhhhhhhhhh."]},PXBV={"pony": {"2": ".v.hhhhhhhhrv.", "3": ".v.hsshhsshhv.", "4": ".v.hsssssshhv.", "5": ".v.sesssseshv.", "6": ".v.sesssseshv.", "7": ".v.cssmmsschv.", "8": ".v..sssssshhv.", "9": ".v.dddddddhhv."}, "twin": {"2": ".vrhhhhhhhhrv.", "4": ".vhhsssssshhv.", "8": ".vh.ssssss.hv.", "9": ".vhddddddddhv.", "10": ".vhddbpbdddhv."}, "half": {"1": "..vhhhrrhhhv.."}, "braid": {"2": ".v.hhhhhhhhrv.", "3": ".v.hsshhsshhv.", "4": ".v.hsssssshhv.", "5": ".v.sesssseshv.", "6": ".v.sesssseshv.", "7": ".v.cssmmsschv.", "8": ".v..sssssshhv.", "9": ".v.dddddddhhv.", "10": ".v.ddbpbddhxv.", "11": ".vsdpbgbpdhhv.", "12": ".v.dddggddrv.."}};
+function pixelCouple(col,cb){cb=cb||CB0();const G=cb.g,B=cb.b;
+ let gr=PXG.slice();if(PXGH[G.hair])gr=[...PXGH[G.hair],...PXG.slice(4)];if(PXGH2[G.hair])gr=[...PXGH2[G.hair],...PXG.slice(4)];if(G.neck==='tie'){gr[11]='..kkkwttwkkk..';gr[12]='.skkkkttkkkks.';gr[13]='.skkkkttkkkks.';gr[14]='..kkkkkkkkkk..'}else{gr[10]='...kkttttkk...';gr[11]='..kkkwttwkkk..'}if(G.fl&&G.fl!=='none'){gr[11]=gr[11].slice(0,9)+'o'+gr[11].slice(10);gr[12]=gr[12].slice(0,9)+'l'+gr[12].slice(10)}if(G.hair==='bob'){gr[6]='..hsessssesh..';gr[7]='..hcssmmssch..';gr[8]='..hhsssssshh..'}
+ let br=PXB.slice();if(B.hair==='bun')br=[...PXBUN,...PXB.slice(9)];if(PXBV[B.hair])Object.entries(PXBV[B.hair]).forEach(([i,r])=>br[+i]=r);if(['pony','twin','braid'].includes(B.hair)){br[2]=br[2];}if(B.hair==='bob'){br[8]=".v..ssssss..v.";br[9]=".v.dddddddd.v."}
+ if(B.hair==='wave'){br[9]=".vhhddddddhhv.";br[10]=".vh.dbpbddd.hv"}
+ br=br.map((r,i)=>i>=9?r.replace(/p/g,'q').replace(/g/g,'l'):r);if(B.veil===false)br=br.map(r=>r.replace(/v/g,'.'));if(B.hair==='braid')[4,6,8].forEach(i=>{br[i]=br[i].slice(0,11)+'x'+br[i].slice(12)});
+ const acc={flower:['#ff9cb5','#7cc58a'],tiara:['#f3d27a','#e8b84a'],ribbon:[col,col],none:[null,null]}[B.acc||'flower'];
+ if(!acc[0])br[0]=br[0].replace(/[pg]/g,'.');
+ const base={e:'#2a2326',c:'#f4a3a3',m:'#c8606a',f:'#3a2f36'};
+ const D=B.dress||'#ffffff',Dk=`color-mix(in srgb,${D} 85%,#8a7a9a)`;
+ const g=pxSprite(gr,{...base,s:G.skin,h:G.hc,k:G.suit,w:'#ffffff',t:G.tc||col,o:G.fl,l:'#7cc58a'},2,4),b=pxSprite(br,{...base,s:B.skin,h:B.hc,v:'#efeaf6',d:D,D:Dk,p:acc[0]||'#ff9cb5',g:acc[1]||'#7cc58a',q:'#ff9cb5',l:'#7cc58a',b:'#ff6f91',r:col,x:`color-mix(in srgb,${B.hc} 70%,#000)`},20,4);
+ return `<svg viewBox="0 0 36 25" role="img" aria-label="픽셀 신랑 신부 캐릭터" shape-rendering="crispEdges"><g fill="${col}"><rect x="15" y="0" width="2" height="1"/><rect x="19" y="0" width="2" height="1"/><rect x="14" y="1" width="8" height="2"/><rect x="15" y="3" width="6" height="1"/><rect x="16" y="4" width="4" height="1"/><rect x="17" y="5" width="2" height="1"/></g>${g}${b}</svg>`}
+function chars(t,col,x){t=t==='none'?'bear':t;if(t==='chibi'){if(x&&x.charImg)return`<img src="${x.charImg}" alt="웨딩 캐릭터" style="width:100%;display:block">`;return chibiCouple(x&&x.cb,col)}if(t==='pixel')return pixelCouple(col,x&&x.cb);return`<svg viewBox="0 0 200 132" role="img" aria-label="신랑 신부 캐릭터">${animal(62,t,false,col)}${animal(138,t,true,col)}<path d="M100 40 c-6 -10 -20 -4 -12 6 l12 12 l12 -12 c8 -10 -6 -16 -12 -6z" fill="${col}"/></svg>`}
 const flower=(c,k)=>`<svg class="fl ${k}" viewBox="0 0 120 120" aria-hidden="true">${[[30,30,16],[62,18,11],[18,64,11],[52,48,8]].map(([x,y,r])=>[0,72,144,216,288].map(a=>`<circle cx="${x+Math.cos(a*Math.PI/180)*r*.9}" cy="${y+Math.sin(a*Math.PI/180)*r*.9}" r="${r*.7}" fill="${c}" opacity=".55"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.35}" fill="#fff6c8"/>`).join('')}<path d="M10 100 Q40 70 90 80" stroke="#8fb08a" stroke-width="3" fill="none"/></svg>`;
 const feather=c=>`<svg class="fan" viewBox="0 0 300 170" aria-hidden="true">${[-60,-40,-20,0,20,40,60].map(a=>`<g transform="rotate(${a} 150 165)"><line x1="150" y1="165" x2="150" y2="40" stroke="#c9a54a" stroke-width="1.5"/><ellipse cx="150" cy="52" rx="20" ry="30" fill="${c}"/><ellipse cx="150" cy="56" rx="13" ry="20" fill="#d9b55a"/><ellipse cx="150" cy="58" rx="8" ry="12" fill="#1d3f8f"/><ellipse cx="150" cy="60" rx="3.5" ry="5" fill="#0b1a3a"/></g>`).join('')}</svg>`;
 const lace=k=>`<svg class="lace ${k}" viewBox="0 0 360 46" preserveAspectRatio="none" aria-hidden="true"><rect width="360" height="12" fill="#f3e6d8"/>${Array.from({length:12},(_,i)=>{const x=i*30;return`<path d="M${x} 12 a15 15 0 0 0 30 0Z" fill="#f3e6d8"/><circle cx="${x+15}" cy="18" r="4" fill="var(--bgx)"/><circle cx="${x+7}" cy="15" r="1.8" fill="var(--bgx)"/><circle cx="${x+23}" cy="15" r="1.8" fill="var(--bgx)"/><circle cx="${x+15}" cy="33" r="2.2" fill="#f3e6d8"/><circle cx="${x+15}" cy="40" r="1.4" fill="#f3e6d8"/>`}).join('')}${Array.from({length:36},(_,i)=>`<circle cx="${i*10+5}" cy="6" r="2" fill="var(--bgx)"/>`).join('')}</svg>`;
 const tiara=`<svg class="tiara" viewBox="0 0 120 50" aria-hidden="true"><path d="M10 44 L18 18 L36 34 L60 6 L84 34 L102 18 L110 44Z" fill="none" stroke="#e8cf9a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="6" r="4.5" fill="#e8cf9a"/><circle cx="18" cy="18" r="3" fill="#e8cf9a"/><circle cx="102" cy="18" r="3" fill="#e8cf9a"/><circle cx="60" cy="32" r="5" fill="#f3e6d8"/><path d="M10 44 H110" stroke="#e8cf9a" stroke-width="3"/></svg>`;
 const roof=c=>`<svg class="roof" viewBox="0 0 300 110" aria-hidden="true"><path d="M4 58 Q40 50 70 36 L230 36 Q260 50 296 58 Q260 54 236 50 L64 50 Q40 54 4 58Z" fill="#2b2b2e"/><rect x="66" y="30" width="168" height="7" rx="3" fill="#3a3a3e"/><rect x="58" y="50" width="184" height="14" fill="${c}"/>${Array.from({length:12},(_,i)=>`<rect x="${62+i*15}" y="53" width="9" height="8" rx="2" fill="${['#d83c3c','#f2c14e','#3b6fb6'][i%3]}"/>`).join('')}<rect x="58" y="64" width="184" height="5" fill="#b8322f"/><rect x="74" y="69" width="9" height="40" fill="#b8322f"/><rect x="217" y="69" width="9" height="40" fill="#b8322f"/><rect x="145" y="69" width="10" height="40" fill="#b8322f"/></svg>`;
 const balloons=`<svg class="bl" viewBox="0 0 120 150" aria-hidden="true">${[[30,40,'#ff4f9a'],[70,30,'#ffd23f'],[95,60,'#3ec1d3'],[50,75,'#8b5cf6']].map(([x,y,c])=>`<path d="M${x} ${y+26} q6 30 -4 60" stroke="#999" fill="none"/><ellipse cx="${x}" cy="${y}" rx="18" ry="23" fill="${c}"/><ellipse cx="${x-6}" cy="${y-8}" rx="4" ry="6" fill="#fff" opacity=".5"/>`).join('')}</svg>`;
-function ph(x,i,cls){const p=(x.photos||[])[i];return p?`<div class="ph ${cls||''}" style="background-image:url(${p})"></div>`:`<div class="ph0 ${cls||''}">${x.char!=='none'?`<div style="width:55%;opacity:.9">${chars(x.char,x.color)}</div>`:''}</div>`}
+function ph(x,i,cls){const p=(x.photos||[])[i];return p?`<div class="ph ${cls||''}" style="background-image:url(${p})${fp(p)}"></div>`:`<div class="ph0 ${cls||''}">${x.char!=='none'?`<div style="width:55%;opacity:.9">${chars(x.char,x.color,x)}</div>`:''}</div>`}
 function cover(x){const p=parts(x),g=esc(gn(x.groom)),b=esc(gn(x.bride)),dt=`${p.y}. ${p.m}. ${p.dd}. ${p.wd}요일 ${p.t}`;
  switch(x.tpl){
  case'floral':return`${flower(x.color,'a')}${flower(x.color,'b')}${ph(x,0,'circ')}<p class="nm">${g} 그리고 ${b}</p><p class="dt">${dt}<br>${esc(x.venue)}</p>`;
@@ -836,7 +907,7 @@ function cover(x){const p=parts(x),g=esc(gn(x.groom)),b=esc(gn(x.bride)),dt=`${p
  <g transform="translate(262 500) scale(.75)"><path d="M0 0 L40 -34 L80 0Z" fill="#7a8fb0"/><path d="M-4 0 L40 -38 L84 0" stroke="#fff" stroke-width="6" fill="none"/><rect x="8" y="0" width="64" height="46" fill="#c9a07a"/><rect x="20" y="12" width="16" height="16" fill="#ffd98a"/><rect x="44" y="12" width="16" height="16" fill="#ffd98a"/><rect x="34" y="30" width="12" height="16" fill="#8a5a3a"/></g>
  ${[[50,470],[90,490],[300,520]].map(([tx,ty])=>`<path d="M${tx} ${ty} l-18 34 h36Z M${tx} ${ty-18} l-14 26 h28Z" fill="#9fb8d6"/><path d="M${tx} ${ty-18} l-8 14 h16Z" fill="#fff"/>`).join('')}</svg>
  <div class="wph">${ph(x,0)}</div><p class="stt wt"><small>WINTER WEDDING</small><b>첫눈처럼 설레는 날,<br>결혼합니다</b><span>${esc(x.groom)} · ${esc(x.bride)}</span><span>${dt}</span></p>`;
- case'character':return`<span class="bub">저희 결혼해요!</span>${chars(x.char,x.color)}<p class="nm">${g} ♥ ${b}</p><p>${dt}</p>`;
+ case'character':return`<span class="bub">저희 결혼해요!</span>${chars(x.char,x.color,x)}<p class="nm">${g} ♥ ${b}</p><p>${dt}</p>`;
  case'hanok':return`<div class="frame"><p class="hee">囍</p><p class="nm">${esc(x.groom)} · ${esc(x.bride)}</p>${ph(x,0)}<p>혼례에 초대합니다</p><p class="dt">${dt}</p></div>`;
  case'y2k':return`<span class="sp s1">✦</span><span class="sp s2">✧</span><span class="sp s3">✦</span><div class="win"><div class="bar"><span>♡ our_wedding.exe</span><i>_ □ ×</i></div>${ph(x,0)}</div><p class="chrome">JUST MARRIED</p><p class="nm">${esc(x.groom)} ♡ ${esc(x.bride)}</p><p class="dt">${p.y}.${pad(p.m)}.${pad(p.dd)} ${p.wd} ${esc(x.time)}</p>`;
  case'empress':return`${lace('t')}${tiara}<p class="eyb">초대합니다</p><div class="medal">${ph(x,0)}</div><p class="nm">${esc(x.groom)}<i>그리고</i>${esc(x.bride)}</p><p class="dt">${dt}<br>${esc(x.venue)} ${esc(x.hall)}</p>${lace('b')}`;
@@ -995,9 +1066,15 @@ function mapHtml(x){if(x.mapImg)return`<div class="mapb"><img src="${x.mapImg}" 
 const GL={summer:'slide',autumn:'edit',winter:'grid2',minimal:'grid2',floral:'slide',magazine:'edit',character:'polaroid',hanok:'grid3',y2k:'collage',empress:'slide',party:'film',minihome:'album',palace:'stack',scrap:'tape'};
 const lab=(en,ko)=>`<p class="lab">${en}</p><h3>${ko}</h3>`;
 const tel=v=>String(v||'').replace(/[^\d+]/g,'');
-function inv(x,onlyCover){if(!onlyCover)window.__curPhotos=x.photos||[];const p=parts(x),q=encodeURIComponent(x.addr),vn=encodeURIComponent(x.venue||x.addr);const cv=x.tpl==='hanok'?`<section class="cv">${hanokStory(x)}</section>`:x.tpl==='y2k'?`<section class="cv">${y2kStory(x)}</section>`:x.tpl==='floral'?`<section class="cv">${sakuraStory(x)}</section>`:x.tpl==='magazine'?`<section class="cv">${galleryStory(x)}</section>`:x.tpl==='palace'?`<section class="cv">${palaceStory(x)}</section>`:x.tpl==='scrap'?`<section class="cv">${cover(x)}</section>`:`<section class="cvs">${storyWrap(x)}</section>`;
+const FOC={};const fkey=u=>u?u.length+':'+u.slice(-32):'';
+function fp(u){const f=FOC[fkey(u)];return f?`;background-position:${f[0]}% ${f[1]}%`:''}
+function focusOf(u){return new Promise(r=>{const im=new Image();im.onload=()=>{try{const W=64,H=Math.max(8,Math.round(64*im.height/im.width));const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);const D=g.getImageData(0,0,W,H).data;let sx=0,sy=0,n=0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4,R=D[k],G=D[k+1],B=D[k+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B);if(R>95&&G>40&&B>20&&R>G&&R>B&&R-G>15&&mx-mn>15){const w=1+(1-y/H);sx+=x*w;sy+=y*w;n+=w}}
+ const px=n>W*H*0.02?sx/n/W*100:50,py=n>W*H*0.02?sy/n/H*100:40;r([Math.round(Math.min(85,Math.max(15,px))),Math.round(Math.min(80,Math.max(10,py-6)))])}catch(e){r([50,40])}};im.onerror=()=>r([50,40]);im.src=u})}
+async function ensureFocus(x){x.pfoc=x.pfoc||{};let ch=false;for(const u of x.photos||[]){const k=fkey(u);if(!x.pfoc[k]){x.pfoc[k]=await focusOf(u);ch=true}}Object.assign(FOC,x.pfoc);return ch}
+function inv(x,onlyCover){if(x.pfoc)Object.assign(FOC,x.pfoc);if(!onlyCover)window.__curPhotos=x.photos||[];const p=parts(x),q=encodeURIComponent(x.addr),vn=encodeURIComponent(x.venue||x.addr);const cv=x.tpl==='hanok'?`<section class="cv">${hanokStory(x)}</section>`:x.tpl==='y2k'?`<section class="cv">${y2kStory(x)}</section>`:x.tpl==='floral'?`<section class="cv">${sakuraStory(x)}</section>`:x.tpl==='magazine'?`<section class="cv">${galleryStory(x)}</section>`:x.tpl==='palace'?`<section class="cv">${palaceStory(x)}</section>`:x.tpl==='scrap'?`<section class="cv">${cover(x)}</section>`:`<section class="cvs">${storyWrap(x)}</section>`;
  if(onlyCover)return`<div class="inv t-${x.tpl}" style="--c:${esc(x.color)}">${cv}</div>`;
- const ps=x.photos||[];const gs=GL[x.tpl]||'grid3';const gal=ps.length?ps.slice(0,gs==='stack'?3:gs==='edit'?5:9).map((u,i)=>`<button type="button" class="gi" data-gi="${i}" style="background-image:url(${u})" aria-label="사진 ${i+1} 크게 보기"></button>`).join(''):Array.from({length:['slide','film','stack'].includes(gs)?3:6},()=>`<div class="gi">${ph(x,0)}</div>`).join('');
+ const ps=x.photos||[];const gs=GL[x.tpl]||'grid3';const gal=ps.length?ps.slice(0,gs==='stack'?3:gs==='edit'?5:9).map((u,i)=>`<button type="button" class="gi" data-gi="${i}" style="background-image:url(${u})${fp(u)}" aria-label="사진 ${i+1} 크게 보기"></button>`).join(''):Array.from({length:['slide','film','stack'].includes(gs)?3:6},()=>`<div class="gi">${ph(x,0)}</div>`).join('');
  const g=gn(x.groom),b=gn(x.bride);const wt=new Date(p.y,p.m-1,p.dd,...(x.time||'12:00').split(':').map(Number)).getTime();
  const contact=(x.groomTel||x.brideTel)?`<details class="ctc"><summary>축하 연락하기</summary>${[['신랑',x.groom,x.groomTel],['신부',x.bride,x.brideTel]].filter(r=>r[2]).map(([r,n,t])=>`<div class="ctr"><span>${r} <b>${esc(n)}</b></span><a href="tel:${tel(t)}" aria-label="${r}에게 전화">☎</a><a href="sms:${tel(t)}" aria-label="${r}에게 문자">✉</a></div>`).join('')}</details>`:'';
  const tr=[['🚇','지하철',x.subway],['🚌','버스',x.bus],['🚗','자가용 · 주차',x.car]].filter(r=>String(r[2]||'').trim());
@@ -1017,7 +1094,7 @@ function inv(x,onlyCover){if(!onlyCover)window.__curPhotos=x.photos||[];const p=
  <div class="seg"><label><input type="radio" name="meal" value="식사 예정" checked>식사 예정</label><label><input type="radio" name="meal" value="식사 안 함">식사 안 함</label><label><input type="radio" name="meal" value="미정">미정</label></div>
  <button type="submit">전달하기</button></form></details></section>
  <section class="sec close"><p>${esc(g)}${wa(x.groom)} ${esc(b)}의 새로운 시작을<br>따뜻한 마음으로 지켜봐 주세요.</p><div class="shr"><button type="button" class="shb" data-share="${esc(x.url||'')}">청첩장 공유하기</button><button type="button" class="shb ln" data-copylink="${esc(x.url||'')}">주소 복사하기</button></div></section>
- <footer class="ft">${x.char!=='none'?chars(x.char,x.color):''}<p>${esc(x.groom)} ♥ ${esc(x.bride)}</p></footer></div>`}
+ <footer class="ft">${x.char!=='none'?chars(x.char,x.color,x):''}<p>${esc(x.groom)} ♥ ${esc(x.bride)}</p></footer></div>`}
 const demo=id=>({...fresh(),tpl:id,color:tp(id).c});
 const card=(t,extra)=>`<div class="mini"><div>${inv(demo(t.id),true)}</div></div><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="price">${won(t.p)} <small style="color:var(--ptd);font-weight:600">· 가입 쿠폰 무료</small></span>${extra||''}`;
 
@@ -1025,11 +1102,11 @@ const card=(t,extra)=>`<div class="mini"><div>${inv(demo(t.id),true)}</div></div
 let hi=0,ht;
 function renderHome(){const on=TPL.map(t=>tp(t.id)).filter(t=>t.on!==false);
  $('homeTpl').innerHTML=on.map(t=>`<a class="tc" href="#editor" data-pick="${t.id}" style="text-decoration:none">${card(t)}</a>`).join('');
- const step=()=>{const t=on[hi%on.length];hi++;$('heroPv').innerHTML=inv({...demo(t.id),char:'bear'})};
+ const step=()=>{const t=on[hi%on.length];hi++;$('heroPv').innerHTML=inv({...demo(t.id),char:'pixel'})};
  clearInterval(ht);step();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ht=setInterval(()=>{if((location.hash.slice(1)||'home')==='home'){$('heroPv').style.opacity=0;setTimeout(()=>{step();$('heroPv').style.opacity=1},400)}},4500)}
 function renderShop(){$('shopGrid').innerHTML=TPL.map(t=>tp(t.id)).filter(t=>t.on!==false).map(t=>`<div class="tc">${card(t,`<a class="btnp" href="#editor" data-pick="${t.id}" style="margin-top:6px;justify-content:center">이 템플릿으로 만들기</a>`)}</div>`).join('')||'<p class="empty">판매 중인 템플릿이 없어요.</p>'}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)pick(a.dataset.pick)});
-function pick(id){if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}d.tpl=id;d.color=tp(id).c;if(id==='character'&&d.char==='none')d.char='bear';syncForm();}
+function pick(id){if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}d.tpl=id;d.color=tp(id).c;if(id==='character'&&d.char==='none')d.char='pixel';syncForm();}
 
 /* ---------- 만들기 ---------- */
 function renderTpls(){$('tpls').innerHTML=TPL.map(t=>tp(t.id)).filter(t=>t.on!==false||t.id===d.tpl).map(t=>`<button class="tc${t.id===d.tpl?' sel':''}" type="button" data-t="${t.id}" aria-pressed="${t.id===d.tpl}">${card(t)}</button>`).join('')}
@@ -1038,10 +1115,45 @@ function renderPick(){$('colors').innerHTML=COLORS.map(c=>`<button type="button"
 const AK=[['bank','은행'],['no','계좌번호'],['name','예금주 이름'],['kp','카카오페이 송금 링크 (선택)']];
 const RELS=s=>[s==='신랑'?'신랑':'신부','아버지','어머니'];
 function renderAccs(){$('accs').innerHTML=d.accs.map((a,i)=>`<div class="ar2"><div class="arh"><b>${a.side} 측</b><select data-i="${i}" data-k="rel" aria-label="${a.side} 측 관계">${RELS(a.side).map(r=>`<option${(a.rel||RELS(a.side)[0])===r?' selected':''}>${r}</option>`).join('')}</select><button type="button" class="btns del" data-del="${i}" aria-label="계좌 삭제">✕</button></div><div class="arf">${AK.map(([k,p])=>`<label class="${k}">${p}<input data-i="${i}" data-k="${k}" value="${esc(a[k]||'')}"${k==='no'?' inputmode="numeric"':''}></label>`).join('')}</div></div>`).join('')||'<p class="note">등록된 계좌가 없어요.</p>'}
+let cbTab='g';
+function renderCB(){const ob=$('cbOpen');if(ob)ob.hidden=!['chibi','pixel'].includes(d.char);const box=$('cbBox');if(!box)return;d.cb=d.cb||CB0();const cb=d.cb;
+ const PX=d.char==='pixel';$('cbPv').innerHTML=chars(PX?'pixel':'chibi',d.color,d);document.querySelectorAll('[data-cbtab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cbtab===cbTab));
+ const chip=(who,k,v,l)=>`<button type="button" class="chip" data-cb="${who}.${k}" data-v="${v}" aria-pressed="${String(cb[who][k])===String(v)}">${l}</button>`;
+ const sw=(who,k,arr)=>arr.map(c=>`<button type="button" class="cbsw" style="background:${c}" data-cb="${who}.${k}" data-v="${c}" aria-label="${c}" aria-pressed="${cb[who][k]===c}"></button>`).join('');
+ const pick=(who,k)=>`<label class="cbsw" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative;overflow:hidden" title="직접 고르기"><input type="color" data-cbc="${who}.${k}" value="${/^#[0-9a-f]{6}$/i.test(cb[who][k])?cb[who][k]:'#e0567a'}" style="opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer"></label>`;
+ const row=(l,h)=>`<div class="cbrow2"><span>${l}</span>${h}</div>`;
+ if(cbTab==='g')box.innerHTML=row('머리',CBOPT.ghair.map(([v,l])=>chip('g','hair',v,l)).join(''))+row('머리색',sw('g','hc',CBOPT.hc)+pick('g','hc'))+row('피부',sw('g','skin',CBOPT.skin)+pick('g','skin'))+row('턱시도',sw('g','suit',CBOPT.suit)+pick('g','suit'))+row('넥타이',chip('g','neck','bow','나비넥타이')+chip('g','neck','tie','넥타이'))+row('타이 색',chip('g','tc','','템플릿 색')+sw('g','tc',CBOPT.tie)+pick('g','tc'))+row('가슴 꽃',sw('g','fl',CBOPT.fl)+pick('g','fl')+chip('g','fl','none','없음'));
+ else if(cbTab==='b')box.innerHTML=row('머리',CBOPT.bhair.map(([v,l])=>chip('b','hair',v,l)).join(''))+row('머리색',sw('b','hc',CBOPT.hc)+pick('b','hc'))+row('피부',sw('b','skin',CBOPT.skin)+pick('b','skin'))+row('드레스',sw('b','dress',CBOPT.dress)+pick('b','dress'))+row('소품',CBOPT.acc.map(([v,l])=>chip('b','acc',v,l)).join(''))+row('베일',chip('b','veil',true,'있음')+chip('b','veil',false,'없음'));
+ else if(PX)box.innerHTML='<p class="note">사진 AI 변환은 「내 캐릭터 만들기」에서 쓸 수 있어요.</p>';else box.innerHTML=`<div class="aibox"><b>📸 사진으로 만들기 (AI) · 유료 옵션</b><p>정면 얼굴이 잘 보이는 사진을 넣으면 AI가 웨딩 캐릭터로 그려 줘요. 정식 오픈 때 유료 옵션으로 제공될 예정이에요. 지금은 신랑·신부 탭에서 무료로 직접 꾸밀 수 있어요.</p><div class="cbrow2"><label class="btns" style="cursor:pointer">사진 고르기<input type="file" accept="image/*" id="aiPic" hidden></label>${d.charImg?'<button type="button" class="btns" id="aiClr">AI 캐릭터 지우기</button>':''}</div></div>`}
+function openCB(){d.cb=d.cb||CB0();const z=CB0();d.cb.g={...z.g,...d.cb.g};d.cb.b={...z.b,...d.cb.b};renderCB();$('cbM').classList.add('on')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cbtab]');if(t){cbTab=t.dataset.cbtab;renderCB();return}
+ if(e.target.id==='cbOpen')openCB();if(e.target.id==='cbClose'||e.target.id==='cbM')$('cbM').classList.remove('on');
+ if(e.target.id==='cbReset'){d.cb=CB0();d.charImg='';renderCB();upd()}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cbc;if(!k)return;const[w,f]=k.split('.');d.cb[w][f]=e.target.value;d.charImg='';$('cbPv').innerHTML=chars(d.char==='pixel'?'pixel':'chibi',d.color,d);upd()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(b){const[w,k]=b.dataset.cb.split('.');let v=b.dataset.v;if(k==='veil')v=v==='true';d.cb[w][k]=v;d.charImg='';renderCB();upd();return}
+ if(e.target.id==='aiClr'){d.charImg='';renderCB();upd()}});
+document.addEventListener('change',async e=>{if(e.target.id!=='aiPic')return;const f=e.target.files[0];if(!f)return;
+ if(!CFG.aiCharUrl){toast('AI 사진 변환은 정식 오픈 때 유료 옵션으로 열려요! 지금은 신랑·신부 탭에서 무료로 꾸며 주세요 💕');e.target.value='';return}
+ toast('웨딩 캐릭터로 바꾸는 중이에요… (20~40초)');
+ try{const img=await shrink(f);const r=await fetch(CFG.aiCharUrl,{method:'POST',headers:{'Content-Type':'application/json',...(CFG.supabaseAnonKey?{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}:{})},body:JSON.stringify({image:img,color:d.color})});
+  const j=await r.json();if(!r.ok||!j.image)throw new Error(j.error||'fail');d.charImg=j.image;renderCB();upd();toast('완성! 캐릭터가 바뀌었어요 🎉')}
+ catch(err){toast('변환에 실패했어요. 다른 사진으로 다시 해 주세요')}e.target.value=''});
+let pfI=-1;
+function pfShow(){const u=d.photos[pfI];if(!u)return;const f=FOC[fkey(u)]||[50,40];[ 'pfBox','pfBox2'].forEach(id=>{const b=$(id);b.style.backgroundImage=`url(${u})`;b.style.backgroundPosition=`${f[0]}% ${f[1]}%`});$('pfX').value=f[0];$('pfY').value=f[1]}
+function pfSet(x,y){const u=d.photos[pfI];if(!u)return;x=Math.round(Math.min(100,Math.max(0,x)));y=Math.round(Math.min(100,Math.max(0,y)));d.pfoc=d.pfoc||{};d.pfoc[fkey(u)]=[x,y];FOC[fkey(u)]=[x,y];pfShow()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-pfoc]');if(b){pfI=+b.dataset.pfoc;await ensureFocus(d);pfShow();$('pfM').classList.add('on');return}
+ if(e.target.id==='pfDone'||e.target.id==='pfM'){$('pfM').classList.remove('on');renderPhotos();upd()}
+ if(e.target.id==='pfCenter')pfSet(50,50);
+ if(e.target.id==='pfAuto'){const u=d.photos[pfI];const f=await focusOf(u);pfSet(f[0],f[1])}});
+document.addEventListener('input',e=>{if(e.target.id==='pfX'||e.target.id==='pfY')pfSet(+$('pfX').value,+$('pfY').value)});
+(()=>{let st=null;const box=()=>$('pfBox');
+ document.addEventListener('pointerdown',e=>{if(e.target.id!=='pfBox')return;const u=d.photos[pfI];const f=FOC[fkey(u)]||[50,40];st={x:e.clientX,y:e.clientY,f:[...f]};box().classList.add('drag');box().setPointerCapture(e.pointerId)});
+ document.addEventListener('pointermove',e=>{if(!st)return;const r=box().getBoundingClientRect();pfSet(st.f[0]-(e.clientX-st.x)/r.width*100,st.f[1]-(e.clientY-st.y)/r.height*100)});
+ document.addEventListener('pointerup',()=>{if(st){st=null;box().classList.remove('drag')}})})();
 function upd(){$('pv').innerHTML=inv(d);if(!editing)store('inv-draft',{...d,photos:[]});
  document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===d.color));document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===d.char))}
 const F=['groom','bride','gp','bp','date','time','venue','hall','addr','greet','hallTel','groomTel','brideTel','subway','bus','car'];
-function syncForm(){F.forEach(k=>$(k).value=d[k]||'');renderTpls();renderPick();renderAccs();
+function syncForm(){ensureFocus(d).then(c=>{if(c)upd()});F.forEach(k=>$(k).value=d[k]||'');if(!d.cb)d.cb=CB0();setTimeout(renderCB);renderTpls();renderPick();renderAccs();
  renderPhotos();
  $('editbar').classList.toggle('on',!!editing);codeUI();upd()}
 function codeOK(){const c=findCode(d.code);return c&&!c.used&&c.tpl===d.tpl?c:null}
@@ -1049,25 +1161,25 @@ function codeUI(){const c=findCode(d.code),box=document.querySelector('.codebox'
  if(editing)m='이미 발급된 청첩장이에요. 코드 없이 바로 수정돼요.';else if(d.code&&!c)m='없는 코드예요. 다시 확인해 주세요.';else if(c&&c.used)m='이미 사용된 코드예요.';else if(c&&c.tpl!==d.tpl)m=`이 코드는 '${tp(c.tpl).n}' 전용이에요. 템플릿을 바꾸려면 코드 적용을 다시 눌러 주세요.`;else if(c)m=`✓ '${tp(c.tpl).n}' 코드가 적용됐어요. 바로 발급할 수 있어요.`;
  $('codeMsg').textContent=m;box.classList.toggle('ok',!!codeOK()||!!editing);
  $('submit').textContent=editing?'수정 내용 저장':(!SB&&codeOK())?'코드로 청첩장 발급하기':USER?`포인트로 발급하기 · ${tp(d.tpl).p.toLocaleString('ko-KR')}P`:'로그인하고 발급하기'}
-$('codeOk').onclick=()=>{d.code=$('code').value.trim().toUpperCase();const c=findCode(d.code);if(c&&!c.used&&c.tpl!==d.tpl){d.tpl=c.tpl;d.color=tp(c.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='bear';syncForm();return}codeUI()};
+$('codeOk').onclick=()=>{d.code=$('code').value.trim().toUpperCase();const c=findCode(d.code);if(c&&!c.used&&c.tpl!==d.tpl){d.tpl=c.tpl;d.color=tp(c.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='pixel';syncForm();return}codeUI()};
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('codeOk').click()}});
 F.forEach(k=>$(k).addEventListener('input',e=>{if(k==='date'&&!e.target.value)return;d[k]=e.target.value;upd()}));
-$('tpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;d.tpl=b.dataset.t;d.color=tp(d.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='bear';syncForm()});
+$('tpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;d.tpl=b.dataset.t;d.color=tp(d.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='pixel';syncForm()});
 $('colors').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){d.color=b.dataset.c;$('cc').value=d.color;upd()}});
-$('chars').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){d.char=b.dataset.ch;upd()}});
+$('chars').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){d.char=b.dataset.ch;if(!d.cb)d.cb=CB0();renderCB();upd();if(d.char==='chibi'||d.char==='pixel')openCB()}});
 $('ai').onclick=()=>{gi=(gi+1)%GREETS.length;d.greet=GREETS[gi];$('greet').value=d.greet;upd()};
 $('accs').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){d.accs[+t.dataset.i][t.dataset.k]=t.value;upd()}});
 $('accs').addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'){d.accs[+t.dataset.i].rel=t.value;upd()}});
 $('accs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){d.accs.splice(+b.dataset.del,1);renderAccs();upd()}});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{d.accs.push({side:b.dataset.add,rel:b.dataset.add,bank:'',no:'',name:'',kp:''});d.accs.sort((x,y)=>(x.side==='신랑'?0:1)-(y.side==='신랑'?0:1));renderAccs();upd()});
 function shrink(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};im.onerror=()=>r(null);im.src=fr.result};fr.readAsDataURL(file)})}
-$('photo').onchange=async e=>{for(const f of [...e.target.files]){if(d.photos.length>=7)break;const u=await shrink(f);if(u)d.photos.push(u)}e.target.value='';renderPhotos();upd()};
+$('photo').onchange=async e=>{for(const f of [...e.target.files]){if(d.photos.length>=7)break;const u=await shrink(f);if(u)d.photos.push(u)}e.target.value='';renderPhotos();upd();if(await ensureFocus(d))upd()};
 $('pclear').onclick=()=>{d.photos=[];renderPhotos();upd()};
 const PH0='사진을 올리면 곰돌이 자리에 커플 사진이 들어가요. 첫 장은 표지(대표) 사진이에요.';
 function renderMap(){$('mapPrev').innerHTML=d.mapImg?`<div class="pt main" style="width:120px;height:90px"><img src="${d.mapImg}" alt="약도" style="width:100%;height:100%;object-fit:cover;border-radius:10px"><button type="button" class="px" id="mapDel" aria-label="약도 삭제">×</button></div>`:'';const x=$('mapDel');if(x)x.onclick=()=>{d.mapImg='';renderMap();upd()}}
 $('mapf').onchange=async e=>{const f=e.target.files[0];if(f){const u=await shrink(f);if(u)d.mapImg=u}e.target.value='';renderMap();upd()};
 function renderPhotos(){renderMap();const n=d.photos.length;$('pcount').textContent=n?`사진 ${n}장 · 사진을 누르면 대표 사진이 돼요`:PH0;$('pclear').style.display=n?'':'none';
- $('pthumbs').innerHTML=d.photos.map((u,i)=>`<div class="pt${i?'':' main'}"><button type="button" class="pmk" data-pmain="${i}" aria-label="${i+1}번 사진을 대표 사진으로"><img src="${u}" alt=""></button>${i?'':'<span class="ptag">대표</span>'}<button type="button" class="px" data-pdel="${i}" aria-label="${i+1}번 사진 삭제">×</button></div>`).join('')}
+ $('pthumbs').innerHTML=d.photos.map((u,i)=>`<div class="pt${i?'':' main'}"><button type="button" class="pmk" data-pmain="${i}" aria-label="${i+1}번 사진을 대표 사진으로"><img src="${u}" alt="" style="object-position:${(FOC[fkey(u)]||[50,40]).join('% ')}%"></button>${i?'':'<span class="ptag">대표</span>'}<button type="button" class="px" data-pdel="${i}" aria-label="${i+1}번 사진 삭제">×</button><button type="button" class="pfb" data-pfoc="${i}" aria-label="${i+1}번 사진 위치 조정">✥ 위치</button></div>`).join('')}
 $('pthumbs').addEventListener('click',e=>{const x=e.target.closest('[data-pdel]');if(x){d.photos.splice(+x.dataset.pdel,1);renderPhotos();upd();return}
  const m=e.target.closest('[data-pmain]');if(m&&+m.dataset.pmain>0){const [p]=d.photos.splice(+m.dataset.pmain,1);d.photos.unshift(p);renderPhotos();upd()}});
 
@@ -1096,7 +1208,7 @@ $('payOk').onclick=async()=>{if(!payFor)return;const pf=payFor;payFor=null;$('pa
  if(pf.mode==='points'){await issueWithPoints();return}
  const c=newCode(pf.tpl,'결제');if(pf.mode==='editor'){d.code=c;issue(c)}else{$('cmTpl').textContent=`${tp(pf.tpl).n} 템플릿 전용`;$('cmCode').textContent=c;$('codeM').classList.add('on');$('cmGo').focus()}};
 $('cmCopy').onclick=e=>cp($('cmCode').textContent,e.target);$('cmNo').onclick=()=>$('codeM').classList.remove('on');
-$('cmGo').onclick=()=>{const c=findCode($('cmCode').textContent);$('codeM').classList.remove('on');if(!c)return;if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}d.tpl=c.tpl;d.color=tp(c.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='bear';d.code=c.code;if(location.hash==='#editor')syncForm();else location.hash='editor'};
+$('cmGo').onclick=()=>{const c=findCode($('cmCode').textContent);$('codeM').classList.remove('on');if(!c)return;if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}d.tpl=c.tpl;d.color=tp(c.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='pixel';d.code=c.code;if(location.hash==='#editor')syncForm();else location.hash='editor'};
 
 /* ---------- 내 청첩장 ---------- */
 function renderMine(){if(!USER){$('mine').innerHTML='<div class="empty"><p style="font-size:17px;font-weight:600">로그인하면 여기서 청첩장을 만들고 관리할 수 있어요</p><p class="note">신규 가입하면 5,000P 쿠폰으로 청첩장 1개를 무료로 만들 수 있어요 🎁</p><button class="btnp" type="button" id="myLogin">로그인 / 가입하기</button></div>';$('myLogin').onclick=()=>openAuth('join');return}
@@ -1172,23 +1284,23 @@ const SL=[
 {t:'시장',c:'blush',h:()=>{const mx=24;return`<p class="k">시장</p><h2>결혼은 다시 늘고 있어요</h2><div class="cols2"><div><p class="big">24만 쌍</p><p>2025년 혼인 건수 <b>240,326건</b><br>전년보다 <b>8.1% 증가</b>, 3년 연속 증가 · 7년 만에 최다</p></div><div class="mk">${MAR.map(([y,v])=>`<div><b>${v}만</b><i style="height:${v/mx*80}%"></i><span>${y}</span></div>`).join('')}</div></div>${SRC}`},
  n:'시장은 다시 커지고 있습니다. 2025년 혼인 건수는 약 24만 건으로 전년보다 8.1% 늘었고, 3년 연속 증가했습니다. 결혼하는 모든 커플이 청첩장을 만들기 때문에, 매년 24만 쌍이 잠재 고객입니다.',
  e:'<h3>근거</h3><p>국가데이터처 「2025년 혼인·이혼 통계」(2026.3.19): 혼인 24만 326건, 전년 대비 8.1%(1만 8천 건) 증가. 2022년 19만 2천 건이 역대 최저, 2023년 19만 4천 건으로 반등 후 3년 연속 증가.</p><p>그래프의 2024년 값(22.2만)은 2025년 24.0만에서 증가분 1.8만을 뺀 값이에요.</p><h3>예상 질문</h3><p><b>Q. 앞으로도 계속 늘까요?</b><br>A. 에코붐 세대가 30대 초반에 들어선 영향이 크다는 분석이 있어요. 단, 계속 늘지는 장담할 수 없어서 보수적으로 잡았어요.</p>'},
-{t:'해결',c:'lav',h:()=>`<p class="k">해결</p><h2>가입하고, 고르고, 바로 발급</h2><div class="stp">${[["🙋","회원가입","5,000P 쿠폰 지급"],["🎨","템플릿 고르기","11가지 디자인"],["✍️","정보 입력","이름·일정·사진"],["🎫","포인트로 발급","버튼 한 번"],["🔗","링크·QR 공유","카톡·문자로 전송"]].map(([ic,a,b],i)=>`<div><i>${ic}</i><em>${i+1}</em><b>${a}</b><span>${b}</span></div>`).join("")}</div><div class="grid3"><div class="bx"><b>3분 완성</b><span>이름·일정·사진·컬러·캐릭터만 바꾸면 끝</span></div><div class="bx"><b>언제든 직접 수정</b><span>발급 후에도 같은 링크에 바로 반영</span></div><div class="bx"><b>하객 소통까지</b><span>방명록 · 참석 의사 · 축의금 계좌</span></div></div>`,
+{t:'해결',c:'lav',h:()=>`<p class="k">해결</p><h2>가입하고, 고르고, 바로 발급</h2><div class="stp">${[["🙋","회원가입","5,000P 쿠폰 지급"],["🎨","템플릿 고르기","14가지 디자인"],["✍️","정보 입력","이름·일정·사진"],["🎫","포인트로 발급","버튼 한 번"],["🔗","링크·QR 공유","카톡·문자로 전송"]].map(([ic,a,b],i)=>`<div><i>${ic}</i><em>${i+1}</em><b>${a}</b><span>${b}</span></div>`).join("")}</div><div class="grid3"><div class="bx"><b>3분 완성</b><span>이름·일정·사진·컬러·캐릭터만 바꾸면 끝</span></div><div class="bx"><b>언제든 직접 수정</b><span>발급 후에도 같은 링크에 바로 반영</span></div><div class="bx"><b>하객 소통까지</b><span>방명록 · 참석 의사 · 축의금 계좌</span></div></div>`,
  n:'모청이의 해결 방법은 간단합니다. 회원가입 후 템플릿을 고르고, 이름·일정·사진만 바꾸면 바로 링크와 QR이 발급됩니다. 기다릴 필요 없이 3분이면 끝나고, 발급 후에도 언제든 직접 수정할 수 있습니다.',
  e:'<h3>예상 질문</h3><p><b>Q. 지금은 왜 결제가 없나요?</b><br>A. 베타 기간이라 가입 쿠폰(5,000P)으로 무료 체험을 제공하고 있습니다. 사업자 등록 후 결제를 연결할 예정입니다.</p>'},
 {t:'제품 데모',c:'blush',h:()=>`<p class="k">제품</p><h2>한 페이지에 담긴 모바일 청첩장</h2><div class="cols2"><div class="dph">${inv({...demo('empress')})}</div><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>표지 + 배경음악</b><span>템플릿마다 다른 표지 연출과 오리지널 BGM</span></div><div class="bx"><b>달력 · 카운트다운 · 지도</b><span>실시간 카운트다운, 지도와 길찾기·교통 안내</span></div><div class="bx"><b>갤러리 · 방명록 · 참석</b><span>템플릿별 사진 배치, 방명록, 참석 의사 전달</span></div></div></div>`,
  n:'모청이 청첩장은 일반 모바일 청첩장처럼 한 페이지로 구성됩니다. 링크를 열면 템플릿에 맞는 표지와 배경음악이 나오고, 아래로 내리면 인사말, 갤러리, 예식 일시와 카운트다운, 지도와 교통 안내, 축의금 계좌, 방명록, 참석 의사 전달까지 차례로 이어집니다. 하객이 필요한 정보를 한 번에 확인할 수 있습니다.',
  e:'<h3>예상 질문</h3><p><b>Q. 부모님 세대도 쓰기 쉬운가요?</b><br>A. 계좌는 버튼 하나로 복사되고, QR을 종이 청첩장에 인쇄하면 카메라로 바로 열려요.</p>'},
-{t:'템플릿 14종',c:'cream',h:()=>`<p class="k">템플릿</p><h2>PPT처럼 비슷하지 않게, 14가지 세계관</h2><div class="tg">${TPL.map(t=>`<span><div>${inv(demo(t.id),true)}</div><small>${esc(t.n)}</small></span>`).join('')}</div><p class="sub">🐻 곰돌이 캐릭터는 예시예요. 웨딩 사진을 넣으면 그 자리에 사진이 들어가요 · 참고 이미지 한 장으로 새 템플릿도 만들 수 있어요</p>`,
- n:'템플릿은 현재 14종입니다. 봄·여름·가을·겨울 계절 템플릿부터 Y2K, 미니홈피, 한옥 혼례까지 분위기가 모두 다르고, 글꼴과 배경음악, 사진 배치도 템플릿마다 다르게 설계했습니다. 참고 이미지만 있으면 AI로 새 템플릿을 빠르게 추가할 수 있어, 계절이나 유행에 맞춰 템플릿을 계속 늘려갈 수 있습니다. 화면의 곰돌이 캐릭터는 예시이고, 웨딩 사진을 넣으면 그 자리가 사진으로 바뀝니다.',
+{t:'템플릿 14종',c:'cream',h:()=>`<p class="k">템플릿</p><h2>PPT처럼 비슷하지 않게, 14가지 세계관</h2><div class="tg">${TPL.map(t=>`<span><div>${inv(demo(t.id),true)}</div><small>${esc(t.n)}</small></span>`).join('')}</div><p class="sub">👰 신랑·신부 캐릭터는 머리·옷·넥타이·꽃까지 직접 꾸며요. 웨딩 사진을 넣으면 그 자리에 사진이 들어가요 · 참고 이미지 한 장으로 새 템플릿도 만들 수 있어요</p>`,
+ n:'템플릿은 현재 14종입니다. 봄·여름·가을·겨울 계절 템플릿부터 Y2K, 미니홈피, 한옥 혼례까지 분위기가 모두 다르고, 글꼴과 배경음악, 사진 배치도 템플릿마다 다르게 설계했습니다. 참고 이미지만 있으면 AI로 새 템플릿을 빠르게 추가할 수 있어, 계절이나 유행에 맞춰 템플릿을 계속 늘려갈 수 있습니다. 사진이 없어도 신랑·신부 캐릭터의 머리, 옷, 넥타이, 꽃까지 직접 꾸밀 수 있고, 웨딩 사진을 넣으면 그 자리가 사진으로 바뀝니다.',
  e:'<h3>예상 질문</h3><p><b>Q. 다른 작품 디자인을 베끼는 건 아닌가요?</b><br>A. 웹툰 캐릭터·브랜드 로고는 쓰지 않고 분위기만 참고해서 새로 그렸어요. 판매할 거라 저작권을 지켰습니다.</p>'},
-{t:'차별점',c:'blush',h:()=>`<p class="k">경쟁 비교</p><h2>빠르고, 싸고, 움직여요</h2><div class="scroll"><table><thead><tr><th></th><th>맞춤 제작 (크몽 등)</th><th>모청이</th></tr></thead><tbody>
+{t:'차별점',c:'blush',h:()=>`<p class="k">경쟁 비교</p><h2>빠르고, 저렴하고, 움직여요</h2><div class="scroll"><table><thead><tr><th></th><th>맞춤 제작 (크몽 등)</th><th>모청이</th></tr></thead><tbody>
 <tr><td>가격</td><td>약 1만~10만 원</td><td class="me">5,000원</td></tr><tr><td>제작 시간</td><td>주문 후 며칠</td><td class="me">3분, 바로 발급</td></tr>
 <tr><td>수정</td><td>2~5회 제한</td><td class="me">무제한, 직접 수정</td></tr><tr><td>표지 연출 · BGM</td><td>비싼 옵션에만</td><td class="me">전 템플릿 기본</td></tr>
 <tr><td>제작 방식</td><td>1:1 주문 제작</td><td class="me">셀프 제작 · 즉시 발급</td></tr></tbody></table></div>`,
  n:'기존 맞춤 제작 서비스와 비교해 보겠습니다. 모청이는 가장 저렴한 맞춤 제작 상품의 절반 수준인 5천 원이고, 주문 후 기다릴 필요 없이 바로 발급됩니다. 수정은 횟수 제한 없이 직접 할 수 있고, 다른 곳에서는 추가 비용이 드는 표지 연출과 배경음악이 모든 템플릿에 기본으로 들어갑니다.',
  e:'<h3>근거</h3><p>크몽 모바일 청첩장 상품 예시: 기본형 10,000원(사진·문구 교체), 프리미엄 99,000원(오프닝 애니메이션 포함, 작업 3일, 수정 3회). 다른 상품은 수정 5회, 링크 예식 후 3개월 유지 등.</p><h3>예상 질문</h3><p><b>Q. 바른손·보자기카드 같은 큰 회사와는요?</b><br>A. 큰 회사는 종이 청첩장과 묶어 팔아요. 모청이는 모바일만, 감성 템플릿과 움직임으로 20~30대를 공략해요. (발표 전 실제 가격을 한 번 더 확인해 두기)</p>'},
-{t:'비즈니스 모델',c:'peach',h:()=>`<p class="k">수익 구조</p><h2>청첩장 1건 = 5,000원</h2><div class="cols2"><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>베타: 가입 쿠폰</b><span>신규 가입 5,000P (30일) → 첫 청첩장 무료</span></div><div class="bx"><b>정식 오픈: 결제</b><span>사업자 등록 후 토스페이먼츠 연결</span></div></div><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>추가 수익 (계획)</b><span>프리미엄 템플릿 · 부모님용 청첩장 · 링크 기간 연장 · 종이 청첩장 QR 인쇄</span></div><div class="bx"><b>운영 비용</b><span>Supabase·Render 무료 요금제로 시작</span></div></div></div>`,
- n:'수익 구조입니다. 청첩장 1건당 5천 원을 받습니다. 현재는 베타 기간으로, 신규 가입자에게 5천 포인트 쿠폰을 드려 첫 청첩장을 무료로 체험하게 하고 있습니다. 정식 오픈 후에는 결제를 연결하고, 프리미엄 템플릿과 부모님용 청첩장 같은 추가 상품으로 매출을 늘릴 계획입니다.',
+{t:'비즈니스 모델',c:'peach',h:()=>`<p class="k">수익 구조</p><h2>청첩장 1건 = 5,000원</h2><div class="cols2"><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>베타: 가입 쿠폰</b><span>신규 가입 5,000P (30일) → 첫 청첩장 무료</span></div><div class="bx"><b>정식 오픈: 결제</b><span>사업자 등록 후 토스페이먼츠 연결</span></div></div><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>추가 수익 (계획)</b><span>AI 사진 캐릭터 변환 · 프리미엄 템플릿 · 부모님용 청첩장 · 링크 기간 연장 · 종이 청첩장 QR 인쇄</span></div><div class="bx"><b>운영 비용</b><span>Supabase·Render 무료 요금제로 시작</span></div></div></div>`,
+ n:'수익 구조입니다. 청첩장 1건당 5천 원을 받습니다. 현재는 베타 기간으로, 신규 가입자에게 5천 포인트 쿠폰을 드려 첫 청첩장을 무료로 체험하게 하고 있습니다. 정식 오픈 후에는 결제를 연결하고, 사진을 웨딩 캐릭터로 바꿔 주는 AI 변환, 프리미엄 템플릿, 부모님용 청첩장 같은 유료 옵션으로 매출을 늘릴 계획입니다.',
  e:'<h3>예상 질문</h3><p><b>Q. 운영비는 얼마나 드나요?</b><br>A. Supabase·Vercel 무료 요금제로 시작할 수 있어요. 도메인 비용과 카드 결제 수수료(결제대행사 계약 조건에 따라 다름) 정도가 고정으로 나가요.</p><p><b>Q. 5천 원이면 너무 싸지 않나요?</b><br>A. 첫 고객을 모으려고 진입 가격을 낮췄어요. 프리미엄 템플릿과 추가 상품으로 객단가를 올릴 계획이에요.</p>'},
 {t:'AI 자동화',c:'dark',h:()=>`<p class="k">AI 자동화 시스템</p><h2>사람 손 없이 돌아가는 구조</h2><div class="flow" style="color:#2b1a22"><span>회원가입</span>→<span>쿠폰 자동 지급</span>→<span>고객이 직접 편집</span>→<span>포인트 차감·발급</span>→<span>링크·QR 자동 생성</span></div><div class="grid3"><div class="bx"><b>AI 인사말</b><span>두 사람 이야기를 넣으면 맞춤 인사말 작성 (Claude API)</span></div><div class="bx"><b>AI 템플릿 제작</b><span>레퍼런스 이미지로 새 템플릿을 빠르게 디자인</span></div><div class="bx"><b>운영 대시보드</b><span>매출 · 회원 · 로그인 기록 · 템플릿 관리</span></div></div>`,
  n:'모청이는 AI 자동화를 기반으로 운영됩니다. 가입, 포인트 지급, 발급, 링크와 QR 생성까지 사람이 개입하지 않아도 자동으로 처리됩니다. 또한 템플릿 디자인과 사이트 개발 자체를 AI와 함께 진행해, 혼자서도 빠르게 기능을 추가하고 수정할 수 있습니다.',
@@ -1203,7 +1315,7 @@ const SL=[
  n:'모청이는 지금 베타 서비스로 누구나 사용할 수 있습니다. 회원가입만 하면 5천 포인트 쿠폰으로 첫 청첩장을 무료로 만들 수 있습니다. 직접 사용해 보시고 불편한 점이나 원하는 기능을 알려주시면 서비스에 바로 반영하겠습니다. 이상으로 모청이 소개를 마치겠습니다. 감사합니다.',
  e:'<h3>시연 순서</h3><p>회원가입(5,000P 지급) → 템플릿 선택 → 이름·사진 입력 → 포인트로 발급 → 내 청첩장에서 링크·QR 확인 → 하객 화면에서 BGM·방명록 보여주기</p>'}];
 const fmtN=t=>esc(t).split(/(?<=[.?!])\s+/).map(x=>`<span class="sn">${x.replace(/(\d[\d,.]*\s?(?:만|천|%|건|원|쌍|종|P|포인트|분|일)[^\s,.]*)/g,'<b>$1</b>')}</span>`).join('');
-let di=0,dtab='note';
+let di=0,dtab='toc';
 function renderDeck(){const S=SL[di];const KN=['첫','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];$('stage').innerHTML=`<div class="sd ${S.c||''}">${S.h()}</div><span class="chap">${pad(di+1)} / ${pad(SL.length)} · ${esc(S.t)}</span>`;$('dNum').textContent=`${pad(di+1)} / ${pad(SL.length)}`;
  $('dPrev').disabled=di===0;$('dNext').textContent=di===SL.length-1?'처음으로':'다음 →';
  document.querySelectorAll('[data-dt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dt===dtab));
@@ -1222,7 +1334,7 @@ $('dFull').onclick=async()=>{try{if(document.fullscreenElement)await document.ex
 let galUrls=[];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-galall]');if(!b)return;const inv0=b.closest('.inv');const id=inv0.querySelector('.gbf')?.dataset.gid;
  const src=inv0.__photos||null;galUrls=[...inv0.querySelectorAll('.gi[data-gi]')].map(el=>el.style.backgroundImage.slice(5,-2));const all=(window.__curPhotos&&window.__curPhotos.length>galUrls.length)?window.__curPhotos:galUrls;galUrls=all;
- $('galT').textContent=`웨딩 갤러리 · ${galUrls.length}장`;$('galGrid').innerHTML=galUrls.map((u,i)=>`<button type="button" class="gg" data-gall="${i}" style="background-image:url(${u})" aria-label="사진 ${i+1} 크게 보기"></button>`).join('');$('galM').classList.add('on');$('galX').focus()});
+ $('galT').textContent=`웨딩 갤러리 · ${galUrls.length}장`;$('galGrid').innerHTML=galUrls.map((u,i)=>`<button type="button" class="gg" data-gall="${i}" style="background-image:url(${u})${fp(u)}" aria-label="사진 ${i+1} 크게 보기"></button>`).join('');$('galM').classList.add('on');$('galX').focus()});
 $('galX').onclick=()=>$('galM').classList.remove('on');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').classList.contains('on'))$('galM').classList.remove('on')});
 $('galGrid').addEventListener('click',e=>{const g=e.target.closest('[data-gall]');if(!g)return;lbUrls=galUrls;$('lbs').innerHTML=lbUrls.map((u,i)=>`<img src="${u}" alt="사진 ${i+1}">`).join('');$('lb').classList.add('on');const i=+g.dataset.gall;requestAnimationFrame(()=>{$('lbs').scrollLeft=$('lbs').clientWidth*i;lbNum()})});
 let lbUrls=[];
