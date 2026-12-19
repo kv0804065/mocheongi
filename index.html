@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>모청이 모바일 청첩장</title>
+<title>Onday 온데이 · 좋은 날도 슬픈 날도, 그날의 초대장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Nanum+Pen+Script&family=Bagel+Fat+One&family=Hahmlet:wght@400;600;700&family=Nanum+Myeongjo:wght@400;700&family=Jua&family=Diphylleia&family=Do+Hyeon&family=Song+Myung&family=Hi+Melody&family=Nanum+Brush+Script&family=Cormorant+Garamond:ital,wght@1,500&family=Cute+Font&family=Gowun+Dodum&family=Sunflower:wght@300;500&family=Poor+Story&family=Press+Start+2P&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
@@ -170,7 +170,7 @@ td.mono{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
 .sheet .tot{border-top:1px solid var(--line);padding-top:10px;font-size:18px}
 .viewer .sheet{padding:0;background:none;width:auto}.viewer .phone{height:min(760px,86vh)}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
-/* 내 청첩장 */
+/* 내 초대장 */
 .mine{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
 .oc{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:14px;grid-template-columns:110px minmax(0,1fr) 116px;align-items:start;background:var(--card)}
 .oc .mini{width:110px;height:170px;--s:.3056;margin:0}.oc h3{margin:0;font-size:18px}.oc p{margin:2px 0}.oc .url{font-size:13px;overflow-wrap:anywhere}
@@ -618,71 +618,253 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;b
 @keyframes wave{to{transform:translateX(40px)}}
 /* 발표 가독성 */
 .sd .bx span{font-size:15px;line-height:1.55}.sd .bx b{line-height:1.35}.sd p.sub{font-size:clamp(16px,1.6vw,19px)}.tg small{font-size:13px}.sd .k{font-size:15px}
+/* ===== MOA 리브랜딩 (깔끔 · 누구에게나 · 기억에 남게) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#191f28;--mute:#6b7684;--line:#e5e8eb;--card:#f7f8fa;--plum:#191f28;--pt:#12a27e;--ptd:#0b7f62;--blush:#eef8f4;--moa1:#12a27e;--moa2:#ffb547;--moa3:#ff6f61}
+:root[data-theme=dark]{color-scheme:light}
+body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em}
+.nav{background:#ffffffee;border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font:800 23px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;color:var(--ink);letter-spacing:.02em}
+.logo svg{width:30px;height:30px;flex:none}.logo small{font:600 12px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;color:var(--mute);letter-spacing:0}
+.beta{background:var(--ink)}
+.nav nav a.on{background:var(--blush);color:var(--ptd)}
+.btnp{border-radius:14px;background:var(--ink);font-weight:700}.btnp:hover{background:#333d4b}
+.btns{border-radius:12px;background:#fff}
+.authb{background:#fff}.authb.in{border-color:var(--pt);color:var(--ptd)}
+h1{letter-spacing:-.03em}h2{letter-spacing:-.02em}
+.hero2{background:radial-gradient(circle at 92% 8%,#fff1d6 0,transparent 36%),radial-gradient(circle at 6% 92%,#e3f6ef 0,transparent 40%),#fff}
+.h2wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:center}
+@media(max-width:820px){.h2wrap{grid-template-columns:1fr}.hero2 .phone{display:none}}
+body{word-break:keep-all}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-weight:700;font-size:14px;color:var(--ptd);background:var(--blush);border-radius:20px;padding:6px 12px}
+.hero2 h1{font-size:clamp(34px,5.6vw,58px);line-height:1.12;font-weight:800;margin:0 0 16px}
+.hl{background:linear-gradient(transparent 62%,#ffe1a6 62%);padding:0 4px}
+.hero2 .lead{font-size:18px;color:#4e5968;max-width:30em}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero2 .phone{border-color:#191f28;height:600px;box-shadow:0 30px 60px -28px #191f2866}
+.evgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.evcard{display:flex;flex-direction:column;gap:6px;padding:20px 18px;border-radius:20px;background:color-mix(in srgb,var(--e) 10%,#fff);border:1px solid color-mix(in srgb,var(--e) 22%,#fff);color:var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer;transition:transform .15s}
+.evcard:hover{transform:translateY(-3px)}.evcard i{font-style:normal;font-size:34px;line-height:1}.evcard b{font-size:19px}.evcard small{color:#4e5968;font-size:14px;line-height:1.45}
+.feat2{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.feat2 li{background:var(--card);border-radius:18px;padding:18px}.feat2 b{display:block;font-size:17px;margin:4px 0 2px}.feat2 span{color:var(--mute);font-size:14px}
+.step{background:var(--card)}
+.evchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.evchips .chip{min-height:48px;padding:0 16px;font-weight:600;border-radius:14px}
+.evchips .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.evnote{background:var(--blush);border-radius:12px;padding:10px 12px;font-size:14px;color:#205c4b;margin:0}
+.tc{border-radius:18px;background:#fff}.tc.sel{border-color:var(--ink)}
+.newinv{border-color:var(--ink);background:var(--card)}.newinv span{background:var(--ink)}
+.wallet b{color:var(--ink)}
+.shopev{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.shopev .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.evtag{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:1px 7px;background:var(--card);border:1px solid var(--line);margin-left:4px;vertical-align:middle}
+
+/* ===== 행사 초대장 공통 ===== */
+.inv.ev{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif}
+.ev .evc{position:relative;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 28px 44px;overflow:hidden;text-align:center}
+.ev .evc>*{position:relative;z-index:1}
+.ev .evc .deco{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.ev .eb2{font-size:13px;letter-spacing:.28em;text-transform:uppercase;margin:0}
+.ev .ttl{font-size:30px;font-weight:800;line-height:1.3;margin:0;letter-spacing:-.02em}
+.ev .sub2{font-size:15px;margin:0;opacity:.85;line-height:1.7}
+.ev .pic{width:220px;height:220px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 16px 36px -18px #0007}
+.ev .pic>div{width:100%;height:100%}
+.ev .pic .ph0{display:grid;place-items:center}
+.ev .who{margin-top:18px;font-size:15px;line-height:1.9}
+.ev .who b{font-weight:700}
+.ev .mourn{list-style:none;padding:0;margin:14px 0 0;font-size:15px;line-height:2}
+.ev .sched{display:grid;gap:10px;max-width:300px;margin:14px auto 0;text-align:left}
+.ev .sched div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--soft);padding:8px 2px;font-size:15px}
+.ev .sched span{opacity:.7}
+.ev .grow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.ev .grow div{background:var(--soft);border-radius:14px;padding:12px 4px}.ev .grow b{display:block;font-size:13px;opacity:.75}.ev .grow span{font-size:14px;font-weight:700}
+.ev .calb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.ev .calb a,.ev .calb button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--c);background:#fff;color:var(--deep);font:600 13px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.ev .note2{font-size:13px;opacity:.75;margin-top:10px}
+.ev .ft p{font-weight:600}
+
+/* 돌·백일 · 구름 */
+.t-baby-cloud .evc{background:linear-gradient(180deg,#d9ecff 0%,#f3f9ff 60%,#fff 100%);color:#24486b}
+.t-baby-cloud .ttl{color:#24486b}.t-baby-cloud .eb2{color:#6fa8dc;font-family:"Dancing Script",cursive;font-size:30px;letter-spacing:0;text-transform:none}
+.t-baby-cloud .pic{border:8px solid #fff}
+/* 돌·백일 · 별밤 */
+.t-baby-star .evc{background:radial-gradient(circle at 50% 30%,#2c3a6b,#141c3b 70%);color:#fdf3d0}
+.t-baby-star .ttl{color:#ffe08a}.t-baby-star .eb2{color:#ffe08a}
+.t-baby-star .pic{border-radius:110px 110px 18px 18px;height:260px;border:3px solid #ffe08a}
+/* 잔치 · 금빛 */
+.t-feast-gold{background:#fbf7ee}
+.t-feast-gold .evc{background:#f7f0e1;color:#5a3f12;font-family:"Nanum Myeongjo",serif}
+.t-feast-gold .evc::before{content:"";position:absolute;inset:16px;border:2px solid #c9a54a;outline:1px solid #c9a54a;outline-offset:-8px;z-index:0}
+.t-feast-gold .ttl{font-family:"Nanum Myeongjo",serif;color:#5a3f12}.t-feast-gold .eb2{color:#a8822e}
+.t-feast-gold .pic{border:4px solid #c9a54a;border-radius:16px;width:200px;height:250px}
+/* 잔치 · 모란 */
+.t-feast-peony .evc{background:linear-gradient(180deg,#fff0f4,#fff);color:#6b1235;font-family:"Hahmlet",serif}
+.t-feast-peony .ttl{font-family:"Hahmlet",serif;color:#a3154f}.t-feast-peony .eb2{color:#c2185b}
+.t-feast-peony .pic{border:6px solid #fff;box-shadow:0 0 0 2px #f3b3c8}
+/* 모임 · 팝 */
+.t-party-pop .evc{background:#fff6e9;color:#2b1b10}
+.t-party-pop .ttl{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:40px;color:#ff6b6b;text-shadow:3px 3px 0 #ffd23f}
+.t-party-pop .eb2{color:#ff6b6b;font-weight:800}
+.t-party-pop .pic{border-radius:28px;transform:rotate(-3deg);border:8px solid #fff}
+/* 모임 · 모노 */
+.t-party-mono .evc{background:#111;color:#fff;align-items:flex-start;text-align:left;justify-content:flex-end}
+.t-party-mono .ttl{font-size:44px;line-height:1.05;color:#fff}.t-party-mono .eb2{color:#9aa0a6}
+.t-party-mono .pic{position:absolute;inset:0;width:auto;height:auto;border-radius:0;opacity:.45;z-index:0!important;box-shadow:none}
+/* 부고 · 흰 국화 */
+.t-mem-white{background:#fff}
+.t-mem-white .evc{background:#fafafa;color:#33393f;font-family:"Noto Serif KR",serif}
+.t-mem-white .ttl{font-family:"Noto Serif KR",serif;font-weight:600;color:#22272c}.t-mem-white .eb2{color:#7a828a;letter-spacing:.5em}
+.t-mem-white .pic{border-radius:6px;width:170px;height:220px;filter:grayscale(1);border:1px solid #d5d9dd;box-shadow:none}
+.ev .pic.rib{position:relative}.ev .pic.rib::before{content:"";position:absolute;top:0;right:0;width:54px;height:54px;background:linear-gradient(225deg,#1f242b 0 30%,transparent 30%);z-index:2}.t-mem-ink .pic.rib::before{background:linear-gradient(225deg,#0d1014 0 30%,transparent 30%)}
+/* 부고 · 먹빛 */
+.t-mem-ink{background:#1f242b;color:#e9ecef}
+.t-mem-ink .evc{background:#1f242b;color:#d9dde1;font-family:"Noto Serif KR",serif}
+.t-mem-ink .ttl{font-family:"Noto Serif KR",serif;font-weight:600;color:#fff}.t-mem-ink .eb2{color:#9aa3ad;letter-spacing:.5em}
+.t-mem-ink .pic{border-radius:6px;width:170px;height:220px;filter:grayscale(1);border:1px solid #4a525c;box-shadow:none}
+.t-mem-ink .sec{border-top-color:#343b44}.t-mem-ink h3,.t-mem-ink .lab{color:#cfd5db}.t-mem-ink p{color:#d9dde1}
+.t-mem-ink details{background:#262c34;border-color:#343b44}.t-mem-ink summary{color:#e9ecef}.t-mem-ink .acct{border-color:#343b44}.t-mem-ink .ft{background:#181c21;color:#cfd5db}
+.t-mem-ink .gbf input,.t-mem-ink .gbf textarea{background:#262c34;color:#e9ecef;border-color:#3a424b}
+.ev-memorial .sec{padding:40px 26px}
+
+/* ===== Onday 홈 · 일력 컨셉 ===== */
+:root{--ink:#1a1a1a;--red:#e03131;--blue:#1c6fd6;--desk:#f2f1ed;--rule:#e4e2dc;--pt:#e03131;--ptd:#c92a2a;--blush:#fff0f0}
+.btnp{background:#1a1a1a;border-radius:12px}.btns{border-radius:12px}
+.nav nav a.on{background:#f2f1ed;color:#1a1a1a}
+.hx{background:var(--desk);border-bottom:1px solid var(--rule);padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.hxw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center}
+.hxt h1{font:700 clamp(40px,6.4vw,76px)/1.08 "Hahmlet",serif;letter-spacing:-.035em;margin:0 0 22px;color:#1a1a1a}
+.hxl{font-size:18px;line-height:1.7;color:#4a4a4a;margin:0 0 28px;max-width:34em}
+.ilr{position:relative;height:500px}
+.ilr .phone{position:absolute;right:0;top:20px;width:260px;height:460px;border-width:8px;border-radius:32px;transform:rotate(5deg);box-shadow:0 30px 50px -30px #0006;transition:opacity .35s}
+.ilr .phone .inv{zoom:.72}
+.pad{position:absolute;left:0;top:50px;width:270px;height:360px;filter:drop-shadow(0 18px 24px #0002)}
+.pad::before{content:"";position:absolute;left:10px;right:10px;top:-6px;height:12px;border-radius:4px;background:#2a2a2a}
+.sheet2{position:absolute;inset:6px 0 0;background:#fff;border:1px solid var(--rule);border-radius:4px 4px 10px 10px;padding:22px 22px 18px;display:flex;flex-direction:column;transform-origin:50% 0}
+.sheet2::before,.sheet2::after{content:"";position:absolute;top:-10px;width:10px;height:20px;border-radius:6px;border:3px solid #8a8a8a;background:transparent}
+.sheet2::before{left:60px}.sheet2::after{right:60px}
+.sheet2 .ym{display:flex;justify-content:space-between;font-size:14px;color:#6b6b6b;font-weight:600}
+.sheet2 .num{font:700 150px/1 "Hahmlet",serif;letter-spacing:-.05em;text-align:center;margin:10px 0 0;color:#1a1a1a}
+.sheet2 .wd2{text-align:center;font:600 18px "Hahmlet",serif;margin:0 0 14px;color:#1a1a1a}
+.sheet2.sat .num,.sheet2.sat .wd2{color:var(--blue)}.sheet2.sun .num,.sheet2.sun .wd2{color:var(--red)}
+.sheet2 .what{margin-top:auto;border-top:1px dashed var(--rule);padding-top:12px;text-align:center}
+.sheet2 .what b{display:block;font-size:17px;color:#1a1a1a}.sheet2 .what span{font-size:13px;color:#6b6b6b}
+.sheet2.tear{animation:tear .7s ease-in forwards}
+@keyframes tear{0%{transform:none;opacity:1}35%{transform:rotate(-4deg) translateY(4px)}100%{transform:rotate(-18deg) translate(-40px,160px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet2.tear{animation:none;opacity:0}}
+@media(max-width:860px){.hxw{grid-template-columns:1fr}.ilr{height:440px;max-width:420px;margin:0 auto;width:100%}.ilr .phone{width:220px;height:400px}.pad{width:240px;height:330px}.sheet2 .num{font-size:128px}}
+.hh{font:700 clamp(24px,3vw,32px)/1.25 "Hahmlet",serif;letter-spacing:-.02em;margin:0 0 20px}
+.days{border-top:2px solid #1a1a1a}
+.dayrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--rule);color:#1a1a1a;text-decoration:none}
+.dayrow:hover{background:#f7f6f2}.dayrow:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dchip{width:64px;height:64px;border:1px solid var(--rule);border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 28px/1 "Hahmlet",serif;color:#1a1a1a;overflow:hidden}
+.dchip small{font:600 11px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;color:#fff;background:#1a1a1a;width:100%;text-align:center;padding:3px 0;margin-bottom:6px;align-self:stretch}
+.dchip.sat{color:var(--blue)}.dchip.sat small{background:var(--blue)}.dchip.sun{color:var(--red)}.dchip.sun small{background:var(--red)}.dchip.wd small{background:#5f6b7a}
+.dtxt b{display:block;font:600 21px/1.3 "Hahmlet",serif}.dtxt span{color:#5a5a5a;font-size:15px}
+.dgo{font-weight:700;font-size:15px;border:1px solid #1a1a1a;border-radius:10px;padding:10px 14px;white-space:nowrap}
+@media(max-width:600px){.dayrow{grid-template-columns:56px minmax(0,1fr)}.dchip{width:56px;height:56px;font-size:24px}.dgo{grid-column:2;justify-self:start;padding:6px 12px;font-size:14px}}
+.how{list-style:none;counter-reset:h;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how li{counter-increment:h;border-top:2px solid #1a1a1a;padding-top:14px}
+.how li::before{content:counter(h);display:block;font:700 44px/1 "Hahmlet",serif;color:var(--red);margin-bottom:10px}
+.how b{display:block;font-size:19px;margin-bottom:4px}.how span{color:#5a5a5a;font-size:15px;line-height:1.6}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+.incl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid #1a1a1a}
+.incl div{border-bottom:1px solid var(--rule);padding:16px 0}.incl dt{font-weight:700;font-size:17px}.incl dd{margin:4px 0 0;color:#5a5a5a;font-size:15px;line-height:1.6}
+@media(max-width:700px){.incl{grid-template-columns:1fr}}
+
+.inv.ev-party .pmsg p{white-space:normal}.inv .psign{font-weight:700;margin-top:10px}
+.inv .pcard{margin:0;background:#fff;color:#2a2326;border-radius:16px;padding:6px 16px;text-align:left;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 40%,#fff)}
+.inv .pr{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed color-mix(in srgb,var(--c) 30%,#fff);font-size:15px;line-height:1.5}.inv .pr:last-child{border:0}
+.inv .pr dt{font-weight:700;color:var(--c)}.inv .pr dd{margin:0}.inv .pr small{opacity:.65;font-size:12.5px}
+.inv .pdd{display:inline-block;margin-left:6px;background:var(--c);color:#fff;border-radius:8px;padding:0 7px;font-size:12px;font-weight:700}
+.inv .nav2{grid-template-columns:1fr 1fr;margin-top:10px}.inv .ph{font-size:20px;margin:0 0 4px}
+.chk{display:flex!important;flex-direction:row!important;gap:8px;align-items:center;flex-wrap:wrap}.chk input{width:auto!important;min-height:0!important}
+
+.inv .memo .memt{font-size:15px;line-height:1.9;opacity:.9}.inv .memg{margin-top:14px}.inv .memg .gi{filter:grayscale(.35)}
+
+.inv .callr{display:flex;gap:8px;justify-content:center;margin-top:14px}.inv .callb{flex:1;max-width:220px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;background:var(--c);color:#fff;font:600 14.5px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.inv .callb.ln{background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,#fff)}
+.oc .url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 </style>
 </head>
 <body>
-<header class="nav"><a class="logo" href="#home">모청이<span class="beta">BETA</span></a>
-<nav aria-label="메뉴"><a href="#home">홈</a><a href="#shop">템플릿</a><a href="#my">내 청첩장</a><a href="#mypage" id="navMy" style="display:none">마이페이지</a><a href="#admin" id="navAdmin">관리자</a><a href="#pitch">발표</a></nav><button class="authb" id="authBtn" type="button">로그인</button></header>
+<header class="nav"><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="23" rx="4" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><path d="M4 10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v3H4z" fill="#e03131"/><rect x="10" y="3" width="2.6" height="6" rx="1.3" fill="#1a1a1a"/><rect x="19.4" y="3" width="2.6" height="6" rx="1.3" fill="#1a1a1a"/><text x="16" y="25.5" text-anchor="middle" font-size="11" font-weight="800" font-family="Hahmlet,serif" fill="#1a1a1a">ON</text></svg>Onday<small>온데이</small><span class="beta">BETA</span></a>
+<nav aria-label="메뉴"><a href="#home">홈</a><a href="#shop">템플릿</a><a href="#my">내 초대장</a><a href="#mypage" id="navMy" style="display:none">마이페이지</a><a href="#admin" id="navAdmin">관리자</a></nav><button class="authb" id="authBtn" type="button">로그인</button></header>
 
 <main>
 <section class="view" id="v-home">
-  <div class="band hero"><div class="petals" aria-hidden="true"><span style="top:8%;left:6%;font-size:40px">♥</span><span style="top:60%;left:40%;font-size:26px">❀</span><span style="top:18%;left:48%;font-size:20px">♥</span><span style="bottom:6%;left:10%;font-size:56px">❀</span><span style="top:10%;right:4%;font-size:64px">❀</span><span style="bottom:14%;right:30%;font-size:22px">♥</span></div><div class="wrap" style="max-width:none">
-    <h1>모든 청첩장을<br>이곳에서 해결하세요</h1>
-    <p class="acro"><span><b>모</b>바일로 간편하게</span><span><b>청</b>첩장을 예쁘게</span><span><b>이</b>제 3분이면 끝</span></p>
-    <p class="lead">템플릿을 고르고 이름·일정·사진만 바꾸면 링크와 QR이 바로 나와요. 🎁 지금 가입하면 5,000P 쿠폰으로 첫 청첩장이 무료예요.</p>
-    <a class="btnp" href="#shop">템플릿 보러 가기</a></div>
-    <div class="phone" id="heroPv" aria-label="청첩장 예시"></div></div>
-  <div class="band wrap"><h2>이렇게 만들어요</h2>
-    <div class="steps"><div class="step"><b>1. 템플릿 구경하기</b><p>14가지 디자인을 무료로 미리 꾸며봐요</p></div><div class="step"><b>2. 구매하면 코드 발급</b><p>템플릿 전용 코드가 바로 나와요</p></div><div class="step"><b>3. 코드 넣고 발급</b><p>링크와 QR이 바로 나와요</p></div></div></div>
-  <div class="band wrap" id="signup-guide"><h2>회원가입 방법</h2><p class="note" style="margin:-6px 0 14px">이메일과 비밀번호로 1분이면 가입돼요.</p>
-    <div class="steps"><div class="step"><b>1. [로그인] → [회원가입]</b><p>오른쪽 위 버튼이나 아래 버튼을 눌러요</p></div><div class="step"><b>2. 이메일 · 비밀번호 입력</b><p>비밀번호는 8자 이상, 확인까지 한 번 더 입력해요</p></div><div class="step"><b>3. 약관 동의하고 가입</b><p>필수 항목(이용약관·개인정보·만 14세 이상)에 체크하면 끝!</p></div><div class="step"><b>4. 5,000P 쿠폰 받기 🎁</b><p>가입하자마자 30일 동안 쓸 수 있는 포인트가 들어와요</p></div></div>
-    <p style="margin-top:16px"><button class="btnp" type="button" id="homeJoin">지금 가입하고 5,000P 받기</button></p></div>
-  <div class="band wrap"><h2>들어 있는 기능</h2><ul class="feat">
-    <li><b>달력과 D-day</b>예식일에 맞춰 자동으로 계산</li><li><b>지도 바로가기</b>네이버 지도·카카오맵 연결</li>
-    <li><b>축의금 송금</b>계좌 복사, 카카오페이, 토스 버튼</li><li><b>사진 갤러리</b>최대 7장, 자동으로 크기 조정</li>
-    <li><b>QR코드</b>종이 청첩장이나 답례품에 인쇄</li><li><b>언제든 수정</b>발급 후에도 내용 변경 가능</li><li><b>방명록</b>하객이 남긴 축하 메시지를 모아보기</li></ul></div>
-  <div class="band wrap"><h2>인기 템플릿</h2><div class="tsc" id="homeTpl"></div></div>
+  <div class="hx"><div class="wrap hxw">
+    <div class="hxt">
+      <h1>소중한 날을,<br>소중한 사람에게.</h1>
+      <p class="hxl">기쁜 소식도, 슬픈 소식도 링크 하나로 전해요. 결혼식, 돌잔치, 부모님 잔치, 모임, 부고까지 이름과 날짜만 넣으면 3분 만에 링크와 QR이 나와요.</p>
+      <div class="ctas"><a class="btnp" href="#editor" data-newev="wedding">초대장 만들기</a><button class="btns" type="button" id="homeJoin">가입하고 첫 장 무료로 받기</button></div>
+    </div>
+    <div class="ilr" aria-label="온데이로 만든 초대장 예시">
+      <div class="phone" id="heroPv"></div>
+      <div class="pad" id="ilrPad" aria-live="polite"></div>
+    </div>
+  </div></div>
+  <div class="band wrap"><h2 class="hh">어떤 소식을 전할까요?</h2><div class="days"><a class="dayrow" href="#editor" data-newev="wedding"><span class="dchip sat"><small>결혼</small>15</span><span class="dtxt"><b>결혼식</b><span>두 사람의 이름, 날짜, 사진만 넣으면 끝나요. 템플릿 14종</span></span><span class="dgo">청첩장 만들기</span></a><a class="dayrow" href="#editor" data-newev="baby"><span class="dchip sat"><small>돌</small>06</span><span class="dtxt"><b>돌 · 백일</b><span>출생일만 넣으면 백일과 첫 돌 날짜를 계산해 드려요</span></span><span class="dgo">초대장 만들기</span></a><a class="dayrow" href="#editor" data-newev="feast"><span class="dchip sun"><small>잔치</small>18</span><span class="dtxt"><b>환갑 · 칠순</b><span>부모님 잔치를 품위 있게 알려요</span></span><span class="dgo">잔치 초대장 만들기</span></a><a class="dayrow" href="#editor" data-newev="party"><span class="dchip sun"><small>모임</small>24</span><span class="dtxt"><b>생일 · 집들이 · 모임</b><span>가볍게 보내고, 몇 명 오는지 바로 알아요</span></span><span class="dgo">초대장 만들기</span></a><a class="dayrow" href="#editor" data-newev="memorial"><span class="dchip wd"><small>부고</small>16</span><span class="dtxt"><b>부고</b><span>빈소와 발인 일정, 조의금 계좌를 차분하게 전해요</span></span><span class="dgo">부고장 만들기</span></a></div></div>
+  <div class="band wrap"><h2 class="hh">만드는 순서</h2><ol class="how">
+    <li><b>가입하기</b><span>이메일로 1분이면 가입돼요. 첫 초대장 쿠폰 5,000P를 드려요.</span></li>
+    <li><b>정보 넣기</b><span>행사를 고르고 이름, 날짜, 장소, 사진을 넣어요. 미리보기가 바로 바뀌어요.</span></li>
+    <li><b>링크 보내기</b><span>발급된 링크와 QR을 카카오톡이나 문자로 보내요. 발급 뒤에도 고칠 수 있어요.</span></li></ol></div>
+  <div class="band wrap"><h2 class="hh">템플릿</h2><div class="tsc" id="homeTpl"></div></div>
+  <div class="band wrap"><h2 class="hh">초대장에 들어가는 것</h2><dl class="incl">
+    <div><dt>날짜와 알림</dt><dd>달력, 남은 날짜, 캘린더 저장. 돌·백일은 날짜를 자동으로 계산해요.</dd></div>
+    <div><dt>오시는 길</dt><dd>지도와 네이버·카카오맵·티맵 길찾기, 주차와 대중교통 안내</dd></div>
+    <div><dt>마음 전하실 곳</dt><dd>축의금·조의금 계좌 복사, 카카오페이·토스 송금</dd></div>
+    <div><dt>방명록과 참석 여부</dt><dd>축하나 추모의 글을 남기고, 몇 명이 오는지 미리 알 수 있어요</dd></div></dl></div>
 </section>
 
 <section class="view" id="v-shop"><div class="band wrap">
-  <h1>템플릿</h1><p class="lead">마음에 드는 템플릿을 눌러 바로 만들어 보세요. 🐻 곰돌이는 예시 캐릭터예요. 웨딩 사진을 넣으면 그 자리에 사진이 들어가요.</p>
+  <h1>템플릿</h1><p class="lead">행사를 고르고, 마음에 드는 템플릿을 눌러 바로 만들어 보세요.</p><div class="shopev" id="shopEv"></div>
   <div class="grid" id="shopGrid"></div></div></section>
 
-<section class="view" id="v-editor"><div class="band wrap"><p style="margin:0 0 12px"><a class="btns" href="#my">← 내 청첩장</a></p><h1 style="font-size:clamp(26px,4vw,36px)">새 청첩장 만들기</h1>
+<section class="view" id="v-editor"><div class="band wrap"><p style="margin:0 0 12px"><a class="btns" href="#my">← 내 초대장</a></p><h1 style="font-size:clamp(26px,4vw,36px)">새 초대장 만들기</h1>
+  <h2>어떤 날인가요?</h2><div class="evchips" id="evchips"></div>
   <h2>템플릿</h2><div class="tsc" id="tpls"></div>
   <div class="main" style="margin-top:20px">
   <div class="pv"><h2>미리보기</h2><div class="phone" id="pv"></div></div>
   <div><h2>정보 입력</h2>
-    <p class="editbar" id="editbar">발급된 청첩장을 수정하는 중이에요. 저장하면 같은 링크에 바로 반영돼요.</p>
+    <p class="editbar" id="editbar">발급된 초대장을 수정하는 중이에요. 저장하면 같은 링크에 바로 반영돼요.</p>
     <div class="codebox"><label for="code">구매 코드</label><div class="cbrow"><input id="code" placeholder="MC-XXXX-XXXX-XXXX" autocapitalize="characters" spellcheck="false"><button type="button" class="btns" id="codeOk">코드 적용</button></div><p class="note" id="codeMsg">코드 없이도 자유롭게 꾸며볼 수 있어요. 발급할 때만 코드가 필요해요.</p></div>
     <form id="f" autocomplete="off">
-      <div class="row"><label>신랑 이름<input id="groom"></label><label>신부 이름<input id="bride"></label></div>
-      <div class="row"><label>신랑 측 혼주<input id="gp"></label><label>신부 측 혼주<input id="bp"></label></div>
-      <div class="row"><label>예식 날짜<input id="date" type="date"></label><label>예식 시간<input id="time" type="time"></label></div>
-      <div class="row"><label>예식장<input id="venue"></label><label>홀 이름<input id="hall"></label></div>
+      <div data-ev="wedding"><div class="row"><label>신랑 이름<input id="groom"></label><label>신부 이름<input id="bride"></label></div>
+      <div class="row" style="margin-top:14px"><label>신랑 측 혼주<input id="gp"></label><label>신부 측 혼주<input id="bp"></label></div></div>
+      <div data-ev="baby" style="display:grid;gap:14px"><div class="row"><label>아이 이름<input id="baby"></label><label>부모 이름<input id="parents" placeholder="아빠 · 엄마"></label></div>
+      <div class="row"><label>출생일<input id="birth" type="date"></label><label>행사<select id="kind"><option>돌</option><option>백일</option></select></label></div>
+      <p class="evnote" id="babyAuto"></p><div><button type="button" class="btns" data-ics="me">🔔 백일·첫 돌 알림을 내 캘린더에 저장</button></div></div>
+      <div data-ev="feast" style="display:grid;gap:14px"><div class="row"><label>주인공 성함<input id="host"></label><label>잔치<select id="fkind"><option>환갑</option><option>칠순</option><option>팔순</option><option>회갑연</option></select></label></div><label>초대하는 사람<input id="family" placeholder="자녀 일동 올림"></label></div>
+      <div data-ev="party" style="display:grid;gap:14px"><label>모임 이름<input id="title"></label><div class="row"><label>모임 종류<select id="pkind"><option>생일</option><option>집들이</option><option>모임</option><option>송년회</option><option>파티</option></select></label><label>여는 사람<input id="hostP"></label></div><label>참고 사항 (선택)<input id="dress" placeholder="드레스코드, 준비물 등"></label></div>
+      <div data-ev="memorial" style="display:grid;gap:14px"><div class="row"><label>고인 성함<input id="deceased"></label><label>향년<input id="dage" inputmode="numeric" placeholder="82"></label></div><label>별세일<input id="passed" type="date"></label><label>상주 (한 줄에 한 명)<textarea id="mourners" style="min-height:90px"></textarea></label><label>장지 (선택)<input id="burial"></label>
+        <label class="chk"><input type="checkbox" id="memOn"> '고인을 기억하며' 칸 넣기 <span class="note">(선택 · 부고장 맨 아래에 짧은 글과 생전 사진이 들어가요)</span></label>
+        <label id="memWrap" hidden>고인을 기억하는 한마디<textarea id="memText" maxlength="200" style="min-height:80px" placeholder="예: 생전에 꽃 가꾸시는 걸 참 좋아하셨습니다."></textarea></label></div>
+      <div class="row"><label><span data-lab="date">예식 날짜</span><input id="date" type="date"></label><label><span data-lab="time">예식 시간</span><input id="time" type="time"></label></div>
+      <div class="row"><label><span data-lab="venue">예식장</span><input id="venue"></label><label><span data-lab="hall">홀 이름</span><input id="hall"></label></div>
       <label>주소<input id="addr"></label>
-      <label>예식장 전화 (선택)<input id="hallTel" inputmode="tel" placeholder="02-000-0000"></label>
-      <div class="row"><label>신랑 연락처 (선택)<input id="groomTel" inputmode="tel" placeholder="010-0000-0000"></label><label>신부 연락처 (선택)<input id="brideTel" inputmode="tel" placeholder="010-0000-0000"></label></div>
+      <label data-ev="party" class="chk"><input type="checkbox" id="showUnit"> 동·호수까지 초대장에 보이기 <span class="note">(꺼 두면 링크가 퍼져도 집 호수는 안 보여요)</span></label>
+      <label><span data-lab="hallTel">예식장 전화 (선택)</span><input id="hallTel" inputmode="tel" placeholder="02-000-0000"></label>
+      <label data-ev="baby feast party memorial"><span data-lab="hostTel">연락처 (선택)</span><input id="hostTel" inputmode="tel" placeholder="010-0000-0000"></label>
+      <div class="row" data-ev="wedding"><label>신랑 연락처 (선택)<input id="groomTel" inputmode="tel" placeholder="010-0000-0000"></label><label>신부 연락처 (선택)<input id="brideTel" inputmode="tel" placeholder="010-0000-0000"></label></div>
       <fieldset><legend>약도 이미지 (선택)</legend><input type="file" id="mapf" accept="image/*"><p class="note">예식장 약도를 올리면 지도 대신 약도가 보여요. 안 올리면 주소로 지도가 표시돼요.</p><div id="mapPrev"></div></fieldset>
       <label>지하철 안내 (선택)<textarea id="subway" style="min-height:60px"></textarea></label>
       <label>버스 안내 (선택)<textarea id="bus" style="min-height:60px"></textarea></label>
       <label>자가용 · 주차 안내 (선택)<textarea id="car" style="min-height:60px"></textarea></label>
-      <label>인사말<textarea id="greet"></textarea></label>
-      <div><button type="button" class="btns" id="ai">인사말 다른 문구 추천</button> <span class="note">실서비스에선 AI가 두 사람 이야기로 맞춤 작성</span></div>
+      <label><span data-lab="greet">인사말</span><textarea id="greet"></textarea></label>
+      <div data-ev="wedding"><button type="button" class="btns" id="ai">인사말 다른 문구 추천</button> <span class="note">실서비스에선 AI가 두 사람 이야기로 맞춤 작성</span></div>
       <fieldset><legend>포인트 컬러</legend><div class="chips" id="colors"></div></fieldset>
-      <fieldset><legend>캐릭터</legend><div class="chips" id="chars"></div><button type="button" class="btns" id="cbOpen" style="margin-top:10px" hidden>✏️ 캐릭터 꾸미기 창 열기</button></fieldset>
+      <fieldset data-ev="wedding party"><legend>캐릭터</legend><div class="chips" id="chars"></div><button type="button" class="btns" id="cbOpen" style="margin-top:10px" hidden>✏️ 캐릭터 꾸미기 창 열기</button></fieldset>
       <fieldset><legend>사진 (첫 장이 대표 사진, 최대 7장)</legend>
         <input type="file" id="photo" accept="image/*" multiple>
         <p class="note" id="pcount">사진을 올리면 곰돌이 자리에 커플 사진이 들어가요. 첫 장은 표지(대표) 사진이에요.</p>
         <div class="pthumbs" id="pthumbs"></div><button type="button" class="btns" id="pclear">사진 모두 지우기</button></fieldset>
-      <fieldset><legend>마음 전하실 곳 (송금 계좌)</legend><div id="accs"></div>
-        <div class="chips" style="margin-top:8px"><button type="button" class="btns" data-add="신랑">+ 신랑 측 계좌</button><button type="button" class="btns" data-add="신부">+ 신부 측 계좌</button></div>
+      <fieldset data-ev="wedding baby feast memorial"><legend data-lab="accs">마음 전하실 곳 (송금 계좌)</legend><div id="accs"></div>
+        <div class="chips" id="accAdd" style="margin-top:8px"></div>
         <p class="note">카카오페이 송금 링크는 카카오페이 앱 → 송금코드에서 복사한 주소(qr.kakaopay.com/…)를 넣어 주세요.</p></fieldset>
       <button type="submit" class="btnp" id="submit">결제하고 발급받기</button>
     </form></div></div></div></section>
 
 <section class="view" id="v-my"><div class="band wrap">
-  <h1>내 청첩장</h1><p class="lead">새 청첩장을 만들고, 발급된 청첩장의 링크·QR 확인과 수정을 여기서 해요.</p>
+  <h1>내 초대장</h1><p class="lead">새 초대장을 만들고, 발급된 초대장의 링크·QR 확인과 수정을 여기서 해요.</p>
   <div id="mine"></div></div></section>
 
 <section class="view" id="v-mypage"><div class="band wrap"><h1>마이페이지</h1><div id="mp"></div></div></section>
@@ -699,23 +881,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;b
   <div class="panel" style="margin-bottom:24px"><h2>회원 · 로그인 기록</h2><p class="note" id="logSum"></p><div class="scroll"><table class="stack logt" id="logTbl"></table></div></div>
   <div class="panel"><h2>템플릿 관리</h2><p class="note">가격을 바꾸거나 판매를 멈추면 템플릿 화면에 바로 반영돼요.</p><div class="scroll"><table class="stack tm" id="tplMgr"></table></div></div>
 </div></section>
-<section class="view" id="v-pitch"><div class="band wrap">
-  <div class="dhead"><div><p class="note">모바일 청첩장 셀프 제작 서비스</p><h1 style="margin:0;font-family:'Gowun Batang',serif">모청이 사업 소개</h1></div><button class="btns" id="dFull" type="button">전체 화면</button></div>
-  <div class="deck" id="deck"><div class="stage" id="stage" aria-live="polite"></div><p class="note" style="margin:-6px 0 0;text-align:center">→ 키나 [다음] 버튼으로 넘겨요</p>
-   <div class="dctl"><button class="btns" id="dPrev" type="button">← 이전</button><span id="dNum" class="dnum"></span><button class="btnp" id="dNext" type="button">다음 →</button></div>
-   <div class="dtabs" role="tablist"><h3 style="margin:0;font-size:16px">📑 목차</h3></div>
-   <div class="dpanel" id="dPanel"></div></div>
-</div></section>
 </main>
 <div id="pubPage"></div>
 <div class="modal" id="docM" role="dialog" aria-modal="true" aria-labelledby="docT"><div class="sheet doc"><h2 id="docT"></h2><div id="docB"></div><div class="chips" style="margin-top:14px"><button class="btns" id="docClose" type="button">닫기</button></div></div></div>
 <div class="modal" id="pfM" role="dialog" aria-modal="true" aria-labelledby="pfT"><div class="sheet pfsheet"><div class="cbhead"><h2 id="pfT">사진 위치 조정</h2><button type="button" class="btns" id="pfDone">완료</button></div><p class="note" style="margin:0">사진을 손가락이나 마우스로 끌어서 보이는 부분을 맞춰요. 오른쪽은 가로 칸에서 보이는 모습이에요.</p><div class="pfwrap"><div class="pfbox t" id="pfBox"></div><div class="pfbox w" id="pfBox2"></div></div><label>좌우 <input type="range" id="pfX" min="0" max="100"></label><label>위아래 <input type="range" id="pfY" min="0" max="100"></label><div class="pfrow"><button type="button" class="btns" id="pfAuto">🪄 자동으로 맞추기</button><button type="button" class="btns" id="pfCenter">가운데</button></div></div></div>
 <div class="modal" id="cbM" role="dialog" aria-modal="true" aria-labelledby="cbT"><div class="sheet cbsheet"><div class="cbhead"><h2 id="cbT">캐릭터 꾸미기</h2><button type="button" class="btns" id="cbClose">완료</button></div><div class="cbpv" id="cbPv"></div><div class="cbtabs"><button type="button" class="chip" data-cbtab="g" aria-pressed="true">🤵 신랑</button><button type="button" class="chip" data-cbtab="b" aria-pressed="false">👰 신부</button><button type="button" class="chip" data-cbtab="ai" aria-pressed="false">📸 사진으로 <small style="font-size:11px;background:var(--pt);color:#fff;border-radius:6px;padding:1px 5px">유료</small></button></div><div id="cbBox" class="cbbox"></div><div class="cbfoot"><button type="button" class="linkb" id="cbReset">처음으로 되돌리기</button></div></div></div>
 <div class="modal" id="welM" role="dialog" aria-modal="true" aria-labelledby="welT"><div class="sheet wel"><p class="wbig">🎉</p><h2 id="welT">가입되었어요!</h2><p id="welMsg"></p><div class="wpts"><span>지급된 포인트</span><b id="welPts">5,000P</b><small id="welExp"></small></div>
- <div class="chips" style="justify-content:center"><button class="btnp" id="welGo" type="button">내 청첩장으로 가기</button><button class="btns" id="welMy" type="button">마이페이지</button></div></div></div>
+ <div class="chips" style="justify-content:center"><button class="btnp" id="welGo" type="button">내 초대장으로 가기</button><button class="btns" id="welMy" type="button">마이페이지</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="modal" id="authM" role="dialog" aria-modal="true" aria-labelledby="auT"><div class="sheet"><h2 id="auT">모청이 시작하기</h2>
- <p class="welcome">🎁 신규 가입하면 <b>5,000P 쿠폰</b>을 드려요<br><small>30일 동안 사용 가능 · 청첩장 1개 무료 발급<br>[회원가입]에서 가입하면 바로 들어와요</small></p>
+<div class="modal" id="authM" role="dialog" aria-modal="true" aria-labelledby="auT"><div class="sheet"><h2 id="auT">온데이 시작하기</h2>
+ <p class="welcome">🎁 신규 가입하면 <b>5,000P 쿠폰</b>을 드려요<br><small>30일 동안 사용 가능 · 초대장 1개 무료 발급<br>[회원가입]에서 가입하면 바로 들어와요</small></p>
  <div id="auIn"><div class="autabs" role="tablist"><button type="button" class="chip" data-autab="login" aria-pressed="true">로그인</button><button type="button" class="chip" data-autab="join" aria-pressed="false">회원가입</button></div>
  <form id="auF" style="gap:10px"><label>이메일<input id="auE" type="email" required autocomplete="email" placeholder="you@example.com"></label>
   <label>비밀번호<input id="auP" type="password" required minlength="8" autocomplete="current-password" placeholder="8자 이상"></label>
@@ -736,11 +911,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;b
   <h2 id="payT">결제하기</h2><dl id="payDl"></dl>
   <p class="note" id="payNote">시제품이라 실제 결제는 일어나지 않아요.</p>
   <div class="chips"><button class="btnp" id="payOk" type="button">테스트 결제 완료</button><button class="btns" id="payNo" type="button">취소</button></div></div></div>
-<div class="modal" id="codeM" role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="sheet"><h2 id="cmT">코드가 발급됐어요 🎉</h2><p class="note" id="cmTpl"></p><p class="bigcode" id="cmCode"></p><p class="note">이 코드는 청첩장 1개를 발급할 수 있어요. 발급 후에도 내용은 계속 수정할 수 있어요.</p><div class="chips"><button class="btns" id="cmCopy" type="button">코드 복사</button><button class="btnp" id="cmGo" type="button">이 코드로 만들기</button><button class="btns" id="cmNo" type="button">닫기</button></div></div></div>
+<div class="modal" id="codeM" role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="sheet"><h2 id="cmT">코드가 발급됐어요 🎉</h2><p class="note" id="cmTpl"></p><p class="bigcode" id="cmCode"></p><p class="note">이 코드는 초대장 1개를 발급할 수 있어요. 발급 후에도 내용은 계속 수정할 수 있어요.</p><div class="chips"><button class="btns" id="cmCopy" type="button">코드 복사</button><button class="btnp" id="cmGo" type="button">이 코드로 만들기</button><button class="btns" id="cmNo" type="button">닫기</button></div></div></div>
 <div class="modal" id="gbM" role="dialog" aria-modal="true" aria-labelledby="gbT"><div class="sheet gbm"><h2 id="gbT">방명록</h2><div id="gbBody"></div><div class="chips" style="margin-top:14px"><button class="btns" id="gbClose" type="button">닫기</button></div></div></div>
 <div class="modal galm" id="galM" role="dialog" aria-modal="true" aria-labelledby="galT"><div class="galhead"><h2 id="galT">웨딩 갤러리</h2><button class="x" id="galX" type="button" aria-label="닫기" style="position:static">✕</button></div><div class="galgrid" id="galGrid"></div></div>
 <div class="modal lbm" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button class="x" id="lbx" type="button" aria-label="닫기">✕</button><div class="lbs" id="lbs"></div><div class="lbc"><button type="button" id="lbp" aria-label="이전 사진">‹</button><span id="lbn"></span><button type="button" id="lbnx" aria-label="다음 사진">›</button></div></div>
-<div class="modal viewer" id="viewer" role="dialog" aria-modal="true" aria-label="청첩장 보기"><button class="x" id="vx" type="button" aria-label="닫기">✕</button><div class="sheet"><div class="phone" id="vbody"></div></div></div>
+<div class="modal viewer" id="viewer" role="dialog" aria-modal="true" aria-label="초대장 보기"><button class="x" id="vx" type="button" aria-label="닫기">✕</button><div class="sheet"><div class="phone" id="vbody"></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -763,6 +938,14 @@ function sbLoad(){return new Promise(r=>{if(!CFG.supabaseUrl||!CFG.supabaseAnonK
 const VID=new URLSearchParams(location.search).get('i');
 const BASE=location.origin+location.pathname;
 const TPL=[
+  {id:'baby-cloud',ev:'baby',n:'몽글몽글 구름',s:'파스텔 하늘 · 동그란 사진',c:'#4c8bd6',p:5000},
+  {id:'baby-star',ev:'baby',n:'반짝 별밤',s:'밤하늘 · 달 · 아치 사진',c:'#d9a520',p:5000},
+  {id:'feast-gold',ev:'feast',n:'금빛 잔치',s:'한지 · 금박 테두리 · 명조체',c:'#b08a2e',p:5000},
+  {id:'feast-peony',ev:'feast',n:'모란 꽃잔치',s:'모란꽃 · 따뜻한 분홍',c:'#c2185b',p:5000},
+  {id:'party-pop',ev:'party',n:'컨페티 팝',s:'알록달록 컨페티 · 굵은 글씨',c:'#ff6b6b',p:5000},
+  {id:'party-mono',ev:'party',n:'블랙 모노',s:'흑백 사진 · 큰 타이포',c:'#191f28',p:5000},
+  {id:'mem-white',ev:'memorial',n:'흰 국화',s:'정갈한 흰 바탕 · 명조체',c:'#5f6b7a',p:5000},
+  {id:'mem-ink',ev:'memorial',n:'먹빛',s:'차분한 짙은 회색 · 흰 글씨',c:'#8a96a3',p:5000},
  {id:'minimal',n:'클래식 미니멀',s:'아치 프레임 · 세리프',c:'#b89470',p:5000},
  {id:'floral',n:'한강 벚꽃길',s:'벚꽃 일러스트 · 흩날리는 꽃잎',c:'#e07a98',p:5000},
  {id:'magazine',n:'모던 갤러리',s:'몰딩 벽 · 금빛 액자 · 갤러리 조명',c:'#b8925a',p:5000},
@@ -791,12 +974,12 @@ const MEM={};
 const load=(k,f)=>{try{const r=localStorage.getItem(k);if(r!==null)return JSON.parse(r)??f}catch(e){}return k in MEM?JSON.parse(JSON.stringify(MEM[k])):f};
 const store=(k,v)=>{MEM[k]=JSON.parse(JSON.stringify(v));try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let cfg=load('inv-tpl',{});
-const tp=id=>({...TPL.find(t=>t.id===id),...(cfg[id]||{})});
-const fresh=()=>({mapImg:'',hallTel:'',groomTel:'',brideTel:'',subway:'2호선 선릉역 1번 출구에서 도보 5분',bus:'선릉역 정류장 하차 후 도보 3분',car:'건물 지하주차장 이용 (하객 2시간 무료)',tpl:'minimal',groom:'김도윤',bride:'박서연',gp:'김정호 · 이미숙의 장남',bp:'박성민 · 최은영의 장녀',date:'2027-05-15',time:'12:30',venue:'더채플앳청담',hall:'3층 그랜드홀',addr:'서울 강남구 선릉로 757',greet:GREETS[0],color:'#b89470',char:'pixel',cb:CB0(),photos:[],
+const tp=id=>{const b=TPL.find(t=>t.id===id)||TPL.find(t=>t.id==='minimal');return{ev:'wedding',...b,...(cfg[id]||{})}};
+const fresh=()=>({ev:'wedding',baby:'',parents:'',birth:'',kind:'돌',host:'',fkind:'칠순',family:'',title:'',pkind:'생일',hostP:'',dress:'',deceased:'',dage:'',passed:'',mourners:'',burial:'',mapImg:'',hallTel:'',groomTel:'',brideTel:'',subway:'2호선 선릉역 1번 출구에서 도보 5분',bus:'선릉역 정류장 하차 후 도보 3분',car:'건물 지하주차장 이용 (하객 2시간 무료)',tpl:'minimal',groom:'김도윤',bride:'박서연',gp:'김정호 · 이미숙의 장남',bp:'박성민 · 최은영의 장녀',date:'2027-05-15',time:'12:30',venue:'더채플앳청담',hall:'3층 그랜드홀',addr:'서울 강남구 선릉로 757',greet:GREETS[0],color:'#b89470',char:'pixel',cb:CB0(),photos:[],
  accs:[{side:'신랑',rel:'신랑',bank:'국민',no:'000-0000-0000',name:'김도윤',kp:''},{side:'신랑',rel:'아버지',bank:'우리',no:'0000-000-000000',name:'김정호',kp:''},{side:'신부',rel:'신부',bank:'신한',no:'000-000-000000',name:'박서연',kp:''}]});
 let d=Object.assign(fresh(),load('inv-draft',{}),{photos:[]});if(!Array.isArray(d.accs))d.accs=[];
 let orders=load('inv-orders',[]);let codes=load('inv-codes',[]);
-const AB={minimal:'MINI',floral:'FLWR',magazine:'MAGZ',character:'CHAR',hanok:'HANO',y2k:'Y2KH',empress:'EMPR',party:'PRTY',minihome:'MINH',palace:'PALC',scrap:'SCRP'};
+const AB={'baby-cloud':'BCLD','baby-star':'BSTR','feast-gold':'FGLD','feast-peony':'FPNY','party-pop':'PPOP','party-mono':'PMNO','mem-white':'MWHT','mem-ink':'MINK',minimal:'MINI',floral:'FLWR',magazine:'MAGZ',character:'CHAR',hanok:'HANO',y2k:'Y2KH',empress:'EMPR',party:'PRTY',minihome:'MINH',palace:'PALC',scrap:'SCRP'};
 const r4=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
 function newCode(tpl,src){let c;do{c=`MC-${AB[tpl]||'TMPL'}-${r4()}-${r4()}`}while(codes.some(x=>x.code===c));codes.unshift({code:c,tpl,created:ymd(new Date()),src,used:null});store('inv-codes',codes);return c}
 const findCode=c=>codes.find(x=>x.code===String(c||'').trim().toUpperCase());let editing=null,gi=0;
@@ -915,7 +1098,7 @@ function cover(x){const p=parts(x),g=esc(gn(x.groom)),b=esc(gn(x.bride)),dt=`${p
  case'minihome':return`<div class="mh"><div class="mtop"><span>TODAY <b>${(p.dd*7)%90+3}</b> | TOTAL <b>${p.y}</b></span><span>${g}♥${b}의 미니홈피</span></div><div class="mbox"><div class="ml">${ph(x,0)}<p class="mst">결혼합니다 ㅎㅎ (*^^*)</p><p class="bgm">♬ 지금 흐르는 곡 · 우리의 결혼행진곡</p></div><div class="mr"><p class="mt">♥ Wedding Day</p><p>${p.y}년 ${p.m}월 ${p.dd}일 ${p.wd}요일</p><p>${p.t}</p><p>${esc(x.venue)}</p><p class="ilchon">일촌평 &gt; 꼭 와서 축하해 줘~!</p></div><nav class="tab"><span class="on">홈</span><span>프로필</span><span>사진첩</span><span>방명록</span></nav></div></div>`;
  case'palace':return`${roof(x.color)}<p class="ttl">왕실 혼례</p><div class="frm">${ph(x,0)}</div><p class="nm">${esc(x.groom)} · ${esc(x.bride)}</p><p class="dt">${dt}</p>`;
  default:return`${ph(x,0,'arch')}<p class="nm">${g}<i>&amp;</i>${b}</p><p class="dt">${dt} · ${esc(x.venue)}</p>`}}
-function accHtml(x){if(!x.accs||!x.accs.length)return'';return`<section class="sec">${lab('Account','마음 전하실 곳')}<p style="font-size:14px;color:#7a6d72">참석이 어려우신 분들을 위해 계좌번호를 안내드립니다.</p>${['신랑','신부'].map(sd=>{const L=x.accs.filter(a=>a.side===sd);return L.length?`<details><summary>${sd} 측 계좌번호</summary>${L.map(a=>{const nm=`${a.bank} ${a.no}`;const ts=`supertoss://send?bank=${encodeURIComponent(a.bank)}&accountNo=${encodeURIComponent(String(a.no).replace(/\D/g,''))}&origin=qr`;const kp=/^https:\/\/(qr|link)\.kakaopay\.com\//.test(a.kp||'')?a.kp:'';
+function accHtml(x){if(!x.accs||!x.accs.length)return'';return`<section class="sec">${lab('Account',evOf(x)==='memorial'?'조의금 보내실 곳':'마음 전하실 곳')}<p style="font-size:14px;opacity:.75">${evOf(x)==='memorial'?'조문이 어려우신 분들을 위해 계좌번호를 안내드립니다.':'참석이 어려우신 분들을 위해 계좌번호를 안내드립니다.'}</p>${SIDES[evOf(x)].map(sd=>{const L=x.accs.filter(a=>a.side===sd);return L.length?`<details><summary>${sd}${SIDES[evOf(x)].length>1?' 측':''} 계좌번호</summary>${L.map(a=>{const nm=`${a.bank} ${a.no}`;const ts=`supertoss://send?bank=${encodeURIComponent(a.bank)}&accountNo=${encodeURIComponent(String(a.no).replace(/\D/g,''))}&origin=qr`;const kp=/^https:\/\/(qr|link)\.kakaopay\.com\//.test(a.kp||'')?a.kp:'';
  return`<div class="acct"><p>${esc(a.rel)} <b>${esc(a.name)}</b></p><p class="no">${esc(nm)}</p><div class="bt"><button type="button" class="ab" data-copy="${esc(nm+' '+a.name)}">계좌 복사</button>${kp?`<a class="ab kp" href="${esc(kp)}" target="_blank" rel="noopener">카카오페이</a>`:''}<a class="ab ts" href="${esc(ts)}">토스로 송금</a></div></div>`}).join('')}</details>`:''}).join('')}</section>`}
 const palSvg=()=>{const u='p'+(++UID);return`<svg class="pal" viewBox="0 0 360 330" aria-hidden="true"><defs><radialGradient id="pg1${u}" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient><linearGradient id="pg2${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5a54"/><stop offset="1" stop-color="#2c2a27"/></linearGradient></defs>
 <ellipse class="lit" cx="180" cy="170" rx="200" ry="120" fill="url(#pg1${u})"/>
@@ -944,9 +1127,10 @@ function palaceStory(x){const p=parts(x);
 const GBS=[{n:'민지',m:'두 사람 너무 잘 어울려요! 행복하게 잘 살아 💕',t:'예시'},{n:'회사 동기 준호',m:'결혼 진심으로 축하해~ 그날 꼭 갈게!',t:'예시'}];
 const gbKey=x=>'inv-gb-'+(x.gid||'preview');
 const gbItems=(x,list)=>list.length?list.map(g=>`<div class="gbi"><p>${esc(g.m)}</p><p class="gbn"><b>From ${esc(g.n)}</b><span>${esc(g.t)}</span></p></div>`).join(''):'<p class="gbe">첫 번째 축하 메시지를 남겨주세요 🌷</p>';
-function gbList(x){const L=load(gbKey(x),[]);return L.length||x.gid?L:GBS}
-function gbHtml(x){return`<section class="sec gb">${lab('Message','방명록')}<p style="font-size:14px;opacity:.8">두 사람에게 축하 한마디 남겨주세요</p>
- <form class="gbf" data-gk="${esc(gbKey(x))}" data-gid="${esc(x.gid||'')}"><input name="n" maxlength="20" placeholder="이름" aria-label="이름" required><textarea name="m" maxlength="200" placeholder="축하 메시지 (200자까지)" aria-label="축하 메시지" required></textarea><button type="submit">남기기</button></form>
+const GBSE={baby:[{n:'이모',m:'하린아 첫 생일 축하해! 건강하게만 자라렴 🎂',t:'예시'},{n:'회사 동기 준호',m:'벌써 돌이라니! 축하드려요~',t:'예시'}],feast:[{n:'조카 민지',m:'큰아버지 칠순 진심으로 축하드려요. 늘 건강하세요!',t:'예시'},{n:'이웃 박씨',m:'오래오래 건강하시길 바랍니다.',t:'예시'}],party:[{n:'지수',m:'집들이 축하해! 맛있는 거 사 갈게 🏠',t:'예시'},{n:'동기 준호',m:'초대해 줘서 고마워~ 꼭 갈게!',t:'예시'}],memorial:[{n:'이웃 박정민',m:'삼가 고인의 명복을 빕니다.',t:'예시'},{n:'회사 동료 일동',m:'깊은 애도를 표합니다. 힘내세요.',t:'예시'}]};
+function gbList(x){const L=load(gbKey(x),[]);return L.length||x.gid?L:(GBSE[evOf(x)]||GBS)}
+function gbHtml(x){const MEMO=evOf(x)==='memorial';return`<section class="sec gb">${lab(MEMO?'Condolence':'Message',MEMO?'추모의 글':'방명록')}<p style="font-size:14px;opacity:.8">${MEMO?'고인을 기리는 마음을 남겨 주세요':evOf(x)==='wedding'?'두 사람에게 축하 한마디 남겨주세요':evOf(x)==='party'?'한마디 남기고 가기':'따뜻한 축하 한마디 남겨주세요'}</p>
+ <form class="gbf" data-gk="${esc(gbKey(x))}" data-gid="${esc(x.gid||'')}"><input name="n" maxlength="20" placeholder="이름" aria-label="이름" required><textarea name="m" maxlength="200" placeholder="${MEMO?'추모 메시지':'축하 메시지'} (200자까지)" aria-label="메시지" required></textarea><button type="submit">남기기</button></form>
  <div class="gbl">${gbItems(x,gbList(x))}</div></section>`}
 document.addEventListener('submit',async e=>{const f=e.target.closest('.gbf');if(!f)return;e.preventDefault();const n=f.n.value.trim(),m=f.m.value.trim();if(!n||!m)return;
  if(SB&&f.dataset.gid){const {error}=await SB.from('guestbook').insert({inv_id:f.dataset.gid,name:n,message:m});f.reset();if(error){toast('메시지를 남기지 못했어요');return}await hydrate(f.closest('.inv'));toast('축하 메시지를 남겼어요 💌');return}
@@ -1072,7 +1256,110 @@ function focusOf(u){return new Promise(r=>{const im=new Image();im.onload=()=>{t
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4,R=D[k],G=D[k+1],B=D[k+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B);if(R>95&&G>40&&B>20&&R>G&&R>B&&R-G>15&&mx-mn>15){const w=1+(1-y/H);sx+=x*w;sy+=y*w;n+=w}}
  const px=n>W*H*0.02?sx/n/W*100:50,py=n>W*H*0.02?sy/n/H*100:40;r([Math.round(Math.min(85,Math.max(15,px))),Math.round(Math.min(80,Math.max(10,py-6)))])}catch(e){r([50,40])}};im.onerror=()=>r([50,40]);im.src=u})}
 async function ensureFocus(x){x.pfoc=x.pfoc||{};let ch=false;for(const u of x.photos||[]){const k=fkey(u);if(!x.pfoc[k]){x.pfoc[k]=await focusOf(u);ch=true}}Object.assign(FOC,x.pfoc);return ch}
-function inv(x,onlyCover){if(x.pfoc)Object.assign(FOC,x.pfoc);if(!onlyCover)window.__curPhotos=x.photos||[];const p=parts(x),q=encodeURIComponent(x.addr),vn=encodeURIComponent(x.venue||x.addr);const cv=x.tpl==='hanok'?`<section class="cv">${hanokStory(x)}</section>`:x.tpl==='y2k'?`<section class="cv">${y2kStory(x)}</section>`:x.tpl==='floral'?`<section class="cv">${sakuraStory(x)}</section>`:x.tpl==='magazine'?`<section class="cv">${galleryStory(x)}</section>`:x.tpl==='palace'?`<section class="cv">${palaceStory(x)}</section>`:x.tpl==='scrap'?`<section class="cv">${cover(x)}</section>`:`<section class="cvs">${storyWrap(x)}</section>`;
+/* ===== MOA · 행사 종류 ===== */
+const EVS=[{id:'wedding',n:'결혼식',e:'💍',k:'#e0567a',s:'모바일 청첩장 · 템플릿 14종'},{id:'baby',n:'돌 · 백일',e:'👶',k:'#4c8bd6',s:'출생일만 넣으면 백일·돌 날짜 자동 계산'},{id:'feast',n:'환갑 · 칠순',e:'🎎',k:'#c9a54a',s:'부모님 잔치 초대장'},{id:'party',n:'생일 · 집들이 · 모임',e:'🎉',k:'#ff6b6b',s:'가볍고 즐거운 모임 초대장'},{id:'memorial',n:'부고',e:'🕊️',k:'#5f6b7a',s:'차분하게 알리는 부고장'}];
+const evOf=x=>(x&&x.ev)||'wedding';
+const EVN=id=>(EVS.find(e=>e.id===id)||EVS[0]).n;
+const SIDES={wedding:['신랑','신부'],baby:['부모'],feast:['자녀'],party:['주최'],memorial:['상주']};
+const RELMAP={부모:['아빠','엄마'],자녀:['장남','차남','장녀','차녀','자녀'],주최:['주최'],상주:['장남','차남','장녀','차녀','배우자','상주']};
+const LABS={date:{wedding:'예식 날짜',memorial:'발인 날짜',_:'날짜'},time:{wedding:'예식 시간',memorial:'발인 시간',_:'시간'},venue:{wedding:'예식장',memorial:'빈소 (장례식장)',_:'장소'},hall:{wedding:'홀 이름',memorial:'호실',party:'동·호수 / 세부 장소',_:'세부 장소 (층·호실)'},hallTel:{wedding:'예식장 전화 (선택)',memorial:'장례식장 전화 (선택)',_:'장소 전화 (선택)'},greet:{memorial:'알리는 글',_:'인사말'},accs:{memorial:'조의금 보내실 곳 (계좌)',_:'마음 전하실 곳 (송금 계좌)'},hostTel:{memorial:'상주 연락처 (선택)',baby:'부모 연락처 (선택)',feast:'자녀 연락처 (선택)',party:'내 연락처 (선택)',_:'연락처 (선택)'}};
+const EVDEF={
+ wedding:{},
+ baby:{baby:'김하린',parents:'김도윤 · 박서연',birth:'2026-03-02',kind:'돌',date:'2027-03-06',time:'12:00',venue:'더채플앳청담',hall:'2층 루나홀',addr:'서울 강남구 선릉로 757',char:'none',color:'#4c8bd6',
+  greet:'저희 하린이가 건강하게 자라\n첫 번째 생일을 맞이했습니다.\n귀한 걸음 하시어\n하린이의 앞날을 축복해 주세요.',accs:[{side:'부모',rel:'아빠',bank:'국민',no:'000-0000-0000',name:'김도윤',kp:''},{side:'부모',rel:'엄마',bank:'신한',no:'000-000-000000',name:'박서연',kp:''}]},
+ feast:{host:'김정호',fkind:'칠순',family:'자녀 일동 올림',date:'2027-04-17',time:'12:00',venue:'한정식 수라',hall:'2층 연회장',addr:'서울 강남구 선릉로 757',char:'none',color:'#c9a54a',
+  greet:'저희 아버지께서 어느덧\n일흔 번째 생신을 맞으셨습니다.\n늘 곁에서 힘이 되어 주신 분들을 모시고\n감사의 마음을 나누고자 합니다.',accs:[{side:'자녀',rel:'장남',bank:'국민',no:'000-0000-0000',name:'김민수',kp:''}]},
+ party:{title:'서연이네 집들이',hostTel:'010-0000-0000',hostP:'박서연',pkind:'집들이',dress:'빈손으로 편하게 오세요 :)',date:'2027-01-23',time:'18:00',venue:'우리 집',hall:'101동 1203호',addr:'서울 송파구 올림픽로 300',char:'none',color:'#ff6b6b',subway:'2호선 잠실역 8번 출구에서 도보 7분',bus:'',car:'방문 차량 2시간 무료 (경비실에 말씀해 주세요)',
+  greet:'드디어 새 보금자리로 이사했어요!\n맛있는 음식 준비해 둘게요.\n편하게 놀러 와 주세요.',accs:[]},
+ memorial:{deceased:'김영수',dage:'82',passed:'2026-12-14',mourners:'아내 이순자\n아들 김정호 · 며느리 최은영\n딸 김민지 · 사위 박성민',burial:'서울추모공원',hostTel:'010-0000-0000',date:'2026-12-16',time:'08:00',venue:'서울아산병원 장례식장',hall:'3호실',addr:'서울 송파구 올림픽로43길 88',char:'none',color:'#5f6b7a',subway:'',bus:'',car:'장례식장 지하주차장 이용',
+  greet:'그동안 베풀어 주신 은혜에 깊이 감사드리며\n삼가 부고를 알려 드립니다.\n직접 연락드리지 못하는 점\n너그러이 양해해 주시기 바랍니다.',accs:[{side:'상주',rel:'장남',bank:'국민',no:'000-0000-0000',name:'김정호',kp:''}]}};
+function evTitle(x){const e=evOf(x);if(e==='baby')return`${x.baby||'우리 아이'} ${x.kind==='백일'?'백일':'첫 돌'}`;if(e==='feast')return`${x.host||''} 님 ${x.fkind||'잔치'}`;if(e==='party')return x.title||'모임 초대';if(e==='memorial')return`故 ${x.deceased||''} 님 부고`;return`${x.groom} ♥ ${x.bride}`}
+function addDays(s,n){const[y,m,dd]=String(s||'').split('-').map(Number);if(!y)return null;const t=new Date(y,m-1,dd+n);return t}
+function babyDates(x){const b=addDays(x.birth,0);if(!b)return null;return{birth:b,d100:addDays(x.birth,99),dol:new Date(b.getFullYear()+1,b.getMonth(),b.getDate())}}
+const fmtD=t=>t?`${t.getFullYear()}.${pad(t.getMonth()+1)}.${pad(t.getDate())}(${WD[t.getDay()]})`:'';
+const ymd8=t=>`${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}`;
+function gcal(title,t,loc){const e=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);return`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${ymd8(t)}/${ymd8(e)}${loc?'&location='+encodeURIComponent(loc):''}`}
+function icsText(items){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Onday//KO','CALSCALE:GREGORIAN'];items.forEach((it,i)=>{const e=new Date(it.t.getFullYear(),it.t.getMonth(),it.t.getDate()+1);L.push('BEGIN:VEVENT','UID:onday-'+Date.now()+'-'+i+'@onday','DTSTAMP:'+ymd8(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+ymd8(it.t),'DTEND;VALUE=DATE:'+ymd8(e),'SUMMARY:'+it.title,'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:'+it.title+' 일주일 전이에요','END:VALARM','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+it.title+' 하루 전이에요','END:VALARM','END:VEVENT')});L.push('END:VCALENDAR');return L.join('\r\n')}
+function dlIcs(name,items){try{const b=new Blob([icsText(items)],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.ics';document.body.appendChild(a);a.click();a.remove();toast('캘린더 파일을 받았어요. 열면 일주일 전·하루 전 알림이 등록돼요 🔔')}catch(e){toast('이 화면에서는 파일을 받을 수 없어요')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ics]');if(!b)return;const x=b.dataset.ics==='me'?d:(window.__evX||d);
+ if(evOf(x)==='baby'&&b.dataset.ics==='me'){const bd=babyDates(x);if(!bd){toast('출생일을 먼저 넣어 주세요');return}dlIcs((x.baby||'아이')+' 백일·돌',[{title:`${x.baby||'아이'} 백일`,t:bd.d100},{title:`${x.baby||'아이'} 첫 돌`,t:bd.dol}]);return}
+ const p=parts(x);dlIcs(evTitle(x),[{title:evTitle(x),t:p.dt}])});
+function evArt(x){const e=evOf(x),c=x.color;
+ if(e==='baby')return`<svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><circle cx="60" cy="62" r="40" fill="#ffe3cf"/><circle cx="60" cy="30" r="9" fill="${c}"/><path d="M60 22 q6 -10 0 -14" stroke="${c}" stroke-width="3" fill="none"/><circle cx="46" cy="62" r="4" fill="#3a2a22"/><circle cx="74" cy="62" r="4" fill="#3a2a22"/><ellipse cx="38" cy="74" rx="7" ry="4" fill="#ffb3b3" opacity=".7"/><ellipse cx="82" cy="74" rx="7" ry="4" fill="#ffb3b3" opacity=".7"/><path d="M53 78 q7 6 14 0" stroke="#c8606a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+ if(e==='feast')return`<svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="${c}" stroke-width="3"/><circle cx="60" cy="60" r="42" fill="${c}" opacity=".12"/><text x="60" y="80" text-anchor="middle" font-size="56" font-family="Noto Serif KR,serif" fill="${c}">壽</text></svg>`;
+ if(e==='party')return`<svg viewBox="0 0 120 120" width="62%" aria-hidden="true"><rect x="22" y="52" width="76" height="52" rx="6" fill="${c}"/><rect x="16" y="40" width="88" height="16" rx="4" fill="#ffd23f"/><rect x="54" y="40" width="12" height="64" fill="#fff" opacity=".8"/><path d="M60 40 C40 20 30 36 60 40 C90 36 80 20 60 40Z" fill="#ffd23f"/></svg>`;
+ if(e==='memorial')return`<svg viewBox="0 0 120 120" width="58%" aria-hidden="true"><path d="M60 108 V58" stroke="#7c8a76" stroke-width="3"/><path d="M60 84 q-18 -6 -22 -20 q16 2 22 20" fill="#9aa896"/>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="60" cy="38" rx="6" ry="20" fill="#fff" stroke="#c9ced3" transform="rotate(${a} 60 50) translate(0 -2)"/>`).join('')}<circle cx="60" cy="50" r="7" fill="#f1e3a8"/></svg>`;
+ return''}
+function evPic(x,cls){const p=(x.photos||[])[0];return`<div class="pic ${cls||''}">${p?`<div class="ph" style="background-image:url(${p})${fp(p)}"></div>`:`<div class="ph0">${evArt(x)}</div>`}</div>`}
+function evDeco(x){const t=x.tpl;
+ if(t==='baby-cloud')return`<svg class="deco" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[[60,90,1],[290,140,.8],[90,470,.9],[300,520,1.1]].map(([cx,cy,s])=>`<g transform="translate(${cx} ${cy}) scale(${s})" fill="#fff" opacity=".9"><circle cx="-24" cy="6" r="18"/><circle cx="0" cy="-6" r="24"/><circle cx="26" cy="6" r="18"/><rect x="-42" y="6" width="86" height="18" rx="9"/></g>`).join('')}</svg>`;
+ if(t==='baby-star')return`<svg class="deco" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="290" cy="80" r="26" fill="#ffe08a"/><circle cx="302" cy="72" r="24" fill="#1d2750"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*83)%360}" cy="${(i*137)%600}" r="${i%5?1.2:2.2}" fill="#fff" opacity="${.4+(i%4)*.15}"/>`).join('')}</svg>`;
+ if(t==='feast-peony')return`<svg class="deco" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[[30,40,1.2],[330,560,1.4],[340,70,.7],[20,540,.8]].map(([cx,cy,s])=>`<g transform="translate(${cx} ${cy}) scale(${s})">${[0,60,120,180,240,300].map(a=>`<ellipse rx="16" ry="26" cy="-18" fill="#f48fb1" opacity=".55" transform="rotate(${a})"/>`).join('')}<circle r="10" fill="#c2185b" opacity=".6"/></g>`).join('')}</svg>`;
+ if(t==='party-pop')return`<svg class="deco" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({length:46},(_,i)=>(()=>{const X=(i*97+i*i*13)%360,Y=(i*211+i*i*7)%600;return`<rect x="${X}" y="${Y}" width="${6+i%3*3}" height="${10+i%2*4}" rx="2" fill="${['#ff6b6b','#ffd23f','#4ecdc4','#a77bff'][i%4]}" transform="rotate(${i*37} ${X} ${Y})"/>`})()).join('')}</svg>`;
+ 
+ return''}
+function evCover(x){const e=evOf(x),p=parts(x),dt=`${p.y}. ${p.m}. ${p.dd}. ${p.wd}요일 ${p.t}`;let top='',main='',sub='';
+ if(e==='baby'){const k=x.kind==='백일';top=k?'100 Days':'Happy 1st Birthday';main=`${esc(x.baby)}의 ${k?'백일':'첫 번째 생일'}`;sub=`${dt}<br>${esc(x.venue)} ${esc(x.hall)}`}
+ else if(e==='feast'){top=x.fkind==='환갑'||x.fkind==='회갑연'?'回甲宴':x.fkind==='팔순'?'八旬宴':'古稀宴';main=`${esc(x.host)} 님 ${esc(x.fkind)} 잔치`;sub=`${dt}<br>${esc(x.venue)} ${esc(x.hall)}`}
+ else if(e==='party'){top=esc(x.pkind||'Party');main=esc(x.title);sub=`${dt}<br>${esc(x.venue)}${x.showUnit?' '+esc(x.hall):''}`}
+ else if(e==='memorial'){top='訃 告';main=`故 ${esc(x.deceased)} 님`;sub=`${x.dage?`향년 ${esc(x.dage)}세<br>`:''}${x.passed?`${fmtD(addDays(x.passed,0))} 별세`:''}`}
+ const pic=evPic(x,e==='memorial'?'rib':'');
+ return`<section class="evc">${evDeco(x)}<p class="eb2">${top}</p>${x.tpl==='party-mono'?'':pic}<p class="ttl">${main}</p><p class="sub2">${sub}</p>${x.tpl==='party-mono'?pic:''}</section>`}
+function evInv(x,onlyCover){const e=evOf(x);if(x.pfoc)Object.assign(FOC,x.pfoc);if(!onlyCover)window.__curPhotos=x.photos||[];const p=parts(x),q=encodeURIComponent(x.addr),vn=encodeURIComponent(x.venue||x.addr);
+ const head=`<div class="inv ev ev-${e} t-${x.tpl}" style="--c:${esc(x.color)}">`;
+ if(onlyCover)return head+evCover(x)+'</div>';
+ if(!onlyCover)window.__evX=x;
+ const mus=MUS[x.tpl];const bgm=mus?`<button type="button" class="bgmb${BGM.on&&BGM.style===mus?' on':''}" data-bgm="${mus}" aria-label="BGM 켜기/끄기"><span>♪</span><em>${BGM.on&&BGM.style===mus?'BGM 끄기':'BGM'}</em></button>`:'';
+ if(e==='party')return partyInv(x,head,bgm,p);
+ const wt=new Date(p.y,p.m-1,p.dd,...(x.time||'12:00').split(':').map(Number)).getTime();
+ let msg='';
+ if(e==='baby')msg=`${lab(x.kind==='백일'?'100 Days':'Birthday','소중한 분들을 초대합니다')}<p>${nl(x.greet)}</p><div class="who"><p><b>${esc(x.parents)}</b>의 아이 <b>${esc(x.baby)}</b></p></div>`;
+ else if(e==='feast')msg=`${lab('Celebration','귀한 걸음 부탁드립니다')}<p>${nl(x.greet)}</p><div class="who"><p><b>${esc(x.family)}</b></p></div>`;
+ else if(e==='party')msg=`${lab('Invitation','놀러 오세요!')}<p>${nl(x.greet)}</p><div class="who"><p><b>${esc(x.hostP)}</b> 드림</p>${x.dress?`<p class="note2">📝 ${esc(x.dress)}</p>`:''}</div>`;
+ else if(e==='memorial')msg=`${lab('Obituary','삼가 알려 드립니다')}<p>${nl(x.greet)}</p>${x.mourners?`<ul class="mourn"><li style="opacity:.7;font-size:13px">상주</li>${String(x.mourners).split('\n').filter(s=>s.trim()).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}`;
+ const ps=x.photos||[];const gal=e!=='memorial'&&ps.length?`<section class="sec">${lab('Gallery',e==='baby'?'아이의 성장 앨범':'사진')}<p class="hint">사진을 누르면 크게 볼 수 있어요</p><div class="gal gal-grid3">${ps.slice(0,9).map((u,i)=>`<button type="button" class="gi" data-gi="${i}" style="background-image:url(${u})${fp(u)}" aria-label="사진 ${i+1} 크게 보기"></button>`).join('')}</div>${ps.length?`<button type="button" class="galall" data-galall>사진 전체 보기 · ${ps.length}장</button>`:''}</section>`:'';
+ let when='';
+ if(e==='memorial'){when=`<section class="sec">${lab('Funeral','장례 일정')}<div class="sched">${x.passed?`<div><span>별세</span><b>${fmtD(addDays(x.passed,0))}</b></div>`:''}<div><span>빈소</span><b>${esc(x.venue)} ${esc(x.hall)}</b></div><div><span>발인</span><b>${fmtD(p.dt)} ${p.t}</b></div>${x.burial?`<div><span>장지</span><b>${esc(x.burial)}</b></div>`:''}</div>${alarmHtml(x)}</section>`}
+ else{const who=e==='baby'?`${esc(x.baby)}의 ${x.kind==='백일'?'백일':'돌잔치'}가`:e==='feast'?`${esc(x.fkind)} 잔치가`:'모임이';
+  let grow='';if(e==='baby'){const bd=babyDates(x);if(bd)grow=`<div class="grow"><div><b>태어난 날</b><span>${fmtD(bd.birth)}</span></div><div><b>백일</b><span>${fmtD(bd.d100)}</span></div><div><b>첫 돌</b><span>${fmtD(bd.dol)}</span></div></div>`}
+  when=`<section class="sec">${lab(e==='baby'?'Party Day':e==='feast'?'The Day':'When',`${p.y}. ${p.m}. ${p.dd}. ${p.wd}요일 ${p.t}`)}${cal(p)}<div class="cdn" data-t="${wt}"><div><b>-</b><small>DAYS</small></div><i>:</i><div><b>-</b><small>HOUR</small></div><i>:</i><div><b>-</b><small>MIN</small></div><i>:</i><div><b>-</b><small>SEC</small></div></div><p class="dd">${who} <b class="ddt" data-t="${wt}">${dday(p.dt)}</b></p>${grow}<div class="calb"><a href="${gcal(evTitle(x),p.dt,x.venue)}" target="_blank" rel="noopener">📅 구글 캘린더에 추가</a><button type="button" data-ics="x">🔔 내 캘린더에 알림 저장</button></div></section>`}
+ const tr=[['🚇','지하철',x.subway],['🚌','버스',x.bus],['🚗','자가용 · 주차',x.car]].filter(r=>String(r[2]||'').trim());
+ const loc=`<section class="sec">${lab('Location',e==='memorial'?'빈소 오시는 길':'오시는 길')}<p><b>${esc(x.venue)}</b> ${esc(x.hall)}</p><p>${esc(x.addr)} <button type="button" class="mini-b" data-copy="${esc(x.addr)}">주소 복사</button></p>${x.hallTel?`<p><a class="telk" href="tel:${tel(x.hallTel)}">Tel. ${esc(x.hallTel)}</a></p>`:''}
+ ${mapHtml(x)}<div class="nav4"><a href="https://map.naver.com/p/search/${vn}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=${vn}" target="_blank" rel="noopener">카카오맵</a><a href="tmap://search?name=${vn}">티맵</a><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">구글맵</a></div>
+ ${tr.length?`<div class="trans">${tr.map(([ic,t,v])=>`<div><b>${ic} ${t}</b><p>${nl(v)}</p></div>`).join('')}</div>`:''}</section>`;
+ const rsvp=e==='memorial'?'':`<section class="sec rsvp">${lab('R.S.V.P.','참석 여부 알려 주기')}<p style="font-size:14px;opacity:.85">준비할 수 있도록 참석 여부를 미리 알려 주세요.</p>
+ <details class="rsv"><summary>참석 의사 전달하기</summary><form class="rsvpf" data-rk="${esc('inv-rsvp-'+(x.gid||'preview'))}"><input type="hidden" name="side" value="-">
+ <div class="seg"><label><input type="radio" name="att" value="참석" checked>참석할게요</label><label><input type="radio" name="att" value="불참">어려워요</label></div>
+ <input name="n" maxlength="20" placeholder="성함" aria-label="성함" required><input name="cnt" type="number" min="1" max="20" value="1" aria-label="본인 포함 인원">
+ <div class="seg"><label><input type="radio" name="meal" value="식사 예정" checked>식사 예정</label><label><input type="radio" name="meal" value="식사 안 함">식사 안 함</label><label><input type="radio" name="meal" value="미정">미정</label></div>
+ <button type="submit">전달하기</button></form></details></section>`;
+ const close=e==='memorial'?'고인의 명복을 빌어 주시면 감사하겠습니다.':e==='baby'?`${esc(x.baby)}의 앞날을 따뜻하게 지켜봐 주세요.`:e==='feast'?'오래오래 건강하시도록 축복해 주세요.':'함께해 주시면 정말 기쁠 거예요!';
+ return`${head}${bgm}${evCover(x)}<section class="sec">${msg}${callHtml(x,e==='memorial'?'상주':e==='baby'?'부모님':'가족')}</section>${gal}${when}${loc}${accHtml(x)}${memHtml(x)}${gbHtml(x)}${rsvp}
+ <section class="sec close"><p>${close}</p><div class="shr"><button type="button" class="shb" data-share="${esc(x.url||'')}">${e==='memorial'?'부고 공유하기':'초대장 공유하기'}</button><button type="button" class="shb ln" data-copylink="${esc(x.url||'')}">주소 복사하기</button></div></section>
+ <footer class="ft"><p>${esc(evTitle(x))}</p><p style="font-size:12px;opacity:.6;margin-top:6px">Onday · 온데이</p></footer></div>`}
+
+function callHtml(x,who){if(!x.hostTel)return'';const t=tel(x.hostTel);return`<div class="callr"><a class="callb" href="tel:${t}">📞 ${who}에게 전화</a><a class="callb ln" href="sms:${t}">💬 문자</a></div>`}
+function alarmHtml(x){const m=evOf(x)==='memorial';return`<div class="callr"><button type="button" class="callb ln" data-ics="x">⏰ ${m?'발인 일정 캘린더에 저장':'내 폰 캘린더에 알림 넣기'}</button></div><p class="hint" style="margin-top:6px">${m?'발인 하루 전에 휴대폰이 알려 줘요':'일주일 전, 하루 전에 휴대폰이 알려 줘요'}</p>`}
+
+function memHtml(x){if(evOf(x)!=='memorial'||!x.memOn)return'';const ps=(x.photos||[]).slice(1,5);
+ return`<section class="sec memo">${lab('In Memory','고인을 기억하며')}${x.memText?`<p class="memt">${nl(x.memText)}</p>`:''}${ps.length?`<div class="gal gal-grid3 memg">${ps.map((u,i)=>`<button type="button" class="gi" data-gi="${i+1}" style="background-image:url(${u})${fp(u)}" aria-label="생전 사진 ${i+1} 크게 보기"></button>`).join('')}</div>`:''}</section>`}
+
+function partyInv(x,head,bgm,p){const unit=x.showUnit&&x.hall?' '+esc(x.hall):'';const vn=encodeURIComponent(x.addr||x.venue);
+ const row=(k,v)=>v?`<div class="pr"><dt>${k}</dt><dd>${v}</dd></div>`:'';
+ const ps=x.photos||[];
+ return`${head}${bgm}${evCover(x)}<section class="sec pmsg"><p>${nl(x.greet)}</p><p class="psign">${esc(x.hostP)}</p></section>
+ <section class="sec"><dl class="pcard">${row('언제',`${p.m}월 ${p.dd}일 ${p.wd}요일 ${p.t} <span class="pdd">${dday(p.dt)}</span>`)}${row('어디',`${esc(x.addr)}${unit}${x.hall&&!x.showUnit?'<br><small>동·호수는 온다고 알려 주면 따로 보내 줄게요</small>':''}`)}${row('준비물',esc(x.dress))}${row('오는 길',nl(x.subway))}${row('주차',nl(x.car))}</dl>
+ ${alarmHtml(x)}${callHtml(x,esc(x.hostP)||'주최자')}<div class="nav4 nav2"><a href="https://map.naver.com/p/search/${vn}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=${vn}" target="_blank" rel="noopener">카카오맵</a></div></section>
+ ${ps.length?`<section class="sec"><div class="gal gal-grid3">${ps.slice(0,6).map((u,i)=>`<button type="button" class="gi" data-gi="${i}" style="background-image:url(${u})${fp(u)}" aria-label="사진 ${i+1} 크게 보기"></button>`).join('')}</div></section>`:''}
+ <section class="sec rsvp"><h3 class="ph">올 수 있어?</h3><form class="rsvpf" data-rk="${esc('inv-rsvp-'+(x.gid||'preview'))}"><input type="hidden" name="side" value="-">
+ <div class="seg"><label><input type="radio" name="att" value="참석" checked>갈게!</label><label><input type="radio" name="att" value="불참">이번엔 못 가</label></div>
+ <input name="n" maxlength="20" placeholder="이름" aria-label="이름" required><input name="cnt" type="number" min="1" max="20" value="1" aria-label="몇 명">
+ <input name="meal" maxlength="40" placeholder="챙겨 갈 것 (선택)" aria-label="챙겨 갈 것"><button type="submit">답장 보내기</button></form></section>
+ ${gbHtml(x)}
+ <section class="sec close"><div class="shr"><button type="button" class="shb" data-share="${esc(x.url||'')}">공유하기</button><button type="button" class="shb ln" data-copylink="${esc(x.url||'')}">링크 복사</button></div></section>
+ <footer class="ft"><p style="font-size:12px;opacity:.6">Onday · 온데이</p></footer></div>`}
+
+function inv(x,onlyCover){if(evOf(x)!=='wedding')return evInv(x,onlyCover);if(x.pfoc)Object.assign(FOC,x.pfoc);if(!onlyCover)window.__curPhotos=x.photos||[];const p=parts(x),q=encodeURIComponent(x.addr),vn=encodeURIComponent(x.venue||x.addr);const cv=x.tpl==='hanok'?`<section class="cv">${hanokStory(x)}</section>`:x.tpl==='y2k'?`<section class="cv">${y2kStory(x)}</section>`:x.tpl==='floral'?`<section class="cv">${sakuraStory(x)}</section>`:x.tpl==='magazine'?`<section class="cv">${galleryStory(x)}</section>`:x.tpl==='palace'?`<section class="cv">${palaceStory(x)}</section>`:x.tpl==='scrap'?`<section class="cv">${cover(x)}</section>`:`<section class="cvs">${storyWrap(x)}</section>`;
  if(onlyCover)return`<div class="inv t-${x.tpl}" style="--c:${esc(x.color)}">${cv}</div>`;
  const ps=x.photos||[];const gs=GL[x.tpl]||'grid3';const gal=ps.length?ps.slice(0,gs==='stack'?3:gs==='edit'?5:9).map((u,i)=>`<button type="button" class="gi" data-gi="${i}" style="background-image:url(${u})${fp(u)}" aria-label="사진 ${i+1} 크게 보기"></button>`).join(''):Array.from({length:['slide','film','stack'].includes(gs)?3:6},()=>`<div class="gi">${ph(x,0)}</div>`).join('');
  const g=gn(x.groom),b=gn(x.bride);const wt=new Date(p.y,p.m-1,p.dd,...(x.time||'12:00').split(':').map(Number)).getTime();
@@ -1095,25 +1382,28 @@ function inv(x,onlyCover){if(x.pfoc)Object.assign(FOC,x.pfoc);if(!onlyCover)wind
  <button type="submit">전달하기</button></form></details></section>
  <section class="sec close"><p>${esc(g)}${wa(x.groom)} ${esc(b)}의 새로운 시작을<br>따뜻한 마음으로 지켜봐 주세요.</p><div class="shr"><button type="button" class="shb" data-share="${esc(x.url||'')}">청첩장 공유하기</button><button type="button" class="shb ln" data-copylink="${esc(x.url||'')}">주소 복사하기</button></div></section>
  <footer class="ft">${x.char!=='none'?chars(x.char,x.color,x):''}<p>${esc(x.groom)} ♥ ${esc(x.bride)}</p></footer></div>`}
-const demo=id=>({...fresh(),tpl:id,color:tp(id).c});
-const card=(t,extra)=>`<div class="mini"><div>${inv(demo(t.id),true)}</div></div><b>${esc(t.n)}</b><small>${esc(t.s)}</small><span class="price">${won(t.p)} <small style="color:var(--ptd);font-weight:600">· 가입 쿠폰 무료</small></span>${extra||''}`;
+const demo=id=>({...fresh(),...JSON.parse(JSON.stringify(EVDEF[tp(id).ev]||{})),ev:tp(id).ev,tpl:id,color:tp(id).c});
+const card=(t,extra)=>`<div class="mini"><div>${inv(demo(t.id),true)}</div></div><b>${esc(t.n)}<span class="evtag">${esc(EVN(t.ev))}</span></b><small>${esc(t.s)}</small><span class="price">${won(t.p)} <small style="color:var(--ptd);font-weight:600">· 가입 쿠폰 무료</small></span>${extra||''}`;
 
 /* ---------- 홈 · 템플릿 ---------- */
 let hi=0,ht;
 function renderHome(){const on=TPL.map(t=>tp(t.id)).filter(t=>t.on!==false);
  $('homeTpl').innerHTML=on.map(t=>`<a class="tc" href="#editor" data-pick="${t.id}" style="text-decoration:none">${card(t)}</a>`).join('');
- const step=()=>{const t=on[hi%on.length];hi++;$('heroPv').innerHTML=inv({...demo(t.id),char:'pixel'})};
- clearInterval(ht);step();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ht=setInterval(()=>{if((location.hash.slice(1)||'home')==='home'){$('heroPv').style.opacity=0;setTimeout(()=>{step();$('heroPv').style.opacity=1},400)}},4500)}
-function renderShop(){$('shopGrid').innerHTML=TPL.map(t=>tp(t.id)).filter(t=>t.on!==false).map(t=>`<div class="tc">${card(t,`<a class="btnp" href="#editor" data-pick="${t.id}" style="margin-top:6px;justify-content:center">이 템플릿으로 만들기</a>`)}</div>`).join('')||'<p class="empty">판매 중인 템플릿이 없어요.</p>'}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)pick(a.dataset.pick)});
-function pick(id){if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}d.tpl=id;d.color=tp(id).c;if(id==='character'&&d.char==='none')d.char='pixel';syncForm();}
+ const seq=['minimal','baby-cloud','feast-gold','party-pop','mem-white'].filter(id=>on.some(t=>t.id===id));
+ const sheet=x=>{const p=parts(x),w=p.dt.getDay(),cls=w===6?'sat':w===0?'sun':'';return`<div class="sheet2 ${cls}"><div class="ym"><span>${p.y}. ${p.m}</span><span>${EVN(evOf(x))}</span></div><p class="num">${p.dd}</p><p class="wd2">${p.wd}요일</p><div class="what"><b>${esc(evTitle(x))}</b><span>${esc(x.venue)} ${p.t}</span></div></div>`};
+ const step=(first)=>{const id=seq[hi%seq.length];hi++;const x=demo(id);if(x.ev==='wedding')x.char='pixel';const pad=$('ilrPad');const old=pad.querySelector('.sheet2');pad.insertAdjacentHTML('afterbegin',sheet(x));if(old&&!first){old.classList.add('tear');setTimeout(()=>old.remove(),720)}else if(old)old.remove();$('heroPv').style.opacity=0;setTimeout(()=>{$('heroPv').innerHTML=inv(x);$('heroPv').style.opacity=1},first?0:350)};
+ clearInterval(ht);$('ilrPad').innerHTML='';step(true);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ht=setInterval(()=>{if((location.hash.slice(1)||'home')==='home')step()},4200)}
+let shopEv='all';
+function renderShop(){$('shopEv').innerHTML=[{id:'all',e:'✨',n:'전체'},...EVS].map(v=>`<button type="button" class="chip" data-shopev="${v.id}" aria-pressed="${v.id===shopEv}">${v.e} ${v.n}</button>`).join('');$('shopGrid').innerHTML=TPL.map(t=>tp(t.id)).filter(t=>t.on!==false&&(shopEv==='all'||t.ev===shopEv)).map(t=>`<div class="tc">${card(t,`<a class="btnp" href="#editor" data-pick="${t.id}" style="margin-top:6px;justify-content:center">이 템플릿으로 만들기</a>`)}</div>`).join('')||'<p class="empty">판매 중인 템플릿이 없어요.</p>'}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)pick(a.dataset.pick);const sv=e.target.closest('[data-shopev]');if(sv){shopEv=sv.dataset.shopev;renderShop()}});
+function pick(id){const ev=tp(id).ev;if(editing||evOf(d)!==ev){setEv(ev)}d.tpl=id;d.color=tp(id).c;if(id==='character'&&d.char==='none')d.char='pixel';syncForm();}
 
 /* ---------- 만들기 ---------- */
-function renderTpls(){$('tpls').innerHTML=TPL.map(t=>tp(t.id)).filter(t=>t.on!==false||t.id===d.tpl).map(t=>`<button class="tc${t.id===d.tpl?' sel':''}" type="button" data-t="${t.id}" aria-pressed="${t.id===d.tpl}">${card(t)}</button>`).join('')}
+function renderTpls(){$('tpls').innerHTML=TPL.map(t=>tp(t.id)).filter(t=>t.ev===evOf(d)&&(t.on!==false||t.id===d.tpl)).map(t=>`<button class="tc${t.id===d.tpl?' sel':''}" type="button" data-t="${t.id}" aria-pressed="${t.id===d.tpl}">${card(t)}</button>`).join('')}
 function renderPick(){$('colors').innerHTML=COLORS.map(c=>`<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-label="컬러 ${c}" aria-pressed="${c===d.color}"></button>`).join('')+`<label style="display:flex;align-items:center;gap:6px">직접<input type="color" id="cc" value="${esc(d.color)}" style="width:52px;padding:2px"></label>`;
  $('chars').innerHTML=CHARS.map(([k,n])=>`<button type="button" class="chip" data-ch="${k}" aria-pressed="${k===d.char}">${n}</button>`).join('');$('cc').oninput=e=>{d.color=e.target.value;upd()}}
 const AK=[['bank','은행'],['no','계좌번호'],['name','예금주 이름'],['kp','카카오페이 송금 링크 (선택)']];
-const RELS=s=>[s==='신랑'?'신랑':'신부','아버지','어머니'];
+const RELS=s=>RELMAP[s]||[s==='신랑'?'신랑':'신부','아버지','어머니'];
 function renderAccs(){$('accs').innerHTML=d.accs.map((a,i)=>`<div class="ar2"><div class="arh"><b>${a.side} 측</b><select data-i="${i}" data-k="rel" aria-label="${a.side} 측 관계">${RELS(a.side).map(r=>`<option${(a.rel||RELS(a.side)[0])===r?' selected':''}>${r}</option>`).join('')}</select><button type="button" class="btns del" data-del="${i}" aria-label="계좌 삭제">✕</button></div><div class="arf">${AK.map(([k,p])=>`<label class="${k}">${p}<input data-i="${i}" data-k="${k}" value="${esc(a[k]||'')}"${k==='no'?' inputmode="numeric"':''}></label>`).join('')}</div></div>`).join('')||'<p class="note">등록된 계좌가 없어요.</p>'}
 let cbTab='g';
 function renderCB(){const ob=$('cbOpen');if(ob)ob.hidden=!['chibi','pixel'].includes(d.char);const box=$('cbBox');if(!box)return;d.cb=d.cb||CB0();const cb=d.cb;
@@ -1152,18 +1442,28 @@ document.addEventListener('input',e=>{if(e.target.id==='pfX'||e.target.id==='pfY
  document.addEventListener('pointerup',()=>{if(st){st=null;box().classList.remove('drag')}})})();
 function upd(){$('pv').innerHTML=inv(d);if(!editing)store('inv-draft',{...d,photos:[]});
  document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===d.color));document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===d.char))}
-const F=['groom','bride','gp','bp','date','time','venue','hall','addr','greet','hallTel','groomTel','brideTel','subway','bus','car'];
-function syncForm(){ensureFocus(d).then(c=>{if(c)upd()});F.forEach(k=>$(k).value=d[k]||'');if(!d.cb)d.cb=CB0();setTimeout(renderCB);renderTpls();renderPick();renderAccs();
+const F=['hostTel','groom','bride','gp','bp','date','time','venue','hall','addr','greet','hallTel','groomTel','brideTel','subway','bus','car','baby','parents','birth','kind','host','fkind','family','title','pkind','hostP','dress','deceased','dage','passed','mourners','burial'];
+function babyNote(){const el=$('babyAuto');if(!el)return;const bd=babyDates(d);el.innerHTML=bd?`👶 백일 <b>${fmtD(bd.d100)}</b> · 첫 돌 <b>${fmtD(bd.dol)}</b><br><small>행사 날짜에 자동으로 넣었어요. 주말로 바꾸셔도 돼요.</small>`:'출생일을 넣으면 백일·첫 돌 날짜를 자동으로 계산해 드려요.'}
+function evUI(){const e=evOf(d);$('evchips').innerHTML=EVS.map(v=>`<button type="button" class="chip" data-setev="${v.id}" aria-pressed="${v.id===e}">${v.e} ${v.n}</button>`).join('');
+ document.querySelectorAll('#f [data-ev]').forEach(el=>{el.hidden=!el.dataset.ev.split(' ').includes(e)});
+ document.querySelectorAll('#f [data-lab]').forEach(el=>{const L=LABS[el.dataset.lab];el.textContent=L[e]||L._||el.textContent});
+ $('accAdd').innerHTML=SIDES[e].map(sd=>`<button type="button" class="btns" data-addside="${sd}">+ ${sd}${SIDES[e].length>1?' 측':''} 계좌</button>`).join('');babyNote()}
+function setEv(ev){editing=null;const keep={photos:[]};d=Object.assign(fresh(),JSON.parse(JSON.stringify(EVDEF[ev]||{})),{ev},keep);const t=TPL.map(t=>tp(t.id)).find(t=>t.ev===ev&&t.on!==false)||tp(TPL.find(t=>(t.ev||'wedding')===ev).id);d.tpl=t.id;d.color=t.c}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-setev]');if(b){setEv(b.dataset.setev);syncForm();return}const n=e.target.closest('[data-newev]');if(n){setEv(n.dataset.newev);if(location.hash==='#editor')syncForm()}});
+$('accAdd').addEventListener('click',e=>{const b=e.target.closest('[data-addside]');if(!b)return;const sd=b.dataset.addside;d.accs.push({side:sd,rel:(RELMAP[sd]||[sd])[0],bank:'',no:'',name:'',kp:''});const O=SIDES[evOf(d)];d.accs.sort((x,y)=>O.indexOf(x.side)-O.indexOf(y.side));renderAccs();upd()});
+function syncForm(){if(!d.ev)d.ev='wedding';$('showUnit').checked=!!d.showUnit;$('memOn').checked=!!d.memOn;$('memWrap').hidden=!d.memOn;$('memText').value=d.memText||'';evUI();ensureFocus(d).then(c=>{if(c)upd()});F.forEach(k=>$(k).value=d[k]||'');if(!d.cb)d.cb=CB0();setTimeout(renderCB);renderTpls();renderPick();renderAccs();
  renderPhotos();
  $('editbar').classList.toggle('on',!!editing);codeUI();upd()}
 function codeOK(){const c=findCode(d.code);return c&&!c.used&&c.tpl===d.tpl?c:null}
 function codeUI(){const c=findCode(d.code),box=document.querySelector('.codebox');box.style.display=SB?'none':'';$('code').value=d.code||'';let m='코드 없이도 자유롭게 꾸며볼 수 있어요. 발급할 때만 코드가 필요해요.';
- if(editing)m='이미 발급된 청첩장이에요. 코드 없이 바로 수정돼요.';else if(d.code&&!c)m='없는 코드예요. 다시 확인해 주세요.';else if(c&&c.used)m='이미 사용된 코드예요.';else if(c&&c.tpl!==d.tpl)m=`이 코드는 '${tp(c.tpl).n}' 전용이에요. 템플릿을 바꾸려면 코드 적용을 다시 눌러 주세요.`;else if(c)m=`✓ '${tp(c.tpl).n}' 코드가 적용됐어요. 바로 발급할 수 있어요.`;
+ if(editing)m='이미 발급된 초대장이에요. 코드 없이 바로 수정돼요.';else if(d.code&&!c)m='없는 코드예요. 다시 확인해 주세요.';else if(c&&c.used)m='이미 사용된 코드예요.';else if(c&&c.tpl!==d.tpl)m=`이 코드는 '${tp(c.tpl).n}' 전용이에요. 템플릿을 바꾸려면 코드 적용을 다시 눌러 주세요.`;else if(c)m=`✓ '${tp(c.tpl).n}' 코드가 적용됐어요. 바로 발급할 수 있어요.`;
  $('codeMsg').textContent=m;box.classList.toggle('ok',!!codeOK()||!!editing);
- $('submit').textContent=editing?'수정 내용 저장':(!SB&&codeOK())?'코드로 청첩장 발급하기':USER?`포인트로 발급하기 · ${tp(d.tpl).p.toLocaleString('ko-KR')}P`:'로그인하고 발급하기'}
+ $('submit').textContent=editing?'수정 내용 저장':(!SB&&codeOK())?'코드로 초대장 발급하기':USER?`포인트로 발급하기 · ${tp(d.tpl).p.toLocaleString('ko-KR')}P`:'로그인하고 발급하기'}
 $('codeOk').onclick=()=>{d.code=$('code').value.trim().toUpperCase();const c=findCode(d.code);if(c&&!c.used&&c.tpl!==d.tpl){d.tpl=c.tpl;d.color=tp(c.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='pixel';syncForm();return}codeUI()};
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('codeOk').click()}});
-F.forEach(k=>$(k).addEventListener('input',e=>{if(k==='date'&&!e.target.value)return;d[k]=e.target.value;upd()}));
+$('memOn').addEventListener('change',e=>{d.memOn=e.target.checked;$('memWrap').hidden=!d.memOn;upd()});$('memText').addEventListener('input',e=>{d.memText=e.target.value;upd()});
+$('showUnit').addEventListener('change',e=>{d.showUnit=e.target.checked;upd()});
+F.forEach(k=>$(k).addEventListener('input',e=>{if(k==='date'&&!e.target.value)return;d[k]=e.target.value;if(evOf(d)==='baby'&&(k==='birth'||k==='kind')){const bd=babyDates(d);if(bd){const t=d.kind==='백일'?bd.d100:bd.dol;d.date=ymd(t);$('date').value=d.date}babyNote()}upd()}));
 $('tpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;d.tpl=b.dataset.t;d.color=tp(d.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='pixel';syncForm()});
 $('colors').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){d.color=b.dataset.c;$('cc').value=d.color;upd()}});
 $('chars').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){d.char=b.dataset.ch;if(!d.cb)d.cb=CB0();renderCB();upd();if(d.char==='chibi'||d.char==='pixel')openCB()}});
@@ -1188,20 +1488,23 @@ function saveOrders(){if(SB)return;if(!store('inv-orders',orders)){store('inv-or
 const rid=()=>Array.from({length:8},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]).join('');
 let payFor=null;
 function finishIssue(id,code,price,data){orders.unshift({id,no:'ORD-'+id.toUpperCase(),code,owner:USER&&USER.email,created:ymd(new Date()),tpl:data.tpl,price,url:data.url,data});saveOrders();authUI();
- d=Object.assign(fresh(),{photos:[]});store('inv-draft',{});location.hash='my';toast('청첩장이 발급됐어요 🎉 링크를 공유해 보세요')}
-function issue(code){const id=rid(),url=BASE+'?i='+id;const c=findCode(code);if(c){c.used=id;store('inv-codes',codes)}finishIssue(id,code,0,JSON.parse(JSON.stringify({...d,code,gid:id,url})))}
-async function issueWithPoints(){const t=tp(d.tpl),price=t.p,id=rid(),url=BASE+'?i='+id;const data=JSON.parse(JSON.stringify({...d,gid:id,url}));
+ d=Object.assign(fresh(),{photos:[]});store('inv-draft',{});location.hash='my';toast('초대장이 발급됐어요 🎉 링크를 공유해 보세요')}
+async function packInv(o){const s=JSON.stringify(o);const cs=new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());let b='';for(let i=0;i<buf.length;i+=8192)b+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function unpackInv(t){t=t.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(t);const u=Uint8Array.from(bin,c=>c.charCodeAt(0));const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(ds).text())}
+async function pubLink(id,data){if(SB)return BASE+'?i='+id;try{const {photos,charImg,pfoc,url,code,...rest}=data;return BASE+'?i='+id+'#d='+await packInv(rest)}catch(e){return BASE+'?i='+id}}
+async function issue(code){const id=rid();const c=findCode(code);if(c){c.used=id;store('inv-codes',codes)}const data=JSON.parse(JSON.stringify({...d,code,gid:id}));data.url=await pubLink(id,data);finishIssue(id,code,0,data)}
+async function issueWithPoints(){const t=tp(d.tpl),price=t.p,id=rid();const data=JSON.parse(JSON.stringify({...d,gid:id}));data.url=await pubLink(id,data);
  if(SB){const {data:left,error}=await SB.rpc('issue_invitation',{p_id:id,p_data:data});if(error){toast(/NO_POINTS|EXPIRED/.test(error.message)?'포인트가 부족하거나 쿠폰 기간이 지났어요':'발급하지 못했어요: '+error.message);return}WALLET={...WALLET,points:left}}
- else{const us=load('inv-users',{});const u=us[USER.email];if(!u||effPts()<price){toast('포인트가 부족해요');return}u.points-=price;store('inv-users',us);addLedger(USER.email,-price,`청첩장 발급 · ${t.n}`);await refreshWallet()}
+ else{const us=load('inv-users',{});const u=us[USER.email];if(!u||effPts()<price){toast('포인트가 부족해요');return}u.points-=price;store('inv-users',us);addLedger(USER.email,-price,`초대장 발급 · ${t.n}`);await refreshWallet()}
  finishIssue(id,'POINT',price,data)}
 function openPoints(){const t=tp(d.tpl),pts=effPts(),ok=pts>=t.p;payFor={mode:'points'};$('payT').textContent=ok?'포인트로 발급하기':'포인트가 부족해요';
- $('payDl').innerHTML=`<dt>템플릿</dt><dd>${esc(t.n)}</dd><dt>청첩장</dt><dd>${esc(d.groom)} ♥ ${esc(d.bride)}</dd><dt>내 포인트</dt><dd>${pts.toLocaleString('ko-KR')}P</dd><dt class="tot">사용 포인트</dt><dd class="tot">${t.p.toLocaleString('ko-KR')}P</dd>`;
+ $('payDl').innerHTML=`<dt>템플릿</dt><dd>${esc(t.n)}</dd><dt>초대장</dt><dd>${esc(evTitle(d))}</dd><dt>내 포인트</dt><dd>${pts.toLocaleString('ko-KR')}P</dd><dt class="tot">사용 포인트</dt><dd class="tot">${t.p.toLocaleString('ko-KR')}P</dd>`;
  $('payNote').textContent=ok?`발급 후 남는 포인트: ${(pts-t.p).toLocaleString('ko-KR')}P${WALLET&&WALLET.exp?` · 쿠폰 유효기간 ${ymd(new Date(WALLET.exp))}까지`:''}`:'베타 기간이라 아직 결제는 없어요. 정식 오픈하면 결제로도 발급할 수 있어요.';
  $('payOk').style.display=ok?'':'none';$('payOk').textContent=`${t.p.toLocaleString('ko-KR')}P 쓰고 발급하기`;$('pay').classList.add('on');(ok?$('payOk'):$('payNo')).focus()}
-function openPay(tpl,mode){payFor={tpl,mode};const t=tp(tpl);$('payT').textContent='결제하기';$('payOk').style.display='';$('payOk').textContent='테스트 결제 완료';$('payNote').textContent='시제품이라 실제 결제는 일어나지 않아요.';$('payDl').innerHTML=`<dt>템플릿</dt><dd>${esc(t.n)}</dd><dt>받는 것</dt><dd>청첩장 코드 1개</dd><dt class="tot">결제 금액</dt><dd class="tot">${won(t.p)}</dd>`;$('pay').classList.add('on');$('payOk').focus()}
+function openPay(tpl,mode){payFor={tpl,mode};const t=tp(tpl);$('payT').textContent='결제하기';$('payOk').style.display='';$('payOk').textContent='테스트 결제 완료';$('payNote').textContent='시제품이라 실제 결제는 일어나지 않아요.';$('payDl').innerHTML=`<dt>템플릿</dt><dd>${esc(t.n)}</dd><dt>받는 것</dt><dd>초대장 코드 1개</dd><dt class="tot">결제 금액</dt><dd class="tot">${won(t.p)}</dd>`;$('pay').classList.add('on');$('payOk').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(b)openPay(b.dataset.buy,'shop')});
 $('f').addEventListener('submit',e=>{e.preventDefault();
- if(editing){const o=orders.find(x=>x.id===editing);if(o){o.data=JSON.parse(JSON.stringify({...d,gid:o.id,url:o.url}));saveOrders();if(SB)SB.from('invitations').update({data:o.data}).eq('id',o.id).then(({error})=>toast(error?'저장하지 못했어요':'수정 내용이 저장됐어요'));else toast('수정 내용이 저장됐어요')}editing=null;d=Object.assign(fresh(),{photos:[]});location.hash='my';return}
+ if(editing){const o=orders.find(x=>x.id===editing);if(o){o.data=JSON.parse(JSON.stringify({...d,gid:o.id,url:o.url}));saveOrders();if(SB)SB.from('invitations').update({data:o.data}).eq('id',o.id).then(({error})=>toast(error?'저장하지 못했어요':'수정 내용이 저장됐어요'));else{const oo=o;pubLink(oo.id,oo.data).then(u=>{oo.url=u;oo.data.url=u;saveOrders();if(location.hash==='#my')renderMine()});toast('수정 내용이 저장됐어요')}}editing=null;d=Object.assign(fresh(),{photos:[]});location.hash='my';return}
  needLogin(async()=>{if(!SB&&codeOK()){issue(d.code);return}await refreshWallet();openPoints()})});
 $('payNo').onclick=()=>$('pay').classList.remove('on');
 $('payOk').onclick=async()=>{if(!payFor)return;const pf=payFor;payFor=null;$('pay').classList.remove('on');
@@ -1210,18 +1513,18 @@ $('payOk').onclick=async()=>{if(!payFor)return;const pf=payFor;payFor=null;$('pa
 $('cmCopy').onclick=e=>cp($('cmCode').textContent,e.target);$('cmNo').onclick=()=>$('codeM').classList.remove('on');
 $('cmGo').onclick=()=>{const c=findCode($('cmCode').textContent);$('codeM').classList.remove('on');if(!c)return;if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}d.tpl=c.tpl;d.color=tp(c.tpl).c;if(d.tpl==='character'&&d.char==='none')d.char='pixel';d.code=c.code;if(location.hash==='#editor')syncForm();else location.hash='editor'};
 
-/* ---------- 내 청첩장 ---------- */
-function renderMine(){if(!USER){$('mine').innerHTML='<div class="empty"><p style="font-size:17px;font-weight:600">로그인하면 여기서 청첩장을 만들고 관리할 수 있어요</p><p class="note">신규 가입하면 5,000P 쿠폰으로 청첩장 1개를 무료로 만들 수 있어요 🎁</p><button class="btnp" type="button" id="myLogin">로그인 / 가입하기</button></div>';$('myLogin').onclick=()=>openAuth('join');return}
+/* ---------- 내 초대장 ---------- */
+function renderMine(){if(!USER){$('mine').innerHTML='<div class="empty"><p style="font-size:17px;font-weight:600">로그인하면 여기서 초대장을 만들고 관리할 수 있어요</p><p class="note">신규 가입하면 5,000P 쿠폰으로 초대장 1개를 무료로 만들 수 있어요 🎁</p><button class="btnp" type="button" id="myLogin">로그인 / 가입하기</button></div>';$('myLogin').onclick=()=>openAuth('join');return}
  const pts=effPts();const wl=`<div class="wallet"><div><span>내 포인트 · <a href="#mypage" style="color:inherit">내역 보기</a></span><br><b>${pts.toLocaleString('ko-KR')}P</b></div><span>${WALLET&&WALLET.exp?(pts>0?`가입 쿠폰 · ${ymd(new Date(WALLET.exp))}까지 사용 가능`:'쿠폰 기간이 지났거나 모두 사용했어요'):''}</span></div>`;
- const newBtn=`<button type="button" class="newinv" id="newInv"><span>＋</span><b>새 청첩장 만들기</b><small>템플릿을 고르고 이름·일정·사진만 넣으면 돼요</small></button>`;const mineList=SB?orders:orders.filter(o=>!o.owner||o.owner===USER.email);const _o=orders;orders=mineList;renderMine2(wl+newBtn);orders=_o;const nb=$('newInv');if(nb)nb.onclick=()=>{if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}location.hash='editor'}}
+ const newBtn=`<button type="button" class="newinv" id="newInv"><span>＋</span><b>새 초대장 만들기</b><small>결혼식 · 돌잔치 · 잔치 · 모임 · 부고</small></button>`;const mineList=SB?orders:orders.filter(o=>!o.owner||o.owner===USER.email);const _o=orders;orders=mineList;renderMine2(wl+newBtn);orders=_o;const nb=$('newInv');if(nb)nb.onclick=()=>{if(editing){editing=null;d=Object.assign(fresh(),{photos:[]})}location.hash='editor'}}
 function renderMine2(wl){const un=codes.filter(c=>!c.used);let uh=un.length?`<div class="panel" style="margin-bottom:20px"><h2>아직 안 쓴 코드</h2><table class="stack"><thead><tr><th>코드</th><th>템플릿</th><th></th></tr></thead><tbody>${un.map(c=>`<tr><td class="mono">${esc(c.code)}</td><td>${esc(tp(c.tpl).n)}</td><td><button class="btns" data-usecode="${esc(c.code)}">이 코드로 만들기</button></td></tr>`).join('')}</tbody></table></div>`:'';
- if(SB)uh='';uh=wl+uh;if(!orders.length){$('mine').innerHTML=uh+'<div class="empty"><p>아직 발급된 청첩장이 없어요.</p><p class="note">위의 [새 청첩장 만들기]로 시작해 보세요 💌</p></div>';return}
+ if(SB)uh='';uh=wl+uh;if(!orders.length){$('mine').innerHTML=uh+'<div class="empty"><p>아직 발급된 초대장이 없어요.</p><p class="note">위의 [새 초대장 만들기]로 시작해 보세요 💌</p></div>';return}
  $('mine').innerHTML=uh+`<div class="mine">${orders.map(o=>{const x=o.data,p=parts(x);return`<article class="oc"><div class="mini"><div>${inv(x,true)}</div></div>
- <div><h3>${esc(x.groom)} ♥ ${esc(x.bride)}</h3><p>${p.y}.${pad(p.m)}.${pad(p.dd)} ${p.wd} · <b>${dday(p.dt)}</b></p><p class="note">${esc(tp(o.tpl).n)} · ${o.code?esc(o.code):esc(o.no)}</p><p class="url">${esc(o.url)}</p></div>
+ <div><h3>${esc(evTitle(x))} <span class="evtag">${esc(EVN(evOf(x)))}</span></h3><p>${p.y}.${pad(p.m)}.${pad(p.dd)} ${p.wd} · <b>${dday(p.dt)}</b></p><p class="note">${esc(tp(o.tpl).n)} · ${o.code?esc(o.code):esc(o.no)}</p><p class="url">${esc(String(o.url||"").split("#")[0])}</p></div>
  <div class="qrb" data-qr="${esc(o.url)}"></div>
- <div class="acts"><button class="btns" data-act="copy" data-id="${o.id}">링크 복사</button><button class="btns" data-act="view" data-id="${o.id}">청첩장 보기</button><button class="btns" data-act="rsvp" data-id="${o.id}">참석 ${load('inv-rsvp-'+(o.data.gid||o.id),[]).filter(r=>r.att==='참석').reduce((a,r)=>a+r.cnt,0)}명</button><button class="btns" data-act="gb" data-id="${o.id}">방명록 ${load('inv-gb-'+(o.data.gid||o.id),[]).length}개</button><button class="btns" data-act="edit" data-id="${o.id}">수정하기</button><button class="btns" data-act="del" data-id="${o.id}">삭제</button></div></article>`}).join('')}</div>
- <p class="note">${SB?'링크를 열면 하객은 청첩장만 보게 돼요.':'베타 모드라 이 기기에서만 링크가 열려요. 서버(Supabase)를 연결하면 어디서나 열려요.'}</p>`;
- document.querySelectorAll('[data-qr]').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr,width:100,height:100,colorDark:'#1d1520',colorLight:'#ffffff'})}catch(err){el.textContent='QR 오류'}})}
+ <div class="acts"><button class="btns" data-act="copy" data-id="${o.id}">링크 복사</button><button class="btns" data-act="view" data-id="${o.id}">초대장 보기</button><button class="btns" data-act="rsvp" data-id="${o.id}">참석 ${load('inv-rsvp-'+(o.data.gid||o.id),[]).filter(r=>r.att==='참석').reduce((a,r)=>a+r.cnt,0)}명</button><button class="btns" data-act="gb" data-id="${o.id}">방명록 ${load('inv-gb-'+(o.data.gid||o.id),[]).length}개</button><button class="btns" data-act="edit" data-id="${o.id}">수정하기</button><button class="btns" data-act="del" data-id="${o.id}">삭제</button></div></article>`}).join('')}</div>
+ <p class="note">${SB?'링크를 열면 받는 분은 초대장만 보게 돼요.':'베타 모드라 이 기기에서만 링크가 열려요. 서버(Supabase)를 연결하면 어디서나 열려요.'}</p>`;
+ document.querySelectorAll('[data-qr]').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr,width:100,height:100,colorDark:'#1d1520',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L})}catch(err){el.textContent='QR 오류'}})}
 let delArm=null;
 $('mine').addEventListener('click',e=>{const u=e.target.closest('[data-usecode]');if(u){$('cmCode').textContent=u.dataset.usecode;$('cmGo').click();return}const b=e.target.closest('[data-act]');if(!b)return;const o=orders.find(x=>x.id===b.dataset.id);if(!o)return;
  if(b.dataset.act==='copy')cp(o.url,b);
@@ -1234,7 +1537,7 @@ let gbCur=null,gbArm=-1;
 async function rsvpOpen(id){let L=load('inv-rsvp-'+id,[]);if(SB){const {data}=await SB.from('rsvp').select('*').eq('inv_id',id).order('created_at',{ascending:false});L=(data||[]).map(r=>({side:r.side,att:r.attend,n:r.name,cnt:r.cnt,meal:r.meal,t:String(r.created_at).slice(0,10)}))}const sum=s=>L.filter(r=>r.att==='참석'&&(!s||r.side===s)).reduce((a,r)=>a+r.cnt,0);$('gbT').textContent='참석 의사';
  $('gbBody').innerHTML=L.length?`<p class="note">참석 ${sum()}명 (신랑측 ${sum('신랑측')} · 신부측 ${sum('신부측')}) · 불참 ${L.filter(r=>r.att==='불참').length}건 · 식사 예정 ${L.filter(r=>r.att==='참석'&&r.meal==='식사 예정').reduce((a,r)=>a+r.cnt,0)}명</p>${L.map(r=>`<div class="row2"><div><p><b>${esc(r.n)}</b> <small>${esc(r.side)} · ${esc(r.t)}</small></p><p>${esc(r.att)} · ${r.cnt}명 · ${esc(r.meal)}</p></div></div>`).join('')}`:'<p class="note">아직 전달된 참석 의사가 없어요.</p>';$('gbM').classList.add('on');$('gbClose').focus()}
 function gbOpen(id){gbCur=id;gbArm=-1;gbDraw();$('gbM').classList.add('on');$('gbClose').focus()}
-let GBL=[];async function gbDraw(){let L=load('inv-gb-'+gbCur,[]);if(SB){const {data}=await SB.rpc('get_guestbook',{p_id:gbCur});L=(data||[]).map(r=>({id:r.id,n:r.name,m:r.message,t:String(r.created_at).slice(0,10)}))}GBL=L;$('gbBody').innerHTML=L.length?`<p class="note">하객 ${L.length}명이 축하 메시지를 남겼어요. 지운 메시지는 되돌릴 수 없어요.</p>${L.map((g,i)=>`<div class="row2"><div><p><b>${esc(g.n)}</b> <small>${esc(g.t)}</small></p><p>${esc(g.m)}</p></div><button class="btns" data-gdel="${i}" type="button">${gbArm===i?'한 번 더 누르면 삭제':'삭제'}</button></div>`).join('')}`:'<p class="note">아직 남겨진 메시지가 없어요. 청첩장 링크를 공유하면 하객들이 여기에 축하를 남겨요.</p>'}
+let GBL=[];async function gbDraw(){let L=load('inv-gb-'+gbCur,[]);if(SB){const {data}=await SB.rpc('get_guestbook',{p_id:gbCur});L=(data||[]).map(r=>({id:r.id,n:r.name,m:r.message,t:String(r.created_at).slice(0,10)}))}GBL=L;$('gbBody').innerHTML=L.length?`<p class="note">하객 ${L.length}명이 축하 메시지를 남겼어요. 지운 메시지는 되돌릴 수 없어요.</p>${L.map((g,i)=>`<div class="row2"><div><p><b>${esc(g.n)}</b> <small>${esc(g.t)}</small></p><p>${esc(g.m)}</p></div><button class="btns" data-gdel="${i}" type="button">${gbArm===i?'한 번 더 누르면 삭제':'삭제'}</button></div>`).join('')}`:'<p class="note">아직 남겨진 메시지가 없어요. 초대장 링크를 공유하면 받은 분들이 여기에 메시지를 남겨요.</p>'}
 $('gbBody').addEventListener('click',async e=>{const b=e.target.closest('[data-gdel]');if(!b)return;const i=+b.dataset.gdel;if(gbArm!==i){gbArm=i;gbDraw();return}if(SB&&GBL[i]&&GBL[i].id){await SB.from('guestbook').delete().eq('id',GBL[i].id)}else{const L=load('inv-gb-'+gbCur,[]);L.splice(i,1);store('inv-gb-'+gbCur,L)}gbArm=-1;gbDraw()});
 $('gbClose').onclick=()=>{$('gbM').classList.remove('on');renderMine()};
 $('vx').onclick=()=>{$('viewer').classList.remove('on');if(location.hash==='#my')renderMine()};
@@ -1271,65 +1574,6 @@ function go(st,i){const sl=st.querySelectorAll('.sl'),bars=st.querySelectorAll('
  sl.forEach((e,k)=>e.classList.toggle('on',k===i));bars.forEach((b,k)=>{b.className=k<i?'done':'';if(k===i){void b.offsetWidth;b.className='run'}})}
 /* 오프닝은 한 장: 자동 넘김 없음 */
 
-/* ---------- 발표 ---------- */
-const MAR=[['2022',19.2],['2023',19.4],['2024',22.2],['2025',24.0]];
-const SRC='<p class="note">출처: 국가데이터처 「2025년 혼인·이혼 통계」(2026.3.19 발표)</p>';
-const SL=[
-{t:'표지',c:'blush',h:()=>`<div class="cols2"><div style="display:grid;gap:14px"><p class="k">모바일 청첩장 셀프 제작 서비스</p><h2 style="font-size:clamp(40px,6vw,72px)">모청이</h2><p style="font:700 clamp(18px,2vw,24px) 'Gowun Batang',serif">모든 청첩장을 이곳에서 해결하세요</p><p class="sub"><b style="color:#c23d62">모</b>바일로 간편하게 · <b style="color:#c23d62">청</b>첩장을 예쁘게 · <b style="color:#c23d62">이</b>제 3분이면 끝</p><p class="sub" style="font-size:15px">발표 · 이슬</p></div><div class="dph">${inv({...demo('scrap')})}</div></div>`,
- n:'안녕하세요, 모바일 청첩장 셀프 제작 서비스 ‘모청이’를 소개할 이슬입니다. 모청이는 ‘모바일로 간편하게, 청첩장을 예쁘게, 이제 3분이면 끝’이라는 뜻을 담고 있습니다. 화면 오른쪽은 모청이로 만든 청첩장 예시입니다.',
- e:'<h3>예상 질문</h3><p><b>Q. 오른쪽 화면은 이미지인가요?</b><br>A. 서비스에서 만든 청첩장을 그대로 띄운 화면이라 실제와 똑같이 움직입니다.</p>'},
-{t:'문제',c:'mint',h:()=>`<p class="k">문제</p><h2>청첩장 하나 만드는데 왜 이렇게 번거로울까?</h2><div class="grid3"><div class="bx"><b>맞춤 제작은 기다려야 해요</b><span>주문서 쓰고 사진 보내고 며칠 대기, 수정도 횟수 제한</span></div><div class="bx"><b>링크가 사라져요</b><span>예식 후 3개월 정도 지나면 청첩장이 내려가는 곳이 많아요</span></div><div class="bx"><b>셀프 템플릿은 다 비슷해요</b><span>PPT 템플릿처럼 색만 바꾼 느낌, 움직임도 없어요</span></div></div><p class="sub">→ 예비부부는 <b>빠르고, 예쁘고, 내가 직접 고칠 수 있는</b> 청첩장을 원해요.</p>`,
- n:'먼저 예비부부가 겪는 불편함입니다. 맞춤 제작은 주문 후 며칠을 기다려야 하고 수정 횟수도 정해져 있습니다. 예식이 끝나면 링크가 사라지는 경우가 많고, 직접 만드는 템플릿은 서로 비슷해 보입니다. 예비부부는 빠르고, 예쁘고, 직접 고칠 수 있는 청첩장을 원합니다.',
- e:'<h3>근거</h3><p>크몽 모바일 청첩장 상품들을 보면 작업 기간(예: 3일), 수정 횟수 제한(2~5회), 링크 유지 기간(예: 예식 후 3개월)이 상품 설명에 적혀 있어요.</p><h3>예상 질문</h3><p><b>Q. 직접 겪은 문제인가요?</b><br>A. 주변 예비부부와 맞춤 제작 판매 페이지를 보면서 공통으로 나온 불편을 정리했어요. (본인 경험이 있으면 여기에 한 줄 추가)</p>'},
-{t:'시장',c:'blush',h:()=>{const mx=24;return`<p class="k">시장</p><h2>결혼은 다시 늘고 있어요</h2><div class="cols2"><div><p class="big">24만 쌍</p><p>2025년 혼인 건수 <b>240,326건</b><br>전년보다 <b>8.1% 증가</b>, 3년 연속 증가 · 7년 만에 최다</p></div><div class="mk">${MAR.map(([y,v])=>`<div><b>${v}만</b><i style="height:${v/mx*80}%"></i><span>${y}</span></div>`).join('')}</div></div>${SRC}`},
- n:'시장은 다시 커지고 있습니다. 2025년 혼인 건수는 약 24만 건으로 전년보다 8.1% 늘었고, 3년 연속 증가했습니다. 결혼하는 모든 커플이 청첩장을 만들기 때문에, 매년 24만 쌍이 잠재 고객입니다.',
- e:'<h3>근거</h3><p>국가데이터처 「2025년 혼인·이혼 통계」(2026.3.19): 혼인 24만 326건, 전년 대비 8.1%(1만 8천 건) 증가. 2022년 19만 2천 건이 역대 최저, 2023년 19만 4천 건으로 반등 후 3년 연속 증가.</p><p>그래프의 2024년 값(22.2만)은 2025년 24.0만에서 증가분 1.8만을 뺀 값이에요.</p><h3>예상 질문</h3><p><b>Q. 앞으로도 계속 늘까요?</b><br>A. 에코붐 세대가 30대 초반에 들어선 영향이 크다는 분석이 있어요. 단, 계속 늘지는 장담할 수 없어서 보수적으로 잡았어요.</p>'},
-{t:'해결',c:'lav',h:()=>`<p class="k">해결</p><h2>가입하고, 고르고, 바로 발급</h2><div class="stp">${[["🙋","회원가입","5,000P 쿠폰 지급"],["🎨","템플릿 고르기","14가지 디자인"],["✍️","정보 입력","이름·일정·사진"],["🎫","포인트로 발급","버튼 한 번"],["🔗","링크·QR 공유","카톡·문자로 전송"]].map(([ic,a,b],i)=>`<div><i>${ic}</i><em>${i+1}</em><b>${a}</b><span>${b}</span></div>`).join("")}</div><div class="grid3"><div class="bx"><b>3분 완성</b><span>이름·일정·사진·컬러·캐릭터만 바꾸면 끝</span></div><div class="bx"><b>언제든 직접 수정</b><span>발급 후에도 같은 링크에 바로 반영</span></div><div class="bx"><b>하객 소통까지</b><span>방명록 · 참석 의사 · 축의금 계좌</span></div></div>`,
- n:'모청이의 해결 방법은 간단합니다. 회원가입 후 템플릿을 고르고, 이름·일정·사진만 바꾸면 바로 링크와 QR이 발급됩니다. 기다릴 필요 없이 3분이면 끝나고, 발급 후에도 언제든 직접 수정할 수 있습니다.',
- e:'<h3>예상 질문</h3><p><b>Q. 지금은 왜 결제가 없나요?</b><br>A. 베타 기간이라 가입 쿠폰(5,000P)으로 무료 체험을 제공하고 있습니다. 사업자 등록 후 결제를 연결할 예정입니다.</p>'},
-{t:'제품 데모',c:'blush',h:()=>`<p class="k">제품</p><h2>한 페이지에 담긴 모바일 청첩장</h2><div class="cols2"><div class="dph">${inv({...demo('empress')})}</div><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>표지 + 배경음악</b><span>템플릿마다 다른 표지 연출과 오리지널 BGM</span></div><div class="bx"><b>달력 · 카운트다운 · 지도</b><span>실시간 카운트다운, 지도와 길찾기·교통 안내</span></div><div class="bx"><b>갤러리 · 방명록 · 참석</b><span>템플릿별 사진 배치, 방명록, 참석 의사 전달</span></div></div></div>`,
- n:'모청이 청첩장은 일반 모바일 청첩장처럼 한 페이지로 구성됩니다. 링크를 열면 템플릿에 맞는 표지와 배경음악이 나오고, 아래로 내리면 인사말, 갤러리, 예식 일시와 카운트다운, 지도와 교통 안내, 축의금 계좌, 방명록, 참석 의사 전달까지 차례로 이어집니다. 하객이 필요한 정보를 한 번에 확인할 수 있습니다.',
- e:'<h3>예상 질문</h3><p><b>Q. 부모님 세대도 쓰기 쉬운가요?</b><br>A. 계좌는 버튼 하나로 복사되고, QR을 종이 청첩장에 인쇄하면 카메라로 바로 열려요.</p>'},
-{t:'템플릿 14종',c:'cream',h:()=>`<p class="k">템플릿</p><h2>PPT처럼 비슷하지 않게, 14가지 세계관</h2><div class="tg">${TPL.map(t=>`<span><div>${inv(demo(t.id),true)}</div><small>${esc(t.n)}</small></span>`).join('')}</div><p class="sub">👰 신랑·신부 캐릭터는 머리·옷·넥타이·꽃까지 직접 꾸며요. 웨딩 사진을 넣으면 그 자리에 사진이 들어가요 · 참고 이미지 한 장으로 새 템플릿도 만들 수 있어요</p>`,
- n:'템플릿은 현재 14종입니다. 봄·여름·가을·겨울 계절 템플릿부터 Y2K, 미니홈피, 한옥 혼례까지 분위기가 모두 다르고, 글꼴과 배경음악, 사진 배치도 템플릿마다 다르게 설계했습니다. 참고 이미지만 있으면 AI로 새 템플릿을 빠르게 추가할 수 있어, 계절이나 유행에 맞춰 템플릿을 계속 늘려갈 수 있습니다. 사진이 없어도 신랑·신부 캐릭터의 머리, 옷, 넥타이, 꽃까지 직접 꾸밀 수 있고, 웨딩 사진을 넣으면 그 자리가 사진으로 바뀝니다.',
- e:'<h3>예상 질문</h3><p><b>Q. 다른 작품 디자인을 베끼는 건 아닌가요?</b><br>A. 웹툰 캐릭터·브랜드 로고는 쓰지 않고 분위기만 참고해서 새로 그렸어요. 판매할 거라 저작권을 지켰습니다.</p>'},
-{t:'차별점',c:'blush',h:()=>`<p class="k">경쟁 비교</p><h2>빠르고, 저렴하고, 움직여요</h2><div class="scroll"><table><thead><tr><th></th><th>맞춤 제작 (크몽 등)</th><th>모청이</th></tr></thead><tbody>
-<tr><td>가격</td><td>약 1만~10만 원</td><td class="me">5,000원</td></tr><tr><td>제작 시간</td><td>주문 후 며칠</td><td class="me">3분, 바로 발급</td></tr>
-<tr><td>수정</td><td>2~5회 제한</td><td class="me">무제한, 직접 수정</td></tr><tr><td>표지 연출 · BGM</td><td>비싼 옵션에만</td><td class="me">전 템플릿 기본</td></tr>
-<tr><td>제작 방식</td><td>1:1 주문 제작</td><td class="me">셀프 제작 · 즉시 발급</td></tr></tbody></table></div>`,
- n:'기존 맞춤 제작 서비스와 비교해 보겠습니다. 모청이는 가장 저렴한 맞춤 제작 상품의 절반 수준인 5천 원이고, 주문 후 기다릴 필요 없이 바로 발급됩니다. 수정은 횟수 제한 없이 직접 할 수 있고, 다른 곳에서는 추가 비용이 드는 표지 연출과 배경음악이 모든 템플릿에 기본으로 들어갑니다.',
- e:'<h3>근거</h3><p>크몽 모바일 청첩장 상품 예시: 기본형 10,000원(사진·문구 교체), 프리미엄 99,000원(오프닝 애니메이션 포함, 작업 3일, 수정 3회). 다른 상품은 수정 5회, 링크 예식 후 3개월 유지 등.</p><h3>예상 질문</h3><p><b>Q. 바른손·보자기카드 같은 큰 회사와는요?</b><br>A. 큰 회사는 종이 청첩장과 묶어 팔아요. 모청이는 모바일만, 감성 템플릿과 움직임으로 20~30대를 공략해요. (발표 전 실제 가격을 한 번 더 확인해 두기)</p>'},
-{t:'비즈니스 모델',c:'peach',h:()=>`<p class="k">수익 구조</p><h2>청첩장 1건 = 5,000원</h2><div class="cols2"><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>베타: 가입 쿠폰</b><span>신규 가입 5,000P (30일) → 첫 청첩장 무료</span></div><div class="bx"><b>정식 오픈: 결제</b><span>사업자 등록 후 토스페이먼츠 연결</span></div></div><div class="grid3" style="grid-template-columns:1fr"><div class="bx"><b>추가 수익 (계획)</b><span>AI 사진 캐릭터 변환 · 프리미엄 템플릿 · 부모님용 청첩장 · 링크 기간 연장 · 종이 청첩장 QR 인쇄</span></div><div class="bx"><b>운영 비용</b><span>Supabase·Render 무료 요금제로 시작</span></div></div></div>`,
- n:'수익 구조입니다. 청첩장 1건당 5천 원을 받습니다. 현재는 베타 기간으로, 신규 가입자에게 5천 포인트 쿠폰을 드려 첫 청첩장을 무료로 체험하게 하고 있습니다. 정식 오픈 후에는 결제를 연결하고, 사진을 웨딩 캐릭터로 바꿔 주는 AI 변환, 프리미엄 템플릿, 부모님용 청첩장 같은 유료 옵션으로 매출을 늘릴 계획입니다.',
- e:'<h3>예상 질문</h3><p><b>Q. 운영비는 얼마나 드나요?</b><br>A. Supabase·Vercel 무료 요금제로 시작할 수 있어요. 도메인 비용과 카드 결제 수수료(결제대행사 계약 조건에 따라 다름) 정도가 고정으로 나가요.</p><p><b>Q. 5천 원이면 너무 싸지 않나요?</b><br>A. 첫 고객을 모으려고 진입 가격을 낮췄어요. 프리미엄 템플릿과 추가 상품으로 객단가를 올릴 계획이에요.</p>'},
-{t:'AI 자동화',c:'dark',h:()=>`<p class="k">AI 자동화 시스템</p><h2>사람 손 없이 돌아가는 구조</h2><div class="flow" style="color:#2b1a22"><span>회원가입</span>→<span>쿠폰 자동 지급</span>→<span>고객이 직접 편집</span>→<span>포인트 차감·발급</span>→<span>링크·QR 자동 생성</span></div><div class="grid3"><div class="bx"><b>AI 인사말</b><span>두 사람 이야기를 넣으면 맞춤 인사말 작성 (Claude API)</span></div><div class="bx"><b>AI 템플릿 제작</b><span>레퍼런스 이미지로 새 템플릿을 빠르게 디자인</span></div><div class="bx"><b>운영 대시보드</b><span>매출 · 회원 · 로그인 기록 · 템플릿 관리</span></div></div>`,
- n:'모청이는 AI 자동화를 기반으로 운영됩니다. 가입, 포인트 지급, 발급, 링크와 QR 생성까지 사람이 개입하지 않아도 자동으로 처리됩니다. 또한 템플릿 디자인과 사이트 개발 자체를 AI와 함께 진행해, 혼자서도 빠르게 기능을 추가하고 수정할 수 있습니다.',
- e:'<h3>지금 된 것 / 앞으로 할 것</h3><p>된 것: 템플릿 14종, 편집기, 회원가입·포인트, 링크·QR, 방명록·참석, 관리자 대시보드</p><p>할 것: 서버(Supabase)·배포(Render), 결제, 카카오 공유, AI 인사말</p><h3>예상 질문</h3><p><b>Q. 개발을 직접 했나요?</b><br>A. AI 코딩 도구로 기획·디자인·코드를 같이 만들었어요. 그래서 혼자서도 빠르게 고치고 늘릴 수 있어요.</p>'},
-{t:'수익 시뮬레이션',c:'blush',h:()=>`<p class="k">수익 시뮬레이션</p><h2>24만 쌍 중 몇 %가 쓰면?</h2><div class="sim"><label style="color:#7a4a5c">시장 점유율 <b id="simP" style="color:#c23d62">1.0%</b><input type="range" id="simR" min="1" max="50" value="10" aria-label="점유율 (0.1% 단위)"></label><div class="out" id="simO"></div></div><p class="note">가정: 연 혼인 240,326건 × 점유율 × 5,000원. 카드 수수료·세금 빼기 전 금액이에요.</p>`,
- n:'예상 매출입니다. 연간 24만 쌍 중 1%만 이용해도 약 2,400건, 매출 1,200만 원입니다. 첫해 목표는 보수적으로 0.5%, 약 1,200건으로 잡았습니다.',
- e:'<h3>계산 방법</h3><p>240,326건(2025 혼인 건수) × 점유율 × 5,000원. 모든 커플이 모바일 청첩장을 쓴다고 가정했어요.</p><h3>예상 질문</h3><p><b>Q. 1%가 현실적인가요?</b><br>A. 그래서 첫해 목표는 0.5%로 낮췄어요. 인스타·스레드 마케팅과 웨딩 커뮤니티 후기로 키울 계획이에요.</p>'},
-{t:'로드맵',c:'sky',h:()=>`<p class="k">로드맵</p><h2>베타에서 정식 서비스로</h2><div class="road"><div class="now"><b>1단계 · 완료</b><span>템플릿 14종, 회원가입·포인트, 방명록·참석, 관리자 대시보드</span></div><div><b>2단계 · 1개월</b><span>Supabase·Render 배포, 베타 테스터 모집</span></div><div><b>3단계 · 2개월</b><span>사업자 등록, 결제·카카오 공유 연결</span></div><div><b>4단계 · 3개월~</b><span>정식 오픈, 부모님용 청첩장, 템플릿 확장</span></div></div>`,
- n:'앞으로의 계획입니다. 현재 템플릿 14종과 회원가입·포인트 기능을 갖춘 베타 버전을 완성했습니다. 다음 달 서버와 배포를 마치고 베타 테스터를 모집하며, 사업자 등록 후 결제와 카카오 공유를 연결해 정식 오픈하겠습니다.',
- e:'<h3>예상 질문</h3><p><b>Q. 가장 큰 위험은요?</b><br>A. 계좌번호 같은 개인정보를 다루는 거예요. 암호화해서 저장하고 예식 후 일정 기간이 지나면 자동 삭제할 계획이에요.</p>'},
-{t:'사용 안내',c:'dark',h:()=>`<div class="cols2"><div style="display:grid;gap:14px"><p class="k">지금 바로 사용해 보세요</p><h2 style="font-size:clamp(34px,5vw,60px)">모든 청첩장을<br>이곳에서, 모청이</h2><p class="sub">가입하면 5,000P 쿠폰으로 첫 청첩장이 무료예요</p><div><a class="btnp" href="#shop">무료로 만들어 보기</a></div></div><div class="dph">${inv({...demo('party')})}</div></div>`,
- n:'모청이는 지금 베타 서비스로 누구나 사용할 수 있습니다. 회원가입만 하면 5천 포인트 쿠폰으로 첫 청첩장을 무료로 만들 수 있습니다. 직접 사용해 보시고 불편한 점이나 원하는 기능을 알려주시면 서비스에 바로 반영하겠습니다. 이상으로 모청이 소개를 마치겠습니다. 감사합니다.',
- e:'<h3>시연 순서</h3><p>회원가입(5,000P 지급) → 템플릿 선택 → 이름·사진 입력 → 포인트로 발급 → 내 청첩장에서 링크·QR 확인 → 하객 화면에서 BGM·방명록 보여주기</p>'}];
-const fmtN=t=>esc(t).split(/(?<=[.?!])\s+/).map(x=>`<span class="sn">${x.replace(/(\d[\d,.]*\s?(?:만|천|%|건|원|쌍|종|P|포인트|분|일)[^\s,.]*)/g,'<b>$1</b>')}</span>`).join('');
-let di=0,dtab='toc';
-function renderDeck(){const S=SL[di];const KN=['첫','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];$('stage').innerHTML=`<div class="sd ${S.c||''}">${S.h()}</div><span class="chap">${pad(di+1)} / ${pad(SL.length)} · ${esc(S.t)}</span>`;$('dNum').textContent=`${pad(di+1)} / ${pad(SL.length)}`;
- $('dPrev').disabled=di===0;$('dNext').textContent=di===SL.length-1?'처음으로':'다음 →';
- document.querySelectorAll('[data-dt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dt===dtab));
- $('dPanel').innerHTML=dtab==='all'?`<p class="note">처음부터 끝까지 이어서 읽는 발표문이에요. [복사]해서 문서로 옮길 수 있어요.</p><button class="btns" type="button" id="cpAll">전체 복사</button><div class="allscript">${SL.map((x,i)=>`<section><h3><span>${pad(i+1)}</span>${esc(x.t)}</h3><p class="script">${fmtN(x.n)}</p></section>`).join('')}</div>`:dtab==='toc'?`<ol>${SL.map((x,i)=>`<li><a href="#pitch" data-go="${i}" class="${i===di?'cur':''}">${esc(x.t)}</a></li>`).join('')}</ol>`:dtab==='note'?`<h3>🎤 ${pad(di+1)}. ${esc(S.t)}</h3><p class="script">${fmtN(S.n)}</p>`:S.e;
- if($('simR'))sim();const ca=$('cpAll');if(ca)ca.onclick=e=>cp(SL.map((x,i)=>`${i+1}. ${x.t}\n${x.n}`).join('\n\n'),e.target)}
-function sim(){const v=+$('simR').value/10,n=Math.round(240326*v/100);$('simP').textContent=v.toFixed(1)+'%';
- $('simO').innerHTML=[['연간 판매',n.toLocaleString('ko-KR')+'건'],['연 매출',(n*5000/10000).toLocaleString('ko-KR')+'만 원'],['월평균',Math.round(n/12).toLocaleString('ko-KR')+'건']].map(([a,b])=>`<div class="bx"><span>${a}</span><b style="font-size:clamp(22px,2.6vw,32px)">${b}</b></div>`).join('')}
-$('stage').addEventListener('click',e=>{if(e.target.closest('a,button,input,label,table,.dph,.tg'))return;$('dNext').click()});
-$('stage').addEventListener('input',e=>{if(e.target.id==='simR')sim()});
-$('dPrev').onclick=()=>{if(di>0){di--;renderDeck()}};$('dNext').onclick=()=>{di=(di+1)%SL.length;renderDeck()};
-document.querySelector('.dtabs').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b){dtab=b.dataset.dt;renderDeck()}});
-$('dPanel').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();di=+a.dataset.go;renderDeck()}});
-document.addEventListener('keydown',e=>{if(!$('v-pitch').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'){$('dNext').click()}if(e.key==='ArrowLeft'){$('dPrev').click()}});
-$('dFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('deck').requestFullscreen()}catch(err){$('dFull').textContent='전체 화면이 막혀 있어요'}};
 /* ---------- 청첩장 기능: 갤러리 · 카운트다운 · 참석 · 공유 ---------- */
 let galUrls=[];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-galall]');if(!b)return;const inv0=b.closest('.inv');const id=inv0.querySelector('.gbf')?.dataset.gid;
@@ -1350,9 +1594,10 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('.rsvpf');
  const L=load(f.dataset.rk,[]);L.unshift({side:f.side.value,att:f.att.value,n,cnt:Math.max(1,+f.cnt.value||1),meal:f.meal.value,t:ymd(new Date())});store(f.dataset.rk,L);
  const dt=f.closest('details');f.reset();dt.querySelector('summary').textContent='전달됐어요, 감사합니다 ♥';dt.open=false});
 document.addEventListener('click',async e=>{const s0=e.target.closest('[data-share]'),c0=e.target.closest('[data-copylink]');if(!s0&&!c0)return;const u=(s0||c0).dataset.share||(s0||c0).dataset.copylink||location.href;
- if(s0&&navigator.share){try{await navigator.share({title:'모바일 청첩장',url:u});return}catch(err){}}cp(u,s0||c0)});
+ if(s0&&navigator.share){try{await navigator.share({title:'온데이 초대장',url:u});return}catch(err){}}cp(u,s0||c0)});
 /* ---------- 배경음악: 브라우저에서 직접 연주하는 오리지널 곡 ---------- */
 const MUS={};['minimal','floral','magazine','character','hanok','y2k','empress','party','minihome','palace','scrap','summer','autumn','winter'].forEach(k=>MUS[k]=k);
+Object.assign(MUS,{'baby-cloud':'character','baby-star':'winter','feast-gold':'hanok','feast-peony':'palace','party-pop':'party','party-mono':'y2k'});
 const BGM={ctx:null,on:false,style:null,timer:null,step:0,next:0,master:null,rev:null};
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function tone(t,m,dur,wave,vol,cut,bend){const c=BGM.ctx,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type=wave;o.frequency.setValueAtTime(mtof(m)*(bend||1),t);if(bend)o.frequency.exponentialRampToValueAtTime(mtof(m),t+.08);f.type='lowpass';f.frequency.value=cut||4000;
@@ -1387,27 +1632,27 @@ function bgmStop(quiet){clearInterval(BGM.timer);if(BGM.ctx){const c=BGM.ctx;try
 function bgmUI(){document.querySelectorAll('.bgmb').forEach(b=>{const on=BGM.on&&BGM.style===b.dataset.bgm;b.classList.toggle('on',on);b.querySelector('em').textContent=on?'BGM 끄기':'BGM'})}
 document.addEventListener('click',e=>{const b=e.target.closest('.bgmb');if(!b)return;if(BGM.on&&BGM.style===b.dataset.bgm)bgmStop();else bgmStart(b.dataset.bgm)});
 /* ---------- 화면 전환 ---------- */
-const V=['home','shop','editor','my','mypage','admin','pitch'];
+const V=['home','shop','editor','my','mypage','admin'];
 function show(){let v=location.hash.slice(1);if(!V.includes(v))v='home';if(v==='admin'&&!isAdmin())v='home';V.forEach(k=>$('v-'+k).classList.toggle('on',k===v));
  document.querySelectorAll('.nav nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='editor'?'my':v)));
- if(v==='home')renderHome();if(v==='shop')renderShop();if(v==='editor')syncForm();if(v==='my')renderMine();if(v==='admin')renderAdmin();if(v==='mypage')renderMyPage();if(v==='pitch')renderDeck();window.scrollTo(0,0)}
+ if(v==='home')renderHome();if(v==='shop')renderShop();if(v==='editor')syncForm();if(v==='my')renderMine();if(v==='admin')renderAdmin();if(v==='mypage')renderMyPage();window.scrollTo(0,0)}
 /* ---------- 약관 · 개인정보처리방침 (초안) ---------- */
-const DOCS={terms:{t:'모청이 이용약관 (베타)',b:`<p>시행일: 2026년 12월 4일 · 운영자: 모청이 (베타 서비스)</p>
-<h3>제1조 목적</h3><p>이 약관은 모청이가 제공하는 모바일 청첩장 제작 서비스(이하 '서비스')의 이용 조건과 절차, 이용자와 운영자의 권리·의무를 정합니다.</p>
-<h3>제2조 서비스 내용</h3><p>서비스는 템플릿을 이용한 모바일 청첩장 제작, 링크·QR 발급, 방명록·참석 의사 전달 기능을 제공합니다. 베타 기간에는 기능이 바뀌거나 중단될 수 있습니다.</p>
+const DOCS={terms:{t:'온데이 이용약관 (베타)',b:`<p>시행일: 2026년 12월 4일 · 운영자: 온데이 (베타 서비스)</p>
+<h3>제1조 목적</h3><p>이 약관은 온데이가 제공하는 모바일 초대장 제작 서비스(이하 '서비스')의 이용 조건과 절차, 이용자와 운영자의 권리·의무를 정합니다.</p>
+<h3>제2조 서비스 내용</h3><p>서비스는 템플릿을 이용한 모바일 초대장 제작, 링크·QR 발급, 방명록·참석 의사 전달 기능을 제공합니다. 베타 기간에는 기능이 바뀌거나 중단될 수 있습니다.</p>
 <h3>제3조 회원가입과 포인트</h3><p>이메일 또는 카카오 계정으로 처음 로그인하면 회원가입이 완료됩니다. 신규 회원에게 지급되는 가입 쿠폰 포인트는 지급일로부터 30일 동안 사용할 수 있고, 현금으로 바꾸거나 다른 사람에게 넘길 수 없으며 기간이 지나면 사라집니다.</p>
 <h3>제4조 이용자의 의무</h3><p>이용자는 다른 사람의 사진·이름·계좌 등을 동의 없이 올리거나, 법령과 공공질서에 어긋나는 내용을 게시해서는 안 됩니다. 이용자가 올린 사진과 글에 대한 책임은 이용자에게 있습니다.</p>
-<h3>제5조 게시물 관리</h3><p>방명록 등 게시물이 법령을 위반하거나 타인의 권리를 침해하는 경우 운영자는 이를 삭제할 수 있습니다. 청첩장 주인은 자신의 청첩장에 남겨진 방명록을 삭제할 수 있습니다.</p>
+<h3>제5조 게시물 관리</h3><p>방명록 등 게시물이 법령을 위반하거나 타인의 권리를 침해하는 경우 운영자는 이를 삭제할 수 있습니다. 초대장 주인은 자신의 초대장에 남겨진 방명록을 삭제할 수 있습니다.</p>
 <h3>제6조 서비스 중단과 책임</h3><p>베타 서비스 특성상 점검·장애 등으로 서비스가 일시 중단될 수 있습니다. 운영자는 고의 또는 중대한 과실이 없는 한 무료로 제공된 서비스 이용과 관련한 손해에 책임지지 않습니다.</p>
-<h3>제7조 탈퇴</h3><p>회원은 언제든 탈퇴를 요청할 수 있으며, 탈퇴 시 청첩장·방명록·참석 정보는 삭제됩니다.</p>
+<h3>제7조 탈퇴</h3><p>회원은 언제든 탈퇴를 요청할 수 있으며, 탈퇴 시 초대장·방명록·참석 정보는 삭제됩니다.</p>
 <h3>문의</h3><p>운영자 이메일: (운영자 이메일을 적어 주세요)</p>`},
 privacy:{t:'개인정보 수집·이용 안내 (개인정보처리방침)',b:`<p>시행일: 2026년 12월 4일</p>
 <h3>1. 수집하는 항목과 목적</h3><table class="stack"><thead><tr><th>구분</th><th>항목</th><th>목적</th></tr></thead><tbody>
 <tr><td>회원가입(필수)</td><td>이메일, 이름(닉네임)</td><td>회원 식별, 로그인, 포인트 관리, 문의 응대</td></tr>
-<tr><td>청첩장 제작</td><td>신랑·신부·혼주 이름, 예식 일시·장소, 사진, 연락처, 계좌 정보(입력한 경우)</td><td>청첩장 화면 표시</td></tr>
-<tr><td>하객 이용</td><td>방명록 작성자 이름·메시지, 참석 의사(이름·인원·식사 여부)</td><td>청첩장 주인에게 전달</td></tr>
+<tr><td>초대장 제작</td><td>초대장에 넣은 이름, 행사 일시·장소, 사진, 연락처, 계좌 정보(입력한 경우)</td><td>초대장 화면 표시</td></tr>
+<tr><td>하객 이용</td><td>방명록 작성자 이름·메시지, 참석 의사(이름·인원·식사 여부)</td><td>초대장 주인에게 전달</td></tr>
 <tr><td>선택</td><td>이벤트·혜택 알림 수신 여부</td><td>혜택 안내</td></tr></tbody></table>
-<h3>2. 보관 기간</h3><p>회원 탈퇴 시 바로 삭제합니다. 청첩장과 방명록·참석 정보는 예식일로부터 6개월이 지나면 삭제합니다. 관계 법령에 보관 의무가 있는 경우 그 기간 동안 보관합니다.</p>
+<h3>2. 보관 기간</h3><p>회원 탈퇴 시 바로 삭제합니다. 초대장과 방명록·참석 정보는 행사일로부터 6개월이 지나면 삭제합니다. 관계 법령에 보관 의무가 있는 경우 그 기간 동안 보관합니다.</p>
 <h3>3. 제3자 제공과 처리 위탁</h3><p>개인정보를 제3자에게 제공하지 않습니다. 서비스 운영을 위해 데이터 저장(Supabase), 웹 호스팅(Render)을 이용합니다.</p>
 <h3>4. 이용자의 권리</h3><p>언제든 개인정보 열람·수정·삭제·처리 정지를 요청할 수 있습니다. 동의를 거부할 수 있으나, 필수 항목에 동의하지 않으면 회원가입이 어렵습니다.</p>
 <h3>5. 만 14세 미만</h3><p>만 14세 미만은 가입할 수 없습니다.</p>
@@ -1421,19 +1666,19 @@ const agreedOK=()=>[...document.querySelectorAll('.ag[data-req]')].every(c=>c.ch
 $('homeJoin').onclick=()=>openAuth('join');
 /* ---------- 포인트 내역 · 마이페이지 ---------- */
 function addLedger(email,amt,memo){const k='inv-ledger-'+email;const L=load(k,[]);L.unshift({t:new Date().toISOString(),amt,memo});store(k,L)}
-function ledgerOf(){if(!USER)return[];if(SB){const L=orders.map(o=>({t:o.created,amt:-o.price,memo:`청첩장 발급 · ${tp(o.tpl).n}`}));if(WALLET&&WALLET.created)L.push({t:WALLET.created,amt:CFG.welcomePoints,memo:'가입 축하 쿠폰'});return L}return load('inv-ledger-'+USER.email,[])}
-function showWelcome(){$('welMsg').textContent=`${USER.name}님, 모청이에 오신 걸 환영해요. 가입 쿠폰으로 첫 청첩장을 무료로 만들 수 있어요.`;$('welPts').textContent=`${effPts().toLocaleString('ko-KR')}P`;
- $('welExp').textContent=WALLET&&WALLET.exp?`${ymd(new Date(WALLET.exp))}까지 사용 가능`:'';$('welGo').textContent=afterLogin?'이어서 발급하기':'내 청첩장으로 가기';$('welM').classList.add('on');$('welGo').focus()}
+function ledgerOf(){if(!USER)return[];if(SB){const L=orders.map(o=>({t:o.created,amt:-o.price,memo:`초대장 발급 · ${tp(o.tpl).n}`}));if(WALLET&&WALLET.created)L.push({t:WALLET.created,amt:CFG.welcomePoints,memo:'가입 축하 쿠폰'});return L}return load('inv-ledger-'+USER.email,[])}
+function showWelcome(){$('welMsg').textContent=`${USER.name}님, 온데이에 오신 걸 환영해요. 가입 쿠폰으로 첫 초대장을 무료로 만들 수 있어요.`;$('welPts').textContent=`${effPts().toLocaleString('ko-KR')}P`;
+ $('welExp').textContent=WALLET&&WALLET.exp?`${ymd(new Date(WALLET.exp))}까지 사용 가능`:'';$('welGo').textContent=afterLogin?'이어서 발급하기':'내 초대장으로 가기';$('welM').classList.add('on');$('welGo').focus()}
 $('welGo').onclick=()=>{$('welM').classList.remove('on');const f=afterLogin;afterLogin=null;if(f)f();else{location.hash='my';show()}};
 $('welMy').onclick=()=>{$('welM').classList.remove('on');afterLogin=null;location.hash='mypage';show()};
 function renderMyPage(){if(!USER){$('mp').innerHTML='<div class="empty"><p style="font-size:17px;font-weight:600">로그인하면 마이페이지를 볼 수 있어요</p><button class="btnp" type="button" id="mpLogin">로그인 / 회원가입</button></div>';$('mpLogin').onclick=()=>openAuth();return}
  const pts=effPts(),exp=WALLET&&WALLET.exp?new Date(WALLET.exp):null,left=exp?Math.max(0,Math.ceil((exp-Date.now())/864e5)):0;const mine=SB?orders:orders.filter(o=>!o.owner||o.owner===USER.email);const L=ledgerOf();
  const u=SB?null:load('inv-users',{})[USER.email];
  $('mp').innerHTML=`<div class="mpg">
- <div class="mpc"><h2>내 포인트</h2><p class="big">${pts.toLocaleString('ko-KR')}P</p><p class="note">${exp?(pts>0?`가입 쿠폰 · ${ymd(exp)}까지 (${left}일 남음)`:'쿠폰 기간이 지났거나 모두 사용했어요'):''}</p><p class="note">청첩장 1건 = 5,000P</p>
+ <div class="mpc"><h2>내 포인트</h2><p class="big">${pts.toLocaleString('ko-KR')}P</p><p class="note">${exp?(pts>0?`가입 쿠폰 · ${ymd(exp)}까지 (${left}일 남음)`:'쿠폰 기간이 지났거나 모두 사용했어요'):''}</p><p class="note">초대장 1건 = 5,000P</p>
   <ul class="ledger">${L.length?L.map(r=>`<li><span>${esc(r.memo)}<small>${esc(String(r.t).slice(0,10))}</small></span><span class="${r.amt>0?'p':'m'}">${r.amt>0?'+':''}${r.amt.toLocaleString('ko-KR')}P</span></li>`).join(''):'<li><span class="note">포인트 내역이 없어요</span></li>'}</ul></div>
- <div class="mpc"><h2>내 정보</h2><dl><dt>이름</dt><dd>${esc(USER.name)}</dd><dt>이메일</dt><dd>${esc(USER.email)}</dd>${u&&u.created?`<dt>가입일</dt><dd>${ymd(new Date(u.created))}</dd>`:''}<dt>내 청첩장</dt><dd>${mine.length}개</dd></dl>
-  <div class="chips" style="margin-top:14px"><a class="btnp" href="#my">내 청첩장</a><button class="btns" type="button" id="mpOut">로그아웃</button></div></div>
+ <div class="mpc"><h2>내 정보</h2><dl><dt>이름</dt><dd>${esc(USER.name)}</dd><dt>이메일</dt><dd>${esc(USER.email)}</dd>${u&&u.created?`<dt>가입일</dt><dd>${ymd(new Date(u.created))}</dd>`:''}<dt>내 초대장</dt><dd>${mine.length}개</dd></dl>
+  <div class="chips" style="margin-top:14px"><a class="btnp" href="#my">내 초대장</a><button class="btns" type="button" id="mpOut">로그아웃</button></div></div>
  <div class="mpc"><h2>비밀번호 변경</h2><form id="pwF"><label>현재 비밀번호<input type="password" id="pwC" autocomplete="current-password" required minlength="8"></label><label>새 비밀번호 (8자 이상)<input type="password" id="pwN" autocomplete="new-password" required minlength="8"></label><label>새 비밀번호 확인<input type="password" id="pwN2" autocomplete="new-password" required minlength="8"></label><button class="btnp" type="submit">비밀번호 바꾸기</button><p class="note" id="pwMsg"></p></form></div></div>`;
  $('mpOut').onclick=()=>$('auLogout').click();
  $('pwF').onsubmit=async e=>{e.preventDefault();const c=$('pwC').value,n=$('pwN').value;if(n.length<8){$('pwMsg').textContent='새 비밀번호는 8자 이상이에요.';return}if(n!==$('pwN2').value){$('pwMsg').textContent='새 비밀번호 확인이 달라요.';return}if(c===n){$('pwMsg').textContent='지금 비밀번호와 다른 비밀번호를 써 주세요.';return}
@@ -1484,10 +1729,11 @@ async function setSBUser(u,ev){USER={id:u.id,email:u.email,name:(u.user_metadata
  const {data}=await SB.from('invitations').select('id,data,created_at').order('created_at',{ascending:false});orders=(data||[]).map(r=>({id:r.id,no:'ORD-'+r.id.toUpperCase(),code:'POINT',owner:u.email,created:String(r.created_at).slice(0,10),tpl:r.data.tpl,price:tp(r.data.tpl).p,url:r.data.url,data:r.data}));
  const fresh2=WALLET&&WALLET.created&&Date.now()-new Date(WALLET.created).getTime()<120000;if(fresh2)showWelcome();if(ev){const pe=PENDING_EV||[fresh2?'signup':'login',(u.app_metadata&&u.app_metadata.provider)||'email'];PENDING_EV=null;logEv(u.email,pe[0],pe[1])}authUI()}
 async function hydrate(root){if(!SB||!root)return;for(const f of root.querySelectorAll('.gbf[data-gid]')){const id=f.dataset.gid;if(!id)continue;const {data}=await SB.rpc('get_guestbook',{p_id:id});f.nextElementSibling.innerHTML=gbItems({},(data||[]).map(r=>({n:r.name,m:r.message,t:String(r.created_at).slice(0,10)})))}}
-async function renderPub(){document.documentElement.classList.add('pubmode');const box=$('pubPage');box.innerHTML='<p class="pubmsg">청첩장을 불러오는 중이에요…</p>';let data=null;
+async function renderPub(){document.documentElement.classList.add('pubmode');const box=$('pubPage');box.innerHTML='<p class="pubmsg">초대장을 불러오는 중이에요…</p>';let data=null;
  if(SB){const r=await SB.rpc('get_invitation',{p_id:VID});data=r.data||null}else{const o=load('inv-orders',[]).find(x=>x.id===VID);data=o?o.data:null}
- if(!data){box.innerHTML='<div class="pubmsg"><h2>청첩장을 찾을 수 없어요</h2><p class="note">링크가 정확한지 확인해 주세요.</p></div>';return}
- document.title=`${data.groom} ♥ ${data.bride} 결혼합니다`;box.innerHTML=inv(data);hydrate(box)}
+ if(!data&&location.hash.startsWith('#d=')){try{data=await unpackInv(location.hash.slice(3));data.photos=[]}catch(e){data=null}}
+ if(!data){box.innerHTML='<div class="pubmsg"><h2>초대장을 찾을 수 없어요</h2><p class="note">링크가 정확한지 확인해 주세요.</p></div>';return}
+ document.title=evOf(data)==='wedding'?`${data.groom} ♥ ${data.bride} 결혼합니다`:evTitle(data);box.innerHTML=inv(data);hydrate(box)}
 async function init(){SB=await sbLoad();if(SB){const {data:{session}}=await SB.auth.getSession();if(session)await setSBUser(session.user);
  SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){openAuth();$('auMsg').textContent='새 비밀번호를 입력하고 [로그인]을 누르면 바뀌어요.';RECOVER=true}if(ev==='SIGNED_IN'&&ses&&(!USER||USER.id!==ses.user.id))setSBUser(ses.user,true).then(()=>{$('authM').classList.remove('on');if(!VID)show()})})}
  else{const em=load('inv-user','');const us=load('inv-users',{});if(em&&us[em]){USER={id:em,email:em,name:us[em].name};await refreshWallet()}}
